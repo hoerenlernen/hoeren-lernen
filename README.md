@@ -64,11 +64,11 @@ Du musst kein LaTeX können. Du musst kein perfektes Deutsch schreiben. Du musst
 
 ## Lizenz
 
-**CC0 1.0 Universal -- Public Domain**
+**CC BY-NC-SA 4.0 -- Creative Commons Namensnennung - Nicht-kommerziell - Weitergabe unter gleichen Bedingungen**
 
 Musik gehört allen. Dieses Buch auch.
 
-Du darfst das Werk kopieren, verändern, verbreiten, übersetzen -- auch kommerziell -- ohne zu fragen.
+Du darfst das Werk kopieren, verändern, verbreiten, übersetzen -- aber nicht kommerziell nutzen ohne zu fragen.
 
 Lies die [LIZENZ.md](LIZENZ.md) für Details.
 

@@ -1,0 +1,46 @@
+# LaTeX temporäre Dateien
+*.aux
+*.log
+*.out
+*.toc
+*.lof
+*.lot
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.synctex(busy)
+*.pdfsync
+
+# LaTeX Zwischen-Dateien
+*.bbl
+*.blg
+*.idx
+*.ilg
+*.ind
+*.nlo
+*.nls
+*.tdo
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Temporäre Dateien
+*.tmp
+*~
+\#*\#
+
+# Backup-Dateien
+*.bak
+*.backup
+
+# Editor
+*.swp
+*.swo
+.vscode/
+.idea/
+
+# Build-Verzeichnisse
+_build/
+output/

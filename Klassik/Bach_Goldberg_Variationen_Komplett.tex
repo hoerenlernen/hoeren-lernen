@@ -1,0 +1,1316 @@
+%!TEX program = xelatex
+\documentclass[11pt,a4paper]{article}
+
+% === PAKETE ===
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\usepackage{parskip}
+\usepackage{enumitem}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage{tabularx}
+\usepackage{booktabs}
+\usepackage{wrapfig}
+\usepackage{caption}
+\usepackage{float}
+
+% === SCHRIFTEN (Klassik: elegant, zeitlos) ===
+\setmainfont{Palatino}
+\setsansfont{Optima}
+
+% === SEITENGEOMETRIE ===
+\geometry{
+    a4paper,
+    left=2.5cm,
+    right=2.5cm,
+    top=2.5cm,
+    bottom=2.5cm
+}
+
+% === FARBEN (Bach: warm, golden, barock) ===
+\definecolor{bachgold}{HTML}{8B6914}
+\definecolor{bachbrown}{HTML}{5C4033}
+\definecolor{bachcream}{HTML}{F5F0E6}
+\definecolor{darkgray}{HTML}{333333}
+\definecolor{mediumgray}{HTML}{666666}
+\definecolor{softgray}{HTML}{f5f5f5}
+
+% === TITEL-FORMATIERUNG ===
+\titleformat{\section}
+    {\Large\bfseries\sffamily\color{bachbrown}}
+    {}{0em}{}
+\titleformat{\subsection}
+    {\large\bfseries\sffamily\color{bachgold}}
+    {}{0em}{}
+\titleformat{\subsubsection}
+    {\normalsize\bfseries\sffamily\color{bachbrown}}
+    {}{0em}{}
+
+% === HYPERLINKS ===
+\hypersetup{
+    colorlinks=true,
+    linkcolor=bachbrown,
+    urlcolor=bachgold
+}
+
+% === KOPF/FUSSZEILE ===
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{mediumgray}J.S. Bach -- Goldberg-Variationen}
+\fancyhead[R]{\small\sffamily\color{mediumgray}Hören Lernen}
+\fancyfoot[C]{\small\sffamily\color{mediumgray}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+% === CUSTOM COMMANDS ===
+
+% Variation mit Zeitangabe
+\newcommand{\variation}[2]{%
+    \vspace{0.5em}
+    {\sffamily\bfseries\color{bachgold}Variation #1} {\small\color{mediumgray}| #2}
+    \vspace{0.2em}
+}
+
+% Kanon-Markierung
+\newcommand{\kanon}[1]{%
+    {\sffamily\small\color{bachbrown}[KANON #1]}
+}
+
+% Vergleich der beiden Gould-Aufnahmen
+\newcommand{\vergleich}[2]{%
+    \vspace{0.3em}
+    \par\hspace{1em}{\small\sffamily\color{bachgold}\textbf{Gould 1955:} #1}
+    \par\hspace{1em}{\small\sffamily\color{mediumgray}\textbf{Gould 1981:} #2}
+    \vspace{0.2em}
+}
+
+% Einfache Notiz
+\newcommand{\note}[1]{%
+    \par\hspace{1em}{\small\color{mediumgray}#1}
+}
+
+% Achte auf
+\newcommand{\achteauf}[1]{%
+    \par\hspace{1em}{\small\color{darkgray}\textbf{ACHTE AUF:} #1}
+}
+
+% Zitat
+\newcommand{\zitat}[2]{%
+    \begin{center}
+    \textit{``#1''}\\[0.3em]
+    {\small-- #2}
+    \end{center}
+}
+
+% Geschichtsbox (Info-Box)
+\newcommand{\geschmark}[1]{%
+    \vspace{0.5em}
+    \noindent\fcolorbox{bachgold}{bachcream}{%
+        \parbox{0.93\textwidth}{%
+            \small\color{darkgray}
+            #1
+        }%
+    }
+    \vspace{0.5em}
+}
+
+% Stell dir vor (Analogien für Zoom)
+\newcommand{\stelldirvor}[1]{%
+    \vspace{0.5em}
+    \noindent\fcolorbox{bachbrown}{softgray}{%
+        \parbox{0.93\textwidth}{%
+            \small\color{darkgray}
+            \textbf{Stell dir vor:} #1
+        }%
+    }
+    \vspace{0.5em}
+}
+
+% Bild mit Bildunterschrift
+\newcommand{\bild}[3]{%
+    \vspace{0.5em}
+    \begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{#1}
+    \caption*{\small #2\\{\footnotesize #3}}
+    \end{figure}
+    \vspace{0.5em}
+}
+
+% Bildplatzhalter (für noch zu findende Bilder)
+\newcommand{\bildplatzhalter}[2]{%
+    \vspace{0.5em}
+    \begin{center}
+    \fbox{\parbox{0.8\textwidth}{%
+        \centering\small\color{mediumgray}
+        \vspace{2em}
+        [BILD: #1]\\[0.5em]
+        {\footnotesize #2}
+        \vspace{2em}
+    }}
+    \end{center}
+    \vspace{0.5em}
+}
+
+% Graphicspath für Bilder
+\graphicspath{{/Users/gr/tmp/images/}}
+
+% Teil-Überschrift
+\newcommand{\teil}[2]{%
+    \newpage
+    \thispagestyle{empty}
+    \vspace*{5cm}
+    \begin{center}
+    {\huge\sffamily\color{bachgold}TEIL #1}\\[1cm]
+    {\Large\sffamily\color{bachbrown}#2}\\[0.5cm]
+    {\color{bachgold}\rule{6cm}{0.5pt}}
+    \end{center}
+    \newpage
+}
+
+% === DOKUMENT ===
+\begin{document}
+
+% =============================================================================
+% TITELSEITE
+% =============================================================================
+\thispagestyle{empty}
+\begin{center}
+\vspace*{2cm}
+
+{\small\sffamily\color{mediumgray}HÖREN LERNEN -- KLASSIK \#1}
+
+\vspace{1cm}
+
+{\Large\sffamily\color{bachgold}JOHANN SEBASTIAN BACH}
+
+\vspace{0.5cm}
+
+{\Huge\bfseries\sffamily\color{bachbrown}GOLDBERG-VARIATIONEN}
+
+\vspace{0.3cm}
+
+{\Large\sffamily\color{bachgold}BWV 988}
+
+\vspace{1cm}
+
+{\color{bachgold}\rule{8cm}{0.5pt}}
+
+\vspace{1cm}
+
+{\Large\sffamily\color{bachgold}Ein Buch zum Hören}
+
+\vspace{0.5cm}
+
+{\normalsize Für Menschen, die Musik verstehen wollen\\[0.3em]
+Und für Menschen, die sie fühlen wollen}
+
+\vspace{1.5cm}
+
+% BILD: Das Haussmann-Porträt von Bach (1748)
+% Quelle: Stadtgeschichtliches Museum Leipzig / Wikimedia Commons, gemeinfrei
+\bild{bach_portrait_haussmann_1748.jpg}{Johann Sebastian Bach, 1748}{Gemälde von Elias Gottlob Haussmann. Das einzige authentische Porträt. Bach hält ein Notenblatt mit einem sechsstimmigen Kanon. Gemeinfrei.}
+
+\vspace{1cm}
+
+{\normalsize Leipzig~·~1741}
+
+\vspace{0.5cm}
+
+{\small Gespielt von Glenn Gould: 1955 und 1981}
+
+\vspace{1.5cm}
+
+\textit{``Es ist das einzige Werk, das mich nie langweilt.''}\\[0.3em]
+{\small-- Glenn Gould}
+
+\end{center}
+\newpage
+
+% =============================================================================
+% INHALTSVERZEICHNIS
+% =============================================================================
+\thispagestyle{empty}
+\tableofcontents
+\newpage
+
+% =============================================================================
+% EINFÜHRUNG: WIE MAN DIESES BUCH BENUTZT
+% =============================================================================
+\section*{Wie man dieses Buch benutzt}
+\addcontentsline{toc}{section}{Wie man dieses Buch benutzt}
+
+Dieses Buch ist eine Einladung zum Hören. Nicht zum nebenbei Hören, nicht zum Hintergrund-Hören -- zum \textit{wirklichen} Hören.
+
+Und dieses Buch hat etwas Besonderes: Du wirst dasselbe Musikstück \textit{zweimal} hören -- gespielt von demselben Menschen, aber 26 Jahre auseinander. Der junge Glenn Gould (22 Jahre alt, 1955) und der alte Glenn Gould (48 Jahre alt, 1981). Dieselben Noten. Zwei völlig verschiedene Welten.
+
+\subsection*{Das fünfmalige Hören -- mit zwei Aufnahmen}
+
+\textbf{Erstes Hören: Nach Teil I}\\
+Lies zuerst Teil I (Die Welt). Verstehe, in welcher Zeit dieses Werk entstand -- Leipzig 1741, eine Welt ohne Elektrizität, ohne Aufnahmen, ohne Internet. Dann höre die \textbf{1981er-Aufnahme} zum ersten Mal. Die langsame. Lass sie wirken. Analysiere nicht. Fühle.
+
+\textbf{Zweites Hören: Nach Teil II}\\
+Lies Teil II (Die Menschen). Lerne Bach kennen -- den Menschen, nicht das Denkmal. Lerne Gould kennen -- den Exzentriker, der mit 31 aufhörte, Konzerte zu geben. Dann höre die \textbf{1955er-Aufnahme}. Die schnelle. Der junge Revolutionär.
+
+\textbf{Drittes Hören: Nach Teil III}\\
+Lies Teil III (Die Entstehung). Erfahre, wie das Werk entstand -- die Legende vom schlaflosen Grafen, die Wahrheit dahinter. Dann höre \textbf{beide Aufnahmen nacheinander}. Jetzt hörst du den Unterschied zwischen einem 22-Jährigen und einem 48-Jährigen.
+
+\textbf{Viertes Hören: Mit Teil IV}\\
+Lies Teil IV (Die Musik) und höre gleichzeitig. Folge den Vergleichen zwischen 1955 und 1981. Achte auf die markierten Stellen. Jetzt hörst du aktiv.
+
+\textbf{Fünftes Hören und alle weiteren}\\
+Jetzt weißt du genug. Wähle eine der beiden Aufnahmen -- je nach deiner Stimmung. Manchmal willst du rennen (1955). Manchmal willst du nachdenken (1981). Beide sind richtig. Beide sind Bach. Beide sind Gould.
+
+\vspace{1em}
+
+\geschmark{%
+\textbf{Empfohlene Versionen:}\\
+\textbf{Glenn Gould 1955:} Columbia Masterworks (später Sony). Das Debütalbum, das ihn berühmt machte. 38 Minuten.\\
+\textbf{Glenn Gould 1981:} CBS Records (später Sony). Seine letzte Aufnahme. Er starb ein Jahr später. 51 Minuten.\\
+Beide sind auf allen Streaming-Diensten verfügbar.
+}
+
+\newpage
+
+% =============================================================================
+% TEIL I: DIE WELT
+% =============================================================================
+\teil{I}{DIE WELT VON 1741}
+
+% -----------------------------------------------------------------------------
+\section{Das Jahr 1741}
+% -----------------------------------------------------------------------------
+
+1741 war eine andere Welt. So anders, dass du dir fast nichts davon vorstellen kannst.
+
+\subsection{Kein Strom}
+
+Es gab keine Elektrizität. Keine Glühbirnen, keine Kühlschränke, keine Handys. Wenn es dunkel wurde, zündete man Kerzen an -- und Kerzen waren teuer. Die meisten Menschen gingen schlafen, wenn die Sonne unterging, und standen auf, wenn sie aufging.
+
+\stelldirvor{%
+Stell dir vor, du kannst nach Sonnenuntergang nichts mehr tun, außer bei flackerndem Kerzenlicht zu sitzen. Kein Netflix. Kein TikTok. Keine Nachrichten von Freunden. Nur Dunkelheit und Stille. Was würdest du tun? Die Menschen spielten Musik, erzählten Geschichten, beteten. Musik war nicht Unterhaltung -- sie war \textit{das Einzige}, was man abends tun konnte.
+}
+
+\subsection{Keine Aufnahmen}
+
+Das ist vielleicht das Wichtigste: Es gab keine Möglichkeit, Musik aufzunehmen. Keine CDs, keine Schallplatten, kein Streaming. Wenn du Musik hören wolltest, musste jemand sie \textit{in diesem Moment} spielen.
+
+Das bedeutet: Als Bach die Goldberg-Variationen schrieb, wusste er nicht, wie sie klingen würden, wenn er nicht selbst spielte. Er konnte sie nicht anhören. Er konnte sie nur \textit{sich vorstellen}.
+
+% BILD: Cembalo aus dem 18. Jahrhundert
+% Quelle: Metropolitan Museum of Art / Wikimedia Commons, gemeinfrei
+\bild{harpsichord_loc.jpg}{Cembalo (Harpsichord), 18. Jahrhundert}{So sah das Instrument aus, für das Bach schrieb. Keine Lautstärke-Kontrolle, ein trockener, perlender Klang. Foto: Library of Congress, gemeinfrei.}
+
+\subsection{Keine Urheberrechte}
+
+Bach konnte seine Musik nicht ``verkaufen'' wie ein Musiker heute. Es gab keine Tantiemen, keine GEMA, keine Spotify-Einnahmen. Wenn Bach ein Stück schrieb, konnte jeder es kopieren, aufführen, verändern -- ohne ihm einen Cent zu zahlen.
+
+\stelldirvor{%
+Stell dir vor, du schreibst einen Song, und jeder darf ihn einfach nehmen. Keine Credits, kein Geld, nichts. Der einzige Weg, von Musik zu leben, war: Entweder ein reicher Fürst bezahlt dich, oder eine Kirche stellt dich an. Freischaffender Künstler? Unmöglich. Du brauchtest einen Chef.
+}
+
+\subsection{Das Leben war kurz}
+
+Die durchschnittliche Lebenserwartung lag bei etwa 35-40 Jahren. Das heißt nicht, dass jeder mit 40 starb -- aber viele Kinder starben jung, und wer die Kindheit überlebte, wurde selten älter als 60 oder 70.
+
+Bach selbst hatte \textbf{20 Kinder}. Nur 10 überlebten das Kindesalter. Die anderen 10 starben als Babys oder kleine Kinder. Das war normal. Das war das Leben.
+
+1741 war Bach 56 Jahre alt. Er galt als alter Mann. Er hatte noch 9 Jahre zu leben.
+
+\newpage
+
+% -----------------------------------------------------------------------------
+\section{Leipzig: Bachs Stadt}
+% -----------------------------------------------------------------------------
+
+Bach lebte seit 1723 in Leipzig -- einer mittelgroßen Stadt im Kurfürstentum Sachsen. Etwa 30.000 Einwohner. Keine Hauptstadt, aber ein wichtiges Handelszentrum mit einer berühmten Universität.
+
+\subsection{Die Thomaskirche}
+
+Im Zentrum von Leipzig stand (und steht noch heute) die Thomaskirche. Eine gotische Kirche aus dem 13. Jahrhundert, mit einem berühmten Chor: dem Thomanerchor.
+
+Bach war der \textbf{Thomaskantor} -- der musikalische Leiter dieser Kirche und dieses Chores.
+
+% BILD: Thomaskirche Leipzig, historischer Stich
+% Quelle: Wikimedia Commons, gemeinfrei
+\bild{leipzig_1800s.jpg}{Leipzig -- Bachs Stadt}{Die Stadt, in der Bach 27 Jahre lebte und arbeitete. Jeden Sonntag musste er in der Thomaskirche neue Musik aufführen. Foto: Library of Congress, gemeinfrei.}
+
+\subsection{Was ist ein Thomaskantor?}
+
+\stelldirvor{%
+Stell dir vor, du bist gleichzeitig:
+\begin{itemize}[leftmargin=2em, itemsep=0pt]
+\item Musiklehrer an einer Schule
+\item Chorleiter eines Knabenchors
+\item Organist in der Kirche
+\item Komponist (du musst JEDE WOCHE ein neues Stück schreiben)
+\item Hausmeister (du bist für die Unterbringung der Chorknaben verantwortlich)
+\end{itemize}
+Und dein Chef ist nicht ein einzelner Mensch, sondern ein Komitee aus Stadtrat, Kirche und Universität, die sich alle gegenseitig hassen und dich benutzen, um ihre Kämpfe auszutragen.
+
+Das war Bachs Job.
+}
+
+\subsection{Verdiente Bach gut?}
+
+Mittelklasse. Bach verdiente etwa 700 Taler pro Jahr -- dazu kamen Naturalien (Getreide, Holz zum Heizen) und Nebeneinkünfte aus Hochzeiten und Beerdigungen. Für die Zeit war das ein solides Einkommen: besser als ein Handwerker, schlechter als ein reicher Kaufmann.
+
+Aber Bach hatte 20 Kinder (von denen 10 überlebten) und musste ständig um Gehaltserhöhungen kämpfen. Der Stadtrat fand ihn schwierig. Er fand den Stadtrat unfähig. Sie stritten 27 Jahre lang.
+
+\geschmark{%
+\textbf{Bach beschwerte sich:} In einem berühmten Brief an den Stadtrat schrieb Bach, dass die Musiker, die man ihm gab, ``zum Theil nicht einmal gebrauchbar'' waren. Er brauchte bessere Leute. Der Stadtrat fand, Bach sollte sich nicht so aufspielen. Es war ein Dauerkonflikt.
+}
+
+\newpage
+
+% -----------------------------------------------------------------------------
+\section{Die Welt außerhalb}
+% -----------------------------------------------------------------------------
+
+\subsection{Deutschland gab es nicht}
+
+Es gab kein ``Deutschland'' -- nur ein Flickenteppich aus Hunderten kleinen Fürstentümern, Herzogtümern, freien Städten und Kirchenstaaten. Sachsen (wo Leipzig lag) war ein Kurfürstentum unter August III., der gleichzeitig König von Polen war und mehr Zeit in Dresden und Warschau verbrachte als in Leipzig.
+
+% BILD: Karte des Heiligen Römischen Reichs, ca. 1740
+% Quelle: Wikimedia Commons, gemeinfrei
+\geschmark{%
+\textbf{Das Heilige Römische Reich um 1740} war ein Flickenteppich aus über 300 Territorien. Jeder kleine Fürst hatte seinen eigenen Hof, seine eigene Kapelle, seine eigenen Musiker. Bach arbeitete in seinem Leben für vier verschiedene Höfe und Städte: Arnstadt, Weimar, Köthen, Leipzig. Jeder Umzug war wie ein Wechsel in ein anderes Land.
+
+{\footnotesize Bildvorschlag: Wikimedia Commons ``Holy Roman Empire 1648'' oder ``HRR 1648.png'' -- gemeinfrei.}
+}
+
+\subsection{Der Siebenjährige Krieg}
+
+1741 war noch Frieden. Aber 15 Jahre später, 1756, würde der Siebenjährige Krieg beginnen -- ein Weltkrieg des 18. Jahrhunderts, der Preußen gegen Österreich, Frankreich, Russland und andere stellte. Leipzig wurde mehrfach besetzt und geplündert.
+
+Bach starb 1750 -- sechs Jahre bevor der Krieg begann. Er erlebte noch Frieden. Seine Kinder nicht mehr.
+
+\subsection{Friedrich der Große}
+
+1747 -- sechs Jahre nach den Goldberg-Variationen -- besuchte Bach den preußischen König Friedrich II. in Potsdam. Friedrich war ein aufgeklärter Herrscher, der selbst Querflöte spielte. Er gab Bach ein Thema und forderte ihn auf, eine Fuge darüber zu improvisieren.
+
+Bach tat es. Dann ging er nach Hause und schrieb das ``Musikalische Opfer'' -- eines seiner komplexesten Werke, basierend auf Friedrichs Thema.
+
+\stelldirvor{%
+Stell dir vor, ein König -- einer der mächtigsten Männer Europas -- lädt dich ein, um dir beim Musizieren zuzuhören. Und dann gibt er dir eine musikalische Aufgabe, direkt vor versammeltem Hof. Druck? Bach war 62 Jahre alt und lieferte trotzdem.
+}
+
+\newpage
+
+% -----------------------------------------------------------------------------
+\section{Wie man Musik hörte: Drei Epochen}
+% -----------------------------------------------------------------------------
+
+Die Goldberg-Variationen existieren in drei Welten: 1741 (Bach), 1955 (junger Gould), 1981 (alter Gould). In jeder war Musikhören etwas völlig anderes.
+
+\subsection{1741: Musik als Ereignis}
+
+Im Leipzig des 18. Jahrhunderts gab es keine Möglichkeit, Musik zu ``haben''. Du konntest sie nur erleben -- im Moment, in dem sie gespielt wurde.
+
+\textbf{Im Salon:} Wenn Graf Keyserling (der legendäre Auftraggeber) die Goldberg-Variationen hören wollte, musste Goldberg sich ans Cembalo setzen und spielen. Eine Stunde lang. In der Nacht. Jedes Mal von vorne.
+
+\textbf{In der Kirche:} Jeden Sonntag führte Bach neue Musik auf. Die Gemeinde hörte sie einmal -- und nie wieder. Keine Aufnahmen, keine Wiederholungen. Was verpasst war, war verpasst.
+
+\geschmark{%
+\textbf{Der Wert der Musik:} Wenn du 1741 die Goldberg-Variationen hören wolltest, brauchtest du entweder einen Cembalisten, der sie spielen konnte (selten), oder du musstest sie selbst spielen können (noch seltener). Das Werk existierte nur für eine winzige Elite. Heute kann jeder Mensch mit Internetanschluss es in Sekunden abrufen.
+}
+
+\subsection{1955: Die Schallplatte als Wunder}
+
+Als Glenn Gould die Goldberg-Variationen aufnahm, war die LP gerade erst erfunden worden (1948). Für die Generation von 1955 war es noch immer ein Wunder: Du konntest Musik \textit{besitzen}. Du konntest sie immer wieder hören.
+
+\textbf{Das Ritual:} Du gingst in einen Plattenladen, kauftest Goulds Debütalbum für etwa \$4 (umgerechnet heute \$45). Du trugst es nach Hause, zogest die schwarze Scheibe aus der Hülle, legtst sie vorsichtig auf den Plattenspieler. Die Nadel senkte sich. Knistern. Dann: Musik.
+
+\textbf{Die Qualität:} Mono, nicht Stereo. Der Frequenzbereich war begrenzt. Das Knistern gehörte dazu. Trotzdem: Es war Gould in deinem Wohnzimmer. Das war magisch.
+
+\stelldirvor{%
+1955 konntest du zum ersten Mal in der Geschichte einen Pianisten ``mitnehmen''. Nicht live, aber konserviert. Nicht perfekt, aber wiederholt hörbar. Die Menschen waren begeistert. Gould wurde über Nacht berühmt -- weil sein Bach plötzlich überall sein konnte.
+}
+
+\subsection{1981: Das goldene Zeitalter der Aufnahme}
+
+Als Gould 1981 die Goldberg-Variationen neu aufnahm, war die Aufnahmetechnik auf ihrem Höhepunkt. Digitale Aufnahmen begannen gerade, aber Gould wählte noch analog -- auf Band, mit Röhrenverstärkern, in perfekter Qualität.
+
+\textbf{Die Technik:} Die 1981er-Aufnahme wurde in mehreren Sessions gemacht, dann von Gould selbst geschnitten und zusammengesetzt. Er war sein eigener Produzent. Er kontrollierte jeden Aspekt.
+
+\textbf{Das Medium:} Die LP war Standardformat, aber die CD kam (1982, ein Jahr nach der Aufnahme). Goulds 1981er Goldberg wurde eines der ersten klassischen Alben, das auf CD erschien -- und es verkaufte sich millionenfach.
+
+\geschmark{%
+\textbf{Der Unterschied heute:} Du hörst dieselbe Aufnahme, die 1981 gemacht wurde -- aber du hörst sie anders. Streaming, Kopfhörer, Algorithmen. Gould plante seine Aufnahmen für konzentriertes Hören auf Stereoanlagen. Heute hören viele Menschen sie beim Joggen oder Kochen. Das hätte ihn entsetzt.
+}
+
+\newpage
+
+% -----------------------------------------------------------------------------
+\section{Für jemanden aus der Zukunft}
+% -----------------------------------------------------------------------------
+
+Vielleicht liest du das 2030. Oder 2050. Oder 2100. Hier ist, warum Bach immer noch wichtig sein wird.
+
+\subsection{Was Bach erfand}
+
+Bach erfand keine neue Art von Musik. Er perfektionierte alles, was vor ihm existierte. Er nahm Fugen, Kanons, Choräle, Suiten, Konzerte -- Formen, die andere entwickelt hatten -- und brachte sie zur absoluten Meisterschaft.
+
+Die Goldberg-Variationen sind das beste Beispiel: 30 Variationen über ein einziges Thema. Jede dritte ist ein Kanon, in wachsendem Intervall. Die Struktur ist mathematisch perfekt. Aber die Musik ist menschlich.
+
+\subsection{Warum das für die Zukunft wichtig ist}
+
+\stelldirvor{%
+Stell dir vor, eine KI komponiert Musik. Sie kann Millionen von Variationen in Sekunden erzeugen. Sie kann Muster finden, die kein Mensch sehen kann. Sie kann perfekte Strukturen bauen.
+
+Aber kann sie \textit{entscheiden}, welche Variation die richtige ist? Kann sie wissen, dass Variation 25 traurig sein muss -- nicht weil es mathematisch folgt, sondern weil ein Mensch nach 24 Variationen \textit{Trauer braucht}?
+
+Bach wusste das. Er baute nicht nur Strukturen -- er baute Emotionen in Strukturen ein. Das ist der Unterschied zwischen Rechnen und Kunst.
+}
+
+\subsection{Die Verbindung zu Algorithmen}
+
+Programmierer lieben Bach. Nicht ohne Grund:
+
+\begin{itemize}[leftmargin=2em]
+\item Die Goldberg-Variationen sind wie ein Algorithmus: klare Regeln, die zu unendlicher Variation führen
+\item Die Fugen sind wie Rekursion: ein Thema, das sich selbst aufruft, in verschiedenen Formen
+\item Die Kanons sind wie Parallelverarbeitung: mehrere Stimmen, die gleichzeitig laufen, versetzt, aber synchron
+\end{itemize}
+
+Douglas Hofstadter schrieb ein ganzes Buch darüber (``Gödel, Escher, Bach''), das Bach, Mathematik und künstliche Intelligenz verbindet. Bach ist nicht nur Musik -- Bach ist eine Art zu denken.
+
+\geschmark{%
+\textbf{Bach und Computer:} 1965 programmierte der Informatiker Lejaren Hiller einen Computer, der Bach-ähnliche Musik komponieren sollte. Es klang grässlich. 2019 veröffentlichte Google ein KI-Modell namens ``Bach Doodle'', das vierstimmige Choräle im Bach-Stil schreiben konnte. Es klang... okay. Aber nicht wie Bach. Der Unterschied? Bach wusste, wann man Regeln brechen muss. KI weiß nur, was die Regeln sind.
+}
+
+\subsection{Was bleibt}
+
+In 100 Jahren wird vielleicht niemand mehr wissen, wer die Charts 2025 angeführt hat. Aber die Goldberg-Variationen werden immer noch gespielt werden. Nicht weil sie alt sind -- sondern weil sie etwas enthalten, das zeitlos ist: die perfekte Balance zwischen Ordnung und Freiheit, zwischen Struktur und Gefühl, zwischen Mathematik und Menschlichkeit.
+
+Bach schrieb für die Ewigkeit. Er hatte recht.
+
+\newpage
+
+% =============================================================================
+% TEIL II: DIE MENSCHEN
+% =============================================================================
+\teil{II}{DIE MENSCHEN}
+
+% -----------------------------------------------------------------------------
+\section{Johann Sebastian Bach: Der Mann}
+% -----------------------------------------------------------------------------
+
+% BILD: Bach-Porträt von Haussmann (1746 oder 1748)
+% Quelle: Stadtgeschichtliches Museum Leipzig / Wikimedia Commons, gemeinfrei
+\bild{bach_portrait_haussmann_1748.jpg}{Johann Sebastian Bach, gemalt von Elias Gottlob Haussmann (1746/1748)}{Das einzige authentische Porträt. Bach war etwa 61 Jahre alt. Er hält ein Notenblatt mit einem sechsstimmigen Kanon. Das Original hängt im Alten Rathaus Leipzig.}
+
+\subsection{Kindheit: Thüringen}
+
+Johann Sebastian Bach wurde am 21. März 1685 in Eisenach geboren -- einer kleinen Stadt in Thüringen, im Herzen des heutigen Deutschland. Er stammte aus einer Familie von Musikern. Sein Vater war Stadtmusiker, sein Onkel war Musiker, seine Brüder wurden Musiker. In Thüringen war ``Bach'' praktisch ein Synonym für ``Musiker''.
+
+Mit 10 Jahren war Sebastian Waise. Beide Eltern starben innerhalb weniger Monate. Er zog zu seinem älteren Bruder Johann Christoph, der Organist in Ohrdruf war.
+
+\geschmark{%
+\textbf{Die Legende vom nächtlichen Kopieren:} Bachs Bruder besaß ein Buch mit Werken berühmter Komponisten, das er in einem Schrank verschlossen hielt. Der junge Sebastian soll sich nachts heimlich das Buch geholt und es bei Mondlicht abgeschrieben haben -- sechs Monate lang, Nacht für Nacht. Als der Bruder es entdeckte, nahm er Sebastian die Abschrift weg.
+
+Ob die Geschichte stimmt? Niemand weiß es. Aber sie sagt etwas Wahres: Bach war besessen von Musik. Er wollte alles lernen, alles wissen, alles können.
+}
+
+\subsection{Karriere: Von Arnstadt nach Leipzig}
+
+Bachs Karriere war ein langsamer Aufstieg durch die deutsche Provinz:
+
+\begin{itemize}[leftmargin=2em]
+\item \textbf{1703-1707: Arnstadt} -- Organist einer kleinen Kirche. Erste Kompositionen. Erster Ärger mit den Vorgesetzten (er spielte zu kompliziert für den Chor).
+\item \textbf{1707-1708: Mühlhausen} -- Noch eine kleine Stadt, noch ein Organistenjob. Er heiratete seine Cousine Maria Barbara.
+\item \textbf{1708-1717: Weimar} -- Hoforganist beim Herzog von Sachsen-Weimar. Hier schrieb er die meisten seiner Orgelwerke.
+\item \textbf{1717-1723: Köthen} -- Kapellmeister am Hof von Fürst Leopold. Ein musikliebender Fürst, der Bach freie Hand gab. Hier entstanden die Brandenburgischen Konzerte.
+\item \textbf{1723-1750: Leipzig} -- Thomaskantor. 27 Jahre. Hier schrieb er die Matthäus-Passion, das Weihnachtsoratorium, die h-Moll-Messe -- und die Goldberg-Variationen.
+\end{itemize}
+
+\subsection{Zwei Ehen, zwanzig Kinder}
+
+Bach war zweimal verheiratet.
+
+\textbf{Maria Barbara Bach} (1684-1720): Seine Cousine. Sie heirateten 1707. Sie hatten sieben Kinder, von denen vier das Erwachsenenalter erreichten. 1720 starb Maria Barbara plötzlich, während Bach auf Reisen war. Er kam nach Hause und fand sie schon begraben.
+
+\textbf{Anna Magdalena Wilcke} (1701-1760): Sängerin am Hof von Köthen. Bach heiratete sie 1721 -- 16 Monate nach Maria Barbaras Tod. Sie hatten 13 Kinder, von denen sechs das Erwachsenenalter erreichten.
+
+\stelldirvor{%
+Zwanzig Kinder. Zehn starben als Babys oder kleine Kinder. Das bedeutet: Bach und seine Frauen erlebten zehnmal den Tod eines eigenen Kindes. Alle paar Jahre ein kleiner Sarg, ein Grab, eine Beerdigung. Und am nächsten Tag musste Bach wieder Musik für den Sonntag schreiben. Das war das normale Leben im 18. Jahrhundert. Es war brutal.
+}
+
+\subsection{Der schwierige Charakter}
+
+Bach war kein freundlicher Mensch. Die Quellen beschreiben ihn als:
+
+\begin{itemize}[leftmargin=2em]
+\item \textbf{Stolz:} Er wusste, dass er gut war, und er sagte es. Bescheidenheit war nicht seine Stärke.
+\item \textbf{Streitlustig:} Er lag ständig im Konflikt mit seinen Vorgesetzten. In Arnstadt zog er einen Degen gegen einen Schüler, den er beleidigt hatte.
+\item \textbf{Perfektionistisch:} Er erwartete von anderen, was er von sich selbst erwartete -- und wurde wütend, wenn sie versagten.
+\item \textbf{Familienorientiert:} Er liebte seine Kinder und bildete sie aus. Vier seiner Söhne wurden selbst berühmte Komponisten.
+\end{itemize}
+
+\geschmark{%
+\textbf{Bach im Gefängnis:} 1717 wollte Bach seinen Job in Weimar aufgeben und nach Köthen wechseln. Der Herzog von Weimar weigerte sich, ihn gehen zu lassen. Bach bestand darauf. Der Herzog sperrte ihn für fast vier Wochen ins Gefängnis. Bach komponierte vermutlich während der Haft. Dann ließ der Herzog ihn endlich gehen -- ``mit ungnade'' (ungnädig entlassen).
+}
+
+\subsection{Das Ende: Blindheit und Tod}
+
+In seinen letzten Jahren wurde Bach blind. Er unterzog sich zwei Operationen durch den englischen ``Augenarzt'' John Taylor -- einen Quacksalber, der mit den gleichen Methoden auch Händel behandelte (und ebenfalls blind machte).
+
+Die Operationen halfen nicht. Bach verbrachte seine letzten Monate in Dunkelheit. Er diktierte seine letzte Komposition: einen Choral namens ``Vor deinen Thron tret ich hiermit''. Dann starb er -- am 28. Juli 1750, mit 65 Jahren.
+
+\geschmark{%
+\textbf{Bachs Grab} befindet sich heute in der Thomaskirche Leipzig. 1894 wurden seine sterblichen Überreste wiedergefunden und dorthin überführt. Er liegt jetzt dort, wo er 27 Jahre lang arbeitete -- unter dem Altar der Kirche, die er mit seiner Musik erfüllte.
+
+{\footnotesize Bildvorschlag: Wikimedia Commons ``BachGrab.jpg'' -- gemeinfrei.}
+}
+
+\newpage
+
+% -----------------------------------------------------------------------------
+\section{Glenn Gould: Der Mann}
+% -----------------------------------------------------------------------------
+
+Glenn Gould war kein normaler Pianist. Er war vielleicht der seltsamste, genialste, schwierigste Musiker des 20. Jahrhunderts.
+
+\subsection{Kindheit: Toronto}
+
+Glenn Herbert Gould wurde am 25. September 1932 in Toronto geboren -- weit weg von den Musikzentren Europas. Sein Vater verkaufte Pelze. Seine Mutter war Klavierlehrerin und entfernte Verwandte Edvard Griegs.
+
+Mit drei Jahren konnte Glenn Noten lesen. Mit fünf komponierte er eigene Stücke. Mit zehn wurde er am Royal Conservatory of Music aufgenommen. Mit 14 machte er seinen Abschluss -- als jüngster Student in der Geschichte der Schule.
+
+\stelldirvor{%
+Stell dir vor, du bist so begabt, dass Erwachsene dich wie einen Außerirdischen anschauen. Du bist 10, und du spielst besser als deine Lehrer. Du hast keine Freunde in deinem Alter, weil niemand dich versteht. Du bist allein mit deinem Genie. Das war Glenns Kindheit.
+}
+
+\subsection{Der Stuhl}
+
+Gould spielte sein ganzes Leben auf demselben Stuhl -- einem uralten Klappstuhl, den sein Vater für ihn gebaut hatte, als Glenn ein Kind war. Der Stuhl war viel zu niedrig. Goulds Ellbogen waren beim Spielen unter der Tastatur. Jeder Klavierlehrer hätte es verboten.
+
+Aber Gould brauchte diesen Stuhl. Er brachte ihn überall hin mit -- zu Konzerten, zu Aufnahmen, auf Tourneen. Wenn der Stuhl kaputt war (die Beine wurden immer kürzer, weil sie abgesägt wurden), ließ er ihn reparieren. Als der Stuhl schließlich unbrauchbar war, war Gould am Boden zerstört.
+
+\geschmark{%
+\textbf{Der Stuhl war so niedrig}, dass Goulds Kopf nur wenige Zentimeter über den Tasten schwebte. Er sah aus, als würde er sich über das Klavier beugen wie über eine Arbeit, die äußerste Konzentration erforderte. Kritiker fanden es lächerlich. Gould war es egal.
+}
+
+\subsection{Das Summen}
+
+Auf jeder Gould-Aufnahme hörst du es: ein Summen, Brummen, manchmal Singen. Das ist Gould, der beim Spielen die Melodien mitsummt. Er konnte es nicht abstellen. Er wusste, dass es störte. Er versuchte es zu unterdrücken. Es ging nicht.
+
+Toningenieure verzweifelten. Sie stellten Mikrofone anders auf, sie baten ihn aufzuhören, sie drohten. Nichts half. Das Summen blieb. Es ist heute Teil seines Sounds.
+
+\achteauf{Das Summen. Auf den Goldberg-Variationen, besonders 1981, hörst du es deutlich. Es ist nicht schön. Es ist nicht professionell. Aber es ist \textit{echt} -- ein Mensch, der so in der Musik versinkt, dass er sie unwillkürlich mitsingt.}
+
+\subsection{1955: Der Durchbruch}
+
+Gould war 22, als er die Goldberg-Variationen aufnahm. Er war unbekannt. Columbia Records wagte ein Risiko: Ein Debütalbum mit einem der schwierigsten Werke der Klavierliteratur, gespielt von einem Kanadier, den niemand kannte.
+
+Das Album wurde ein Sensation. Es verkaufte sich besser als jede andere Klassik-Platte des Jahres. Gould wurde über Nacht berühmt.
+
+\textbf{Warum?} Weil er Bach spielte, wie ihn niemand vorher gespielt hatte:
+\begin{itemize}[leftmargin=2em]
+\item Schnell, fast atemlos
+\item Klar, ohne Pedal, jede Stimme hörbar
+\item Ohne Sentimentalität, ohne Romantik
+\item Wie eine Maschine -- aber eine Maschine mit Seele
+\end{itemize}
+
+\subsection{Der Rückzug: Keine Konzerte mehr}
+
+Mit 31 Jahren gab Gould sein letztes Konzert. Dann hörte er auf. Für immer. Er hasste Konzerte -- die Nervosität, das Publikum, die Husten und Räuspern, die Erwartung. Er nannte Konzerte ``eine veraltete Form des Rituals''.
+
+Stattdessen konzentrierte er sich auf Studioaufnahmen. Dort hatte er Kontrolle. Er konnte Takes wiederholen, schneiden, perfektionieren. Er konnte die Temperatur einstellen (er brauchte es warm). Er konnte seine Handschuhe tragen (er trug oft Handschuhe, auch im Sommer). Er konnte allein sein.
+
+\stelldirvor{%
+Stell dir vor, du bist einer der berühmtesten Pianisten der Welt, und du hörst einfach auf, live zu spielen. Keine Tourneen, keine Auftritte, keine Standing Ovations. Du verschwindest in deinem Studio und lässt nur noch Aufnahmen von dir hören. Die Welt denkt, du bist verrückt. Vielleicht warst du es. Vielleicht warst du auch deiner Zeit voraus.
+}
+
+\subsection{Hypochondrie und Einsamkeit}
+
+Gould war ein extremer Hypochonder. Er fürchtete Krankheiten, Keime, Berührungen. Er trug Schichten von Kleidung, auch im Sommer. Er maß ständig seinen Blutdruck. Er nahm Berge von Pillen.
+
+Er lebte allein. Er hatte Beziehungen, aber keine hielt. Er telefonierte stundenlang -- nachts, wenn andere schliefen. Seine Freunde waren Stimmen am anderen Ende der Leitung.
+
+\geschmark{%
+Gould rief Menschen um 3 Uhr morgens an, um über Bach zu diskutieren. Manche fanden es charmant. Viele fanden es anstrengend. Er war sich des Unterschieds nicht bewusst.
+}
+
+\subsection{1981: Die Rückkehr}
+
+26 Jahre nach seinem Debüt nahm Gould die Goldberg-Variationen noch einmal auf. Warum?
+
+``Ich wollte sehen, ob ich nach all diesen Jahren noch etwas mit dem Stück anfangen kann, das ich nicht schon getan habe.''
+
+Er fand etwas: Langsamkeit. Die 1981er-Aufnahme dauert 51 Minuten -- 13 Minuten länger als 1955. Die Aria, die 1955 knapp zwei Minuten dauerte, dauert jetzt über drei Minuten. Gould spielt alle Wiederholungen. Er nimmt sich Zeit. Er atmet.
+
+\textbf{Der Unterschied:}
+
+\begin{center}
+\begin{tabular}{lcc}
+\toprule
+& \textbf{1955} & \textbf{1981} \\
+\midrule
+Gesamtdauer & 38:27 & 51:14 \\
+Aria & 1:54 & 3:03 \\
+Variation 25 & 4:47 & 7:08 \\
+Charakter & Jugend, Energie & Reife, Reflexion \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Der Tod}
+
+Am 25. September 1982 wurde Gould 50 Jahre alt. Eine Woche später, am 4. Oktober 1982, erlitt er einen schweren Schlaganfall. Er fiel ins Koma und starb am 4. Oktober.
+
+Er war allein. Er hatte keine Familie (im Sinne einer eigenen). Er hatte keine Kinder. Er hinterließ: seine Aufnahmen.
+
+Die Goldberg-Variationen von 1981 waren seine letzte Veröffentlichung. Es ist, als hätte er gewusst, dass es ein Abschied war.
+
+\zitat{Der junge Gould und der alte Gould sind wie zwei Zeugen desselben Ereignisses -- und beide sagen die Wahrheit.}{Unbekannt}
+
+\newpage
+
+% -----------------------------------------------------------------------------
+\section{Die unsichtbaren Helden}
+% -----------------------------------------------------------------------------
+
+Hinter Goulds legendären Aufnahmen stehen Menschen, deren Namen fast niemand kennt -- ohne die diese Musik aber nie so geklungen hätte.
+
+\subsection{Die Aufnahme 1955}
+
+\textbf{Howard H. Scott -- Toningenieur}
+
+Scott war der Toningenieur für Goulds Debütalbum. Er arbeitete in den Columbia 30th Street Studios in New York -- einer ehemaligen Kirche mit perfekter Akustik (dieselben Studios, in denen Miles Davis ``Kind of Blue'' aufnahm).
+
+Scott musste mit Goulds Eigenheiten umgehen: der niedrige Stuhl, das Summen, die ständigen Unterbrechungen. Er stellte die Mikrofone so auf, dass Goulds Stimme minimiert wurde -- was nie ganz gelang.
+
+\textbf{Die 30th Street Studios}
+
+Dieses Studio war legendär. Die hohen Decken der ehemaligen Kirche schufen einen natürlichen Hall, der Klavieraufnahmen eine besondere Wärme gab. Columbia Records nutzte es für Jazz, Klassik, Musical-Aufnahmen.
+
+\geschmark{%
+Das Studio wurde 1981 abgerissen -- im selben Jahr, als Gould seine zweite Goldberg-Aufnahme machte. Die 1955er-Aufnahme ist also auch ein Dokument eines Ortes, der nicht mehr existiert.
+}
+
+\subsection{Die Aufnahme 1981}
+
+\textbf{Samuel H. Carter -- Toningenieur}
+
+Carter war Goulds Stamm-Ingenieur in den späten Jahren. Er arbeitete mit Gould im Eaton's Auditorium in Toronto -- einem Konzertsaal, den Gould liebte und in dem er alle seine späten Aufnahmen machte.
+
+Carter verstand Goulds Arbeitsweise: lange Sessions, viele Takes, präzise Anweisungen. Er war geduldig, technisch brillant und loyal.
+
+\textbf{Gould als sein eigener Produzent}
+
+1981 war Gould sein eigener Produzent. Er schnitt die Aufnahmen selbst zusammen, wählte die besten Takes aus, bestimmte die Übergänge. Er saß nächtelang im Studio und hörte sich selbst zu.
+
+Das bedeutet: Die 1981er-Aufnahme ist nicht nur eine Interpretation der Goldberg-Variationen, sondern auch ein Akt der Selbst-Komposition. Gould wählte aus Dutzenden von Takes die perfekte Version jeder Passage.
+
+\stelldirvor{%
+Stell dir vor, du spielst dieselbe Passage 15 Mal. Jedes Mal anders. Dann sitzt du tagelang und hörst alle 15 Versionen. Du wählst Takt 1-4 aus Version 7, Takt 5-8 aus Version 12, den Rest aus Version 3. Das ist keine Performance mehr -- das ist Architektur aus Klang.
+}
+
+\subsection{Die Instrumente}
+
+\textbf{Der Steinway CD 318}
+
+Gould spielte fast alle seine Aufnahmen auf demselben Klavier: einem Steinway-Flügel mit der Seriennummer CD 318. Dieses Instrument wurde speziell für ihn präpariert -- mit leichterem Anschlag, klarerer Klangfarbe, weniger Nachhall.
+
+Als der CD 318 durch einen Transportschaden 1971 beschädigt wurde, war Gould am Boden zerstört. Er spielte nie wieder dasselbe. Manche sagen, die 1981er-Aufnahme klingt anders, weil Gould sein Instrument vermisste.
+
+\geschmark{%
+\textbf{Das Paradox:} Gould, der das Live-Konzert ablehnte, war völlig abhängig von einem einzelnen physischen Instrument. Er, der Musik als abstrakte Struktur verstand, konnte nur auf \textit{diesem} einen Klavier spielen. Der CD 318 steht heute im National Arts Centre in Ottawa -- ein Relikt und ein Denkmal.
+}
+
+\newpage
+
+% -----------------------------------------------------------------------------
+\section{Die anderen Interpreten}
+% -----------------------------------------------------------------------------
+
+Gould ist nicht der einzige. Hier sind andere Aufnahmen, die sich lohnen:
+
+\subsection{Auf dem Klavier}
+
+\textbf{Murray Perahia (2000):} Wärmer als Gould, weniger exzentrisch. Er lässt die Musik atmen, ohne sie zu zerren.
+
+\textbf{András Schiff (2003):} Strenger, aber mit tiefem Respekt für die Struktur. Er spielt alle Wiederholungen und variiert die Verzierungen.
+
+\textbf{Lang Lang (2020):} Kontrovers. Manche finden es zu romantisch, zu frei. Andere lieben die Emotionalität.
+
+\subsection{Auf dem Cembalo}
+
+So hat Bach es geschrieben. Der Klang ist völlig anders: trockener, perlender, ohne die Lautstärke-Dynamik des Klaviers.
+
+\textbf{Gustav Leonhardt (1965):} Der Pionier der historischen Aufführungspraxis. Streng, intellektuell.
+
+\textbf{Blandine Verlet (1992):} Poetischer als Leonhardt. Sie findet Wärme im Cembalo-Klang.
+
+\textbf{Jean Rondeau (2018):} Die junge Generation. Frisch, lebendig, manchmal überraschend.
+
+\geschmark{%
+\textbf{Welche Version für dich?}\\
+Wenn du anfängst: \textbf{Gould 1981}. Langsam genug, um alles zu hören.\\
+Wenn du Energie willst: \textbf{Gould 1955}. Jugendfeuer.\\
+Wenn du Wärme willst: \textbf{Perahia}.\\
+Wenn du das Original willst: \textbf{Leonhardt oder Rondeau} (Cembalo).
+}
+
+\newpage
+
+% =============================================================================
+% TEIL III: DIE ENTSTEHUNG
+% =============================================================================
+\teil{III}{DIE ENTSTEHUNG}
+
+% -----------------------------------------------------------------------------
+\section{Die Legende}
+% -----------------------------------------------------------------------------
+
+Die Geschichte, die jeder kennt, geht so:
+
+Graf Hermann Carl von Keyserling, russischer Gesandter am sächsischen Hof in Dresden, litt unter schrecklicher Schlaflosigkeit. In seinen schlaflosen Nächten ließ er sich von seinem Hauscembalisten vorspielen -- einem jungen Virtuosen namens Johann Gottlieb Goldberg.
+
+Der Graf bat Bach, ein Werk zu komponieren, das ``sanften und etwas munteren Charakters'' sei, um seine Nächte erträglicher zu machen.
+
+Bach lieferte. Der Graf war so entzückt, dass er Bach einen goldenen Becher voller Louisdor überreichte -- eine fürstliche Summe.
+
+\geschmark{%
+\textbf{Was davon ist wahr?}
+
+Diese Geschichte stammt aus Johann Nikolaus Forkels Bach-Biographie von 1802 -- über 60 Jahre nach der Entstehung des Werks. Historiker haben Zweifel:
+
+\begin{itemize}[leftmargin=2em]
+\item Goldberg wäre 1741 erst 14 Jahre alt gewesen -- sehr jung für ein so schwieriges Werk
+\item Bach erwähnte in seinem eigenen Handexemplar weder den Grafen noch Goldberg
+\item Die Widmung fehlt (Bach widmete wichtige Werke normalerweise ihren Auftraggebern)
+\end{itemize}
+
+Aber: Die Geschichte überlebte, weil sie eine tiefe Wahrheit enthält. Diese Musik \textit{tröstet}. Sie ist Medizin für ruhelose Seelen. Ob der Graf real war oder nicht -- was er sich wünschte, hat Bach geliefert.
+}
+
+\subsection{Der Titel}
+
+Bach nannte das Werk: ``Clavier Übung bestehend in einer ARIA mit verschiedenen Veraenderungen vors Clavicimbal mit 2 Manualen.''
+
+Kein Wort von Goldberg. Kein Wort von Schlaflosigkeit. Nur eine nüchterne Beschreibung: Aria mit Variationen, für Cembalo mit zwei Tastaturen.
+
+Der Name ``Goldberg-Variationen'' kam erst später -- durch Forkels Legende. Bach hätte ihn nicht wiedererkannt.
+
+\newpage
+
+% -----------------------------------------------------------------------------
+\section{Was Bach wirklich tat}
+% -----------------------------------------------------------------------------
+
+\subsection{Die Clavier-Übung}
+
+Die Goldberg-Variationen sind der vierte und letzte Teil von Bachs ``Clavier-Übung'' -- einer Sammlung von Werken für Tasteninstrumente, die er zwischen 1731 und 1741 veröffentlichte:
+
+\begin{itemize}[leftmargin=2em]
+\item \textbf{Teil I (1731):} Die sechs Partiten -- Tanzsuiten für Cembalo
+\item \textbf{Teil II (1735):} Das Italienische Konzert und die Französische Ouvertüre
+\item \textbf{Teil III (1739):} Orgelwerke, basierend auf dem Katechismus
+\item \textbf{Teil IV (1741):} Die Goldberg-Variationen
+\end{itemize}
+
+Das Wort ``Übung'' täuscht. Das sind keine Fingerübungen für Anfänger. Bach meinte: Werke zur Ausübung am Klavier. Meisterwerke zum Spielen.
+
+\subsection{Die Aria}
+
+Alles beginnt mit der Aria -- einer einfachen, zärtlichen Sarabande. Die Melodie ist schlicht, fast wie ein Kinderlied. Aber unter ihr liegt die Basslinie, die das ganze Werk tragen wird.
+
+Diese Aria stammt vermutlich aus einem Notenbüchlein, das Bach für seine Frau Anna Magdalena zusammenstellte (1725). Es ist Hausmusik. Liebesmusik. Intimität.
+
+\geschmark{%
+\textbf{Das Geheimnis der Variationen:} Die 30 Variationen variieren NICHT die Melodie der Aria. Sie variieren den BASS. Die 32 Noten der Basslinie bleiben in jeder Variation gleich -- nur die Oberstimmen ändern sich. Das macht die Einheit des Werks aus: Unter allem liegt dasselbe Fundament.
+}
+
+\subsection{Die Struktur}
+
+Bach war ein Architekt. Die Goldberg-Variationen sind ein Gebäude aus Zahlen:
+
+\begin{itemize}[leftmargin=2em]
+\item \textbf{30 Variationen} in 10 Dreiergruppen
+\item \textbf{Jede dritte Variation} ist ein Kanon (3, 6, 9, 12, 15, 18, 21, 24, 27)
+\item \textbf{Die Kanons steigen:} Einklang (1), Sekunde (2), Terz (3)... bis zur None (9)
+\item \textbf{Variation 16} ist die Ouvertüre -- der Wendepunkt in der Mitte
+\item \textbf{Variation 30} ist kein Kanon, sondern ein Quodlibet -- ein Witz
+\end{itemize}
+
+\stelldirvor{%
+Das ist, als würdest du ein Haus bauen mit einer perfekten Regel: Jedes dritte Zimmer muss eine Treppe haben, und jede Treppe ist einen Stock höher als die letzte. Aber innerhalb dieser Regel ist jedes Zimmer anders -- groß, klein, hell, dunkel, traurig, fröhlich. Struktur UND Freiheit. Das ist Bach.
+}
+
+\newpage
+
+% -----------------------------------------------------------------------------
+\section{Die Veröffentlichung}
+% -----------------------------------------------------------------------------
+
+1741 wurden die Goldberg-Variationen in Nürnberg gedruckt -- von Balthasar Schmid, einem Verleger, der auch andere Bach-Werke herausgab. Es war teuer: Ein Exemplar kostete mehrere Taler, mehr als ein Arbeiter in einer Woche verdiente.
+
+Das Werk wurde bewundert -- aber nicht weit verbreitet. Es war zu schwer für Amateure, zu lang für Konzerte, zu komplex für den Geschmack der Zeit.
+
+\geschmark{%
+\textbf{Bachs Ruf zu Lebzeiten:} Bach war bekannt, aber nicht berühmt. Er galt als großer Organist und als gelehrter Komponist -- aber seine Musik galt als ``altmodisch''. Der galante Stil seines Sohnes Carl Philipp Emanuel war modern. Bach kümmerte das nicht. Er schrieb für die Ewigkeit.
+}
+
+\subsection{Die Wiederentdeckung}
+
+Nach Bachs Tod (1750) wurde er vergessen. Seine Musik verstaubte in Archiven. Erst 1829 -- 79 Jahre später -- führte Felix Mendelssohn die Matthäus-Passion wieder auf. Das war der Beginn der Bach-Renaissance.
+
+Die Goldberg-Variationen wurden langsam wiederentdeckt. Im 19. Jahrhundert spielte man sie selten -- zu lang, zu schwer, zu ``intellektuell''. Erst im 20. Jahrhundert wurden sie zum Klassiker.
+
+Und dann kam Gould.
+
+\newpage
+
+% =============================================================================
+% TEIL IV: DIE MUSIK
+% =============================================================================
+\teil{IV}{DIE MUSIK}
+
+Jetzt hören wir.
+
+Nimm dir Zeit. Lies eine Variation, höre sie in beiden Versionen, lies wieder, höre wieder.
+
+% -----------------------------------------------------------------------------
+\section{Die Aria}
+% -----------------------------------------------------------------------------
+
+{\color{mediumgray}\textit{Dauer: Gould 1955: 1:54 / Gould 1981: 3:03}}
+
+\vspace{0.5em}
+
+Alles beginnt hier. Eine Sarabande -- ein langsamer Tanz im Dreiertakt. Die Melodie ist schlicht, fast kindlich. Aber unter ihr liegt die Basslinie, die das ganze Werk tragen wird.
+
+\achteauf{Die Verzierungen. Die Melodie ist mit Trillern und Vorschlägen geschmückt -- wie Spitze auf einem Kleid. Bach schrieb sie genau vor. Gould interpretiert sie unterschiedlich in 1955 und 1981.}
+
+\vergleich{Schnell, geschäftsmäßig, fast ungeduldig. Der junge Gould will zu den Variationen. Die Aria ist nur der Startschuss.}{Langsam, zärtlich, jede Note ausgekostet. Der alte Gould weiß: Das ist ein Abschied. Die Aria ist schon das ganze Werk im Kleinen.}
+
+\stelldirvor{%
+Der 22-jährige Gould sagt: ``Komm, lass uns anfangen!''\\
+Der 48-jährige Gould sagt: ``Warte. Hör zu. Das hier ist kostbar.''
+}
+
+\newpage
+
+% -----------------------------------------------------------------------------
+\section{Variationen 1--10: Der Aufstieg}
+% -----------------------------------------------------------------------------
+
+\variation{1}{G-Dur, 3/4-Takt}
+\note{Ein fröhlicher Tanz. Die Hände springen über die Tasten wie jemand, der Treppen hochrennt.}
+\achteauf{Die Synkopen -- Betonungen auf unerwarteten Schlägen. Bach swingt.}
+\vergleich{Rasant, virtuos, brillant.}{Ruhiger, aber immer noch lebendig.}
+
+\variation{2}{G-Dur, 2/4-Takt}
+\note{Zwei Stimmen unterhalten sich. Ein Dialog, ein Frage-Antwort-Spiel.}
+\achteauf{Die Pausen. Beide Stimmen \textit{atmen} -- sie sprechen nicht übereinander.}
+
+\variation{3}{G-Dur, 12/8-Takt} \kanon{im Einklang}
+\note{Der erste Kanon! Eine Stimme beginnt, die zweite folgt -- exakt gleich, nur versetzt.}
+\achteauf{Versuche, beide Stimmen gleichzeitig zu verfolgen. Es ist schwer -- aber genau das ist das Spiel.}
+
+\variation{4}{G-Dur, 3/8-Takt}
+\note{Ein Passepied -- ein schneller französischer Tanz. Elegant, leichtfüßig.}
+
+\variation{5}{G-Dur, 3/4-Takt}
+\note{Die erste virtuose Variation. Beide Hände jagen einander, kreuzen sich, fliegen.}
+\achteauf{Die Handkreuzungen. Im Original für zwei Manuale (zwei Tastaturen) geschrieben. Auf einem modernen Klavier müssen die Hände \textit{übereinander} spielen.}
+\vergleich{Rasend schnell. Die Hände sind ein Wirbel.}{Etwas langsamer, aber mit mehr Gewicht.}
+
+\variation{6}{G-Dur, 3/8-Takt} \kanon{in der Sekunde}
+\note{Die zweite Stimme ist einen Ton höher -- sie ``klettert'' über die erste.}
+
+\variation{7}{G-Dur, 6/8-Takt}
+\note{Ein Siciliano -- wiegend, pastoral, fast schläfrig. Nach der Virtuosität: Ruhe.}
+\achteauf{Den punktierten Rhythmus: lang-kurz, lang-kurz.}
+
+\variation{8}{G-Dur, 3/4-Takt}
+\note{Wieder Virtuosität! Zwei Stimmen jagen einander.}
+
+\variation{9}{G-Dur, 4/4-Takt} \kanon{in der Terz}
+\note{Ein ruhiger Kanon, nachdenklich. Die Terz klingt warm, versöhnlich.}
+\vergleich{Flüssig, vorwärtsdrängend.}{Meditativ, fast hypnotisch.}
+
+\variation{10}{G-Dur, 2/2-Takt}
+\note{Eine Fughetta -- eine kleine Fuge. Vier Stimmen, streng, gelehrt.}
+\achteauf{Die Einsätze der Stimmen. Erst eine, dann zwei, dann drei, dann vier.}
+
+\newpage
+
+% -----------------------------------------------------------------------------
+\section{Variationen 11--20: Die Mitte}
+% -----------------------------------------------------------------------------
+
+\variation{11}{G-Dur, 12/16-Takt}
+\note{Schnelle Figuren, die sich überschneiden. Virtuos, aber verspielt.}
+
+\variation{12}{G-Dur, 3/4-Takt} \kanon{in der Quarte}
+\note{Ein Kanon, der sich dreht wie eine Spirale.}
+
+\variation{13}{G-Dur, 3/4-Takt}
+\note{Zärtlichkeit. Die rechte Hand singt eine lange Melodie über sanften Arpeggien.}
+\achteauf{Die Stille. Diese Variation braucht Raum.}
+\vergleich{Schön, aber flüssig.}{Herzzerreißend langsam. Jede Note tropft.}
+
+\variation{14}{G-Dur, 3/4-Takt}
+\note{Triller, Sprünge, Ornamente. Nach der Zärtlichkeit: Brillanz.}
+
+\variation{15}{g-Moll, 2/4-Takt} \kanon{in der Quinte}
+\note{Die erste Moll-Variation! Plötzlich: Schatten. Der Kanon ist \textit{umgekehrt} -- die zweite Stimme geht abwärts, während die erste aufwärts geht.}
+\achteauf{Die Traurigkeit. Nach 14 Dur-Variationen ist dieses g-Moll wie ein Stich ins Herz.}
+\vergleich{Dunkel, aber vorwärtsdrängend.}{Tief, langsam, bitter.}
+
+\vspace{1em}
+{\color{bachgold}\rule{\textwidth}{0.5pt}}
+\vspace{1em}
+
+\variation{16}{G-Dur, 2/2-Takt -- OUVERTÜRE}
+\note{Die Mitte des Werks! Eine französische Ouvertüre: erst majestätisch langsam (wie ein König, der einzieht), dann schnell fugatisch.}
+\achteauf{Den Bruch. Zwei völlig verschiedene Charaktere in einer Variation. Das ist der Wendepunkt.}
+
+\geschmark{%
+Die französische Ouvertüre war am Hof Ludwigs XIV. entstanden -- feierliche Musik für den Einzug des Sonnenkönigs. Bach zitiert diese Tradition ironisch: Kein König betritt hier den Raum, nur die zweite Hälfte des Werks beginnt.
+}
+
+\variation{17}{G-Dur, 3/4-Takt}
+\note{Nach der Ouvertüre: virtuose Zwei-Hand-Arbeit. Energie, Aufbruch.}
+
+\variation{18}{G-Dur, 2/2-Takt} \kanon{in der Sexte}
+\note{Ein strenger Kanon. Die Sexte klingt offen, weit.}
+
+\variation{19}{G-Dur, 3/8-Takt}
+\note{Tänzerisch, charmant. Ein Menuett-Charakter.}
+
+\variation{20}{G-Dur, 3/4-Takt}
+\note{Virtuosität pur! Beide Hände spielen schnellste Läufe.}
+\vergleich{Halsbrecherisch schnell.}{Immer noch virtuos, aber mit mehr Atem.}
+
+\newpage
+
+% -----------------------------------------------------------------------------
+\section{Variationen 21--30: Der Abstieg}
+% -----------------------------------------------------------------------------
+
+\variation{21}{g-Moll, 4/4-Takt} \kanon{in der Septime}
+\note{Wieder Moll! Ein düsterer Kanon, chromatisch. Die Septime klingt dissonant.}
+\achteauf{Die Chromatik -- absteigende Halbtöne. Barocke Rhetorik für Schmerz.}
+
+\variation{22}{G-Dur, 2/2-Takt}
+\note{Eine kleine Fuge. Nach dem Moll-Schmerz: Ordnung, Struktur, Trost durch Form.}
+
+\variation{23}{G-Dur, 3/4-Takt}
+\note{Schnelle Läufe, virtuos, aber spielerisch.}
+
+\variation{24}{G-Dur, 9/8-Takt} \kanon{in der Oktave}
+\note{Ein wiegender Kanon. Die Oktave bedeutet: dieselben Töne, nur höher. Ein Spiegel.}
+
+\variation{25}{g-Moll, 3/4-Takt}
+\note{Die ``Schwarze Perle''. Die längste, tiefste, traurigste Variation. Chromatik, Vorhalte, Seufzer.}
+\achteauf{Die Länge. Diese Variation ist ein ganzes Stück für sich -- eine Meditation über Vergänglichkeit.}
+\vergleich{Ausdrucksvoll, aber Gould behält Tempo. 4:47.}{Quälend langsam. Jeder Ton ist ein Abschied. 7:08. Das ist Goulds Vermächtnis.}
+
+\geschmark{%
+Variation 25 ist das emotionale Zentrum. Sie steht fast am Ende -- als würde Bach sagen: Bevor die Freude zurückkehrt, müssen wir durch das Tal der Tränen.
+}
+
+\variation{26}{G-Dur, 18/16-Takt}
+\note{Nach der Trauer: ein Wirbel! Zwei verschiedene Rhythmen gleichzeitig.}
+
+\variation{27}{G-Dur, 6/8-Takt} \kanon{in der None}
+\note{Der letzte Kanon. Die None -- fast eine Oktave plus Sekunde. Die weiteste Entfernung.}
+
+\variation{28}{G-Dur, 3/4-Takt}
+\note{Ein Trillerfest. Beide Hände spielen lange Triller. Es glitzert.}
+
+\variation{29}{G-Dur, 3/4-Takt}
+\note{Volle, massive Akkorde. Nach all der Polyphonie: Macht.}
+\vergleich{Kraftvoll, triumphierend.}{Mit mehr Gewicht, fast orchestral.}
+
+\variation{30}{G-Dur, 4/4-Takt -- QUODLIBET}
+\note{Die Überraschung! Kein Kanon, sondern ein Quodlibet -- mehrere Volkslieder gleichzeitig.}
+\achteauf{Die Melodien! ``Ich bin so lang nicht bei dir g'west'' und ``Kraut und Rüben haben mich vertrieben''. Bach macht einen Witz.}
+
+\geschmark{%
+Die Bach-Familie sang bei ihren Treffen Quodlibets -- lustige Mash-ups von Volksliedern. Es war ihr Familienspaß. Bach beendet sein intellektuellstes Werk mit einem Gassenhauer. Als würde er sagen: Das alles war keine Mathematik. Es war Freude. Es war Familie.
+}
+
+\newpage
+
+% -----------------------------------------------------------------------------
+\section{Aria da capo}
+% -----------------------------------------------------------------------------
+
+{\color{mediumgray}\textit{Die Aria kehrt zurück -- und doch ist alles anders.}}
+
+\vspace{1em}
+
+Nach 30 Variationen, nach einer Reise durch Trauer und Freude, Virtuosität und Stille -- kehrt die Aria zurück. Dieselben Noten wie am Anfang.
+
+Aber du bist nicht mehr derselbe.
+
+Du hast 30 Variationen im Ohr. Du weißt, was aus dieser Basslinie entstanden ist. Wenn du die Aria jetzt hörst, hörst du das ganze Werk mit.
+
+\achteauf{Deine eigene Reaktion. Fühlst du dich zuhause? Erleichtert? Traurig?}
+
+\vergleich{Schnell, wie am Anfang. Das Werk ist ein Kreis, der sich schließt. Der junge Gould rennt weiter.}{Noch langsamer als am Anfang. Gould nimmt Abschied. Von Bach. Von der Musik. Vom Leben. Die letzten Töne verhallen. Ein Jahr später war er tot.}
+
+\zitat{Die Aria da capo ist kein Ende. Sie ist eine Frage: Willst du noch einmal von vorne beginnen?}{Unbekannt}
+
+\newpage
+
+% =============================================================================
+% TEIL V: DANACH
+% =============================================================================
+\teil{V}{DANACH}
+
+% -----------------------------------------------------------------------------
+\section{Was die Goldberg-Variationen veränderten}
+% -----------------------------------------------------------------------------
+
+\subsection{Für die Musik}
+
+Die Goldberg-Variationen bewiesen, dass Variationen mehr sein können als Dekoration. Sie können ein Universum sein.
+
+Nach Bach wagten sich andere an monumentale Variationswerke:
+
+\begin{itemize}[leftmargin=2em]
+\item \textbf{Beethoven: Diabelli-Variationen} (1823) -- 33 Variationen über einen banalen Walzer. Beethoven zeigte, dass man aus wenig viel machen kann.
+\item \textbf{Brahms: Händel-Variationen} (1861) -- Brahms studierte Bach intensiv. Diese Variationen sind eine Verbeugung.
+\item \textbf{Rzewski: The People United Will Never Be Defeated} (1975) -- 36 Variationen über ein chilenisches Protestlied. Bach im 20. Jahrhundert.
+\end{itemize}
+
+\subsection{Für Glenn Gould}
+
+Die Goldberg-Variationen machten Gould berühmt -- und definierten ihn. Er konnte nie davon loskommen. Alles, was er spielte, wurde mit den Goldberg verglichen.
+
+Am Ende kehrte er zurück. Die 1981er-Aufnahme war sein Abschied -- nicht nur von Bach, sondern von der Musik, vom Leben. Es ist eine der berühmtesten Aufnahmen der Klassik.
+
+\subsection{Für uns}
+
+Die Goldberg-Variationen lehren etwas über Zeit.
+
+Der junge Gould spielte, als hätte er unendlich viel davon. Der alte Gould spielte, als wüsste er, dass sie begrenzt ist. Beide hatten recht.
+
+Wenn du jung bist, rennst du. Wenn du älter wirst, gehst du. Das Stück bleibt dasselbe. Du bist es, der sich verändert.
+
+\newpage
+
+% -----------------------------------------------------------------------------
+\section{Weiterführende Musik}
+% -----------------------------------------------------------------------------
+
+Wenn dir die Goldberg-Variationen gefallen haben:
+
+\subsection{Von Bach}
+
+\textbf{Das Wohltemperierte Klavier} -- 48 Präludien und Fugen in allen Tonarten. Ein Universum.
+
+\textbf{Die Cello-Suiten} -- Sechs Suiten für Cello solo. Einsamkeit in Musik.
+
+\textbf{Die Kunst der Fuge} -- Bachs letztes, unvollendetes Werk. 14 Fugen über ein Thema. Mathematik als Musik.
+
+\textbf{Die Matthäus-Passion} -- Das Meisterwerk. Drei Stunden Drama über die Kreuzigung Christi.
+
+\subsection{Von anderen}
+
+\textbf{Beethoven: Diabelli-Variationen} -- Der einzige würdige Nachfolger der Goldberg.
+
+\textbf{Schubert: Impromptus} -- Intimität, Schönheit, Traurigkeit.
+
+\textbf{Chopin: 24 Préludes} -- Alle Tonarten, wie Bach. Aber romantisch.
+
+\textbf{Ligeti: Études} -- Bach im 20. Jahrhundert, zerlegt und neu zusammengesetzt.
+
+\newpage
+
+% =============================================================================
+% ANHANG
+% =============================================================================
+\appendix
+
+\section{Glossar}
+
+\textbf{Aria} -- Ein Lied oder ein sangliches Instrumentalstück. Die Aria der Goldberg-Variationen ist eine Sarabande (langsamer Tanz).
+
+\textbf{Barock} -- Die Musikepoche von etwa 1600 bis 1750. Bach steht am Ende dieser Epoche.
+
+\textbf{Cembalo} -- Ein Tasteninstrument, bei dem die Saiten gezupft werden (nicht geschlagen wie beim Klavier). Der Klang ist trockener, leiser, ohne Dynamik.
+
+\textbf{Chromatik} -- Bewegung in Halbtönen. Im Barock oft als Zeichen von Schmerz oder Klage verwendet.
+
+\textbf{Fuge} -- Ein Stück, in dem ein Thema von mehreren Stimmen imitiert wird. Die Stimmen ``fliehen'' voreinander (lat. fuga = Flucht).
+
+\textbf{Kanon} -- Ein Stück, in dem eine Stimme eine andere exakt imitiert, zeitversetzt. ``Bruder Jakob'' ist ein Kanon.
+
+\textbf{Kontrapunkt} -- Die Kunst, mehrere selbstständige Melodien gleichzeitig zu führen. Bach war der größte Meister.
+
+\textbf{Manual} -- Eine Tastatur. Die Goldberg-Variationen sind für ein Cembalo mit zwei Manualen geschrieben.
+
+\textbf{Quodlibet} -- Ein Stück, das mehrere bekannte Melodien gleichzeitig kombiniert. Wörtlich: ``Was beliebt''.
+
+\textbf{Sarabande} -- Ein langsamer Tanz im Dreiertakt. Ursprünglich aus Spanien.
+
+\textbf{Variation} -- Eine Veränderung eines Themas. Die Goldberg-Variationen variieren nicht die Melodie, sondern den Bass.
+
+\newpage
+
+\section{Zeitleiste}
+
+\begin{tabular}{p{2cm}p{11.5cm}}
+\toprule
+\textbf{Jahr} & \textbf{Ereignis} \\
+\midrule
+1685 & Johann Sebastian Bach wird in Eisenach geboren (21. März) \\
+1695 & Bachs Eltern sterben; er zieht zu seinem Bruder \\
+1703 & Erste Anstellung als Organist in Arnstadt \\
+1707 & Heirat mit Maria Barbara \\
+1708 & Anstellung in Weimar \\
+1717 & Bach wird inhaftiert, dann entlassen; Wechsel nach Köthen \\
+1720 & Maria Barbara stirbt \\
+1721 & Heirat mit Anna Magdalena \\
+1723 & Anstellung als Thomaskantor in Leipzig \\
+1725 & Notenbüchlein für Anna Magdalena (enthält möglicherweise die Aria) \\
+\textbf{1741} & \textbf{Die Goldberg-Variationen werden veröffentlicht} \\
+1747 & Bach besucht Friedrich den Großen in Potsdam \\
+1749 & Bach erblindet nach zwei Augenoperationen \\
+1750 & Bach stirbt in Leipzig (28. Juli) \\
+\midrule
+1932 & Glenn Gould wird in Toronto geboren (25. September) \\
+\textbf{1955} & \textbf{Gould nimmt die Goldberg-Variationen auf (Juni)} \\
+1964 & Goulds letztes Konzert (10. April) \\
+\textbf{1981} & \textbf{Gould nimmt die Goldberg-Variationen erneut auf (April--Mai)} \\
+1982 & Gould stirbt in Toronto (4. Oktober), eine Woche nach seinem 50. Geburtstag \\
+\bottomrule
+\end{tabular}
+
+\newpage
+
+\section{Bildnachweis}
+
+Alle verwendeten Bilder sind gemeinfrei (Public Domain):
+
+\textbf{Wikimedia Commons:}
+\begin{itemize}[leftmargin=2em]
+\item Elias Gottlob Haussmann: Porträt von Johann Sebastian Bach (1746 oder 1748). Original im Stadtgeschichtlichen Museum Leipzig. Datei: Johann\_Sebastian\_Bach.jpg
+\end{itemize}
+
+\textbf{Library of Congress, Prints \& Photographs Division:}
+\begin{itemize}[leftmargin=2em]
+\item Stadtansicht Leipzig, 19. Jahrhundert (ppmsca-00273)
+\item Cembalo/Harpsichord, historische Aufnahme (cph-3c09860)
+\end{itemize}
+
+\vspace{0.5em}
+{\small Die Inhalte der Library of Congress sind gemeinfrei und können frei verwendet werden. Empfohlene Quellenangabe: ``Library of Congress, Prints \& Photographs Division.'' Die Haussmann-Porträts von Bach sind gemeinfrei, da der Künstler vor mehr als 100 Jahren verstorben ist (Elias Gottlob Haussmann, 1695--1774).}
+
+\geschmark{%
+\textbf{Hinweis zu Glenn Gould:} Da Glenn Gould 1982 starb, sind die meisten Fotos von ihm noch urheberrechtlich geschützt (Schutzfrist: 70 Jahre nach Tod des Urhebers). Für persönliche, nicht-kommerzielle Projekte können Fotos aus Pressearchiven oder von Sony/Columbia verwendet werden. Für eine Veröffentlichung wäre eine Lizenz nötig. Alternativ: Zeichnungen, stilisierte Darstellungen, oder Fotos des Covers der Schallplatten (die als Produktfotos oft anders lizenziert sind).
+}
+
+\newpage
+
+\section{Quellen und weiterführende Literatur}
+
+\subsection{Bücher}
+
+\textbf{Johann Nikolaus Forkel: Über Johann Sebastian Bachs Leben, Kunst und Kunstwerke} (1802)\\
+Die erste Bach-Biographie. Hier stammt die Goldberg-Legende her.
+
+\textbf{Christoph Wolff: Johann Sebastian Bach: The Learned Musician} (2000)\\
+Die moderne Standard-Biographie. Gründlich, wissenschaftlich, lesbar.
+
+\textbf{Peter Williams: Bach: The Goldberg Variations} (2001)\\
+Cambridge University Press. Die detaillierteste Analyse des Werks.
+
+\textbf{Kevin Bazzana: Wondrous Strange: The Life and Art of Glenn Gould} (2004)\\
+Die beste Gould-Biographie. Einfühlsam, detailliert.
+
+\textbf{Douglas Hofstadter: Gödel, Escher, Bach} (1979)\\
+Ein wildes Buch über Mathematik, Kunst und Bewusstsein. Bach ist einer der drei Helden.
+
+\subsection{Filme}
+
+\textbf{Genius Within: The Inner Life of Glenn Gould} (2009)\\
+Dokumentarfilm über Gould. Interviews, Archivmaterial.
+
+\textbf{32 Short Films About Glenn Gould} (1993)\\
+Ein experimenteller Film -- 32 kurze Episoden, wie 32 Variationen.
+
+\textbf{Glenn Gould: Off the Record / On the Record} (1959/1960)\\
+National Film Board of Canada. Frühe Dokumentation des jungen Gould.
+
+\textbf{Glenn Gould: Hereafter} (2006)\\
+Regie: Bruno Monsaingeon. Tiefgehende Würdigung seines Vermächtnisses.
+
+\subsection{Webseiten}
+
+\textbf{Bach Digital} (bach-digital.de)\\
+Digitalisierte Originalmanuskripte. Du kannst Bachs Handschrift sehen.
+
+\textbf{Wikimedia Commons}\\
+Gemeinfreie Bilder zu Bach, Leipzig, Barock.
+
+\newpage
+
+\section{Hörvorschläge}
+
+Wenn dir die \textit{Goldberg-Variationen} gefallen haben:
+
+\textbf{Mehr von Johann Sebastian Bach:}
+\begin{itemize}[leftmargin=2em]
+    \item \textbf{Das Wohltemperierte Klavier} --- 48 Präludien und Fugen in allen Tonarten. Die Bibel des Klaviers.
+    \item \textbf{Die Kunst der Fuge} --- Bachs letztes, unvollendetes Werk. Kontrapunkt in Perfektion.
+    \item \textbf{Cello-Suiten} --- Sechs Suiten für Solo-Cello. Tiefe Schönheit.
+    \item \textbf{Brandenburgische Konzerte} --- Sechs Orchesterwerke. Lebensfreude pur.
+    \item \textbf{Matthäus-Passion} --- Bachs größtes Vokalwerk. Drei Stunden Erhabenheit.
+\end{itemize}
+
+\textbf{Verschiedene Interpretationen der Goldberg-Variationen:}
+\begin{itemize}[leftmargin=2em]
+    \item \textbf{Glenn Gould 1955} --- Jung, schnell, revolutionär.
+    \item \textbf{Glenn Gould 1981} --- Reif, langsam, meditativ.
+    \item \textbf{Murray Perahia (2000)} --- Warm, singend, romantisch.
+    \item \textbf{András Schiff (2001)} --- Klar, strukturiert, historisch informiert.
+    \item \textbf{Auf dem Cembalo:} Gustav Leonhardt, Pierre Hantaï --- so hat Bach es gehört.
+\end{itemize}
+
+\textbf{Die Verbindung:}
+\begin{itemize}[leftmargin=2em]
+    \item \textbf{Mozart \& Haydn} --- Das nächste Buch dieser Trilogie.
+    \item \textbf{Beethoven: Die Neunte} --- Das letzte Buch dieser Trilogie.
+\end{itemize}
+
+\vfill
+
+\begin{center}
+{\color{bachgold}\rule{0.4\textwidth}{0.5pt}}
+
+\vspace{1em}
+
+Für meine Kinder mit {\color{bachgold}\heartsuit}
+
+\vspace{0.5cm}
+
+{\small Dieses Buch ist ein Geschenk\\
+und darf und soll weitergereicht werden.}
+
+\vspace{1em}
+
+\textit{``Soli Deo Gloria'' --- Gott allein die Ehre}\\[0.3em]
+{\small--- Johann Sebastian Bach}
+
+\vspace{2em}
+
+\textbf{\color{bachbrown}Klassik-Trilogie: Buch 1 von 3}
+
+\vspace{0.5em}
+
+{\small Weiter mit Mozart \& Haydn}
+\end{center}
+
+\end{document}

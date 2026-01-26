@@ -1,0 +1,1339 @@
+%!TEX program = xelatex
+\documentclass[11pt,a4paper]{article}
+
+% === PAKETE ===
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\usepackage{parskip}
+\usepackage{enumitem}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage{tabularx}
+\usepackage{booktabs}
+\usepackage{wrapfig}
+\usepackage{caption}
+\usepackage{float}
+
+% === SCHRIFTEN (Klassik: elegant, zeitlos) ===
+\setmainfont{Palatino}
+\setsansfont{Optima}
+
+% === SEITENGEOMETRIE ===
+\geometry{
+    a4paper,
+    left=2.5cm,
+    right=2.5cm,
+    top=2.5cm,
+    bottom=2.5cm
+}
+
+% === FARBEN (Wiener Klassik: elegant, hell, würdevoll) ===
+\definecolor{mozartblau}{HTML}{1E3A5F}
+\definecolor{haydngold}{HTML}{C9A227}
+\definecolor{wienrot}{HTML}{8B2942}
+\definecolor{hellblau}{HTML}{E8F1F8}
+\definecolor{hellgold}{HTML}{FFF8E7}
+\definecolor{darkgray}{HTML}{333333}
+\definecolor{mediumgray}{HTML}{666666}
+\definecolor{softgray}{HTML}{f5f5f5}
+
+% === TITEL-FORMATIERUNG ===
+\titleformat{\section}
+    {\Large\bfseries\sffamily\color{mozartblau}}
+    {}{0em}{}
+\titleformat{\subsection}
+    {\large\bfseries\sffamily\color{wienrot}}
+    {}{0em}{}
+\titleformat{\subsubsection}
+    {\normalsize\bfseries\sffamily\color{haydngold}}
+    {}{0em}{}
+
+% === HYPERLINKS ===
+\hypersetup{
+    colorlinks=true,
+    linkcolor=mozartblau,
+    urlcolor=wienrot
+}
+
+% === KOPF/FUSSZEILE ===
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{mediumgray}Mozart \& Haydn -- Die Wiener Klassik}
+\fancyhead[R]{\small\sffamily\color{mediumgray}Hören Lernen}
+\fancyfoot[C]{\small\sffamily\color{mediumgray}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+% === CUSTOM COMMANDS ===
+
+% Timecode für Hörhinweise
+\newcommand{\timecode}[1]{%
+    \vspace{0.5em}
+    {\sffamily\bfseries\color{haydngold}#1}
+    \vspace{0.2em}
+}
+
+% Listening Note
+\newcommand{\note}[1]{%
+    \par\hspace{1em}{\small\color{mediumgray}#1}
+}
+
+% Achte auf
+\newcommand{\achteauf}[1]{%
+    \par\hspace{1em}{\small\color{darkgray}\textbf{ACHTE AUF:} #1}
+}
+
+% Person-Profil
+\newcommand{\person}[3]{%
+    \vspace{0.5em}
+    \par{\sffamily\bfseries\color{mozartblau}#1} {\small\color{mediumgray}-- #2}
+    \par\hspace{1em}{\small\color{darkgray}#3}
+    \vspace{0.3em}
+}
+
+% Zitat
+\newcommand{\zitat}[2]{%
+    \begin{center}
+    \textit{``#1''}\\[0.3em]
+    {\small-- #2}
+    \end{center}
+}
+
+% Info-Box (allgemein)
+\newcommand{\geschmark}[1]{%
+    \vspace{0.5em}
+    \noindent\fcolorbox{haydngold}{hellgold}{%
+        \parbox{0.93\textwidth}{%
+            \small\color{darkgray}
+            #1
+        }%
+    }
+    \vspace{0.5em}
+}
+
+% Stell dir vor (Analogien)
+\newcommand{\stelldirvor}[1]{%
+    \vspace{0.5em}
+    \noindent\fcolorbox{wienrot}{softgray}{%
+        \parbox{0.93\textwidth}{%
+            \small\color{darkgray}
+            \textbf{Stell dir vor:} #1
+        }%
+    }
+    \vspace{0.5em}
+}
+
+% Verbindung zu Bach/Goldberg
+\newcommand{\bachbox}[1]{%
+    \vspace{0.5em}
+    \noindent\fcolorbox{mozartblau}{hellblau}{%
+        \parbox{0.93\textwidth}{%
+            \small\color{mozartblau}
+            \textbf{Erinnerst du dich an die Goldberg-Variationen?} #1
+        }%
+    }
+    \vspace{0.5em}
+}
+
+% Vorausblick auf Beethoven
+\newcommand{\beethovenbox}[1]{%
+    \vspace{0.5em}
+    \noindent\fcolorbox{wienrot}{softgray}{%
+        \parbox{0.93\textwidth}{%
+            \small\color{wienrot}
+            \textbf{Vorausblick auf Beethovens Neunte:} #1
+        }%
+    }
+    \vspace{0.5em}
+}
+
+% Bild-Platzhalter
+\newcommand{\bildplatzhalter}[3]{%
+    \vspace{0.5em}
+    \begin{center}
+    \fbox{\parbox{0.8\textwidth}{%
+        \centering\small\color{mediumgray}
+        \vspace{2em}
+        [BILD: #2]\\[0.5em]
+        {\footnotesize #3}
+        \vspace{2em}
+    }}
+    \end{center}
+    \vspace{0.5em}
+}
+
+% Echtes Bild
+\newcommand{\bild}[3]{%
+    \vspace{0.5em}
+    \begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{#1}
+    \caption*{\small #2\\{\footnotesize #3}}
+    \end{figure}
+    \vspace{0.5em}
+}
+
+% Graphicspath für Bilder
+\graphicspath{{/Users/gr/tmp/images/}}
+
+% Teil-Überschrift
+\newcommand{\teil}[2]{%
+    \newpage
+    \thispagestyle{empty}
+    \vspace*{5cm}
+    \begin{center}
+    {\huge\sffamily\color{wienrot}TEIL #1}\\[1cm]
+    {\Large\sffamily\color{mozartblau}#2}\\[0.5cm]
+    {\color{haydngold}\rule{6cm}{0.5pt}}
+    \end{center}
+    \newpage
+}
+
+% === DOKUMENT ===
+\begin{document}
+
+% =============================================================================
+% TITELSEITE
+% =============================================================================
+\thispagestyle{empty}
+\begin{center}
+\vspace*{2cm}
+
+{\small\sffamily\color{mediumgray}HÖREN LERNEN -- KLASSIK \#2}
+
+\vspace{0.5cm}
+
+{\small\sffamily\color{wienrot}Nach Bach, vor Beethoven: Die Vollendung}
+
+\vspace{1cm}
+
+{\Large\sffamily\color{haydngold}JOSEPH HAYDN}
+
+\vspace{0.3cm}
+
+{\Large\sffamily\color{mozartblau}WOLFGANG AMADEUS MOZART}
+
+\vspace{0.5cm}
+
+{\Huge\bfseries\sffamily\color{wienrot}DIE WIENER KLASSIK}
+
+\vspace{1cm}
+
+{\color{haydngold}\rule{8cm}{0.5pt}}
+
+\vspace{1cm}
+
+{\Large\sffamily\color{mozartblau}Zwei Genies, eine Epoche}
+
+\vspace{0.5cm}
+
+{\normalsize Mit detaillierter Analyse von Mozarts Symphonie Nr. 41 ``Jupiter''\\[0.3em]
+Für Menschen, die verstehen wollen, wie Perfektion klingt}
+
+\vspace{1.5cm}
+
+\bild{mozart_portrait_1780.jpg}{Wolfgang Amadeus Mozart -- Gemälde von Johann Nepomuk della Croce}{Detail aus dem Familienporträt, ca. 1780/81, gemeinfrei}
+
+\vspace{1cm}
+
+{\normalsize Haydn: 1732--1809~·~Mozart: 1756--1791}
+
+\vspace{0.5cm}
+
+{\small Wien, die Hauptstadt der Musik}
+
+\vspace{1.5cm}
+
+\textit{``Ihr Sohn ist der größte Komponist, den ich kenne.''}\\[0.3em]
+{\small-- Joseph Haydn zu Leopold Mozart, 1785}
+
+\end{center}
+\newpage
+
+% =============================================================================
+% INHALTSVERZEICHNIS
+% =============================================================================
+\thispagestyle{empty}
+\tableofcontents
+\newpage
+
+% =============================================================================
+% EINFÜHRUNG
+% =============================================================================
+\section*{Bevor du beginnst}
+\addcontentsline{toc}{section}{Bevor du beginnst}
+
+Dieses Buch ist anders als die anderen in dieser Reihe.
+
+Es handelt nicht von einem Werk, sondern von \textit{zwei Menschen} und einer \textit{Epoche}. Es erzählt, wie zwei Genies -- eines älter, eines jünger -- sich trafen, sich bewunderten und gemeinsam die Musik erfanden, die wir ``klassisch'' nennen.
+
+\bachbox{%
+Im ersten Buch dieser Reihe hast du Bachs Goldberg-Variationen gehört. Du hast gelernt, was Kontrapunkt ist: mehrere Melodien gleichzeitig, die zusammenpassen. Du hast gelernt, was Variation bedeutet: ein Thema nehmen und verwandeln.
+
+Das war das \textbf{Fundament}. Jetzt kommt das Gebäude.
+}
+
+\vspace{1em}
+
+Haydn und Mozart nahmen, was Bach geschaffen hatte, und bauten darauf die \textbf{klassische Form}: Die Symphonie, das Streichquartett, die Sonate, das Konzert. Sie erfanden die Sprache, in der Beethoven später schreien würde.
+
+\beethovenbox{%
+Im dritten Buch wirst du Beethovens Neunte hören -- das Werk, das alles sprengt. Aber ohne Haydn und Mozart ist die Neunte undenkbar. Beethoven lernte von beiden. Er studierte ihre Werke. Er ging über sie hinaus -- aber nur, weil sie ihm den Weg gezeigt hatten.
+}
+
+\subsection*{Wie du dieses Buch liest}
+
+\textbf{Teil I: Die Reise} -- Lies zuerst die Geschichte. Wer waren diese beiden Menschen? Wo kamen sie her? Wie trafen sie sich?
+
+\textbf{Teil II: Die zwei Gipfel} -- Dann lernst du ihre größten Symphonien kennen: Haydns ``London'' und Mozarts ``Jupiter''. Du verstehst, was sie erreichten.
+
+\textbf{Teil III: Das Werk} -- Dann hörst du Mozarts ``Jupiter'' im Detail, Satz für Satz, Takt für Takt. Das ist das Herzstück dieses Buches.
+
+\textbf{Teil IV: Die Brücke zu Beethoven} -- Wie führt alles zur Neunten?
+
+\geschmark{%
+\textbf{Empfohlene Aufnahmen der Jupiter-Symphonie:}
+\begin{itemize}[leftmargin=1em]
+\item \textbf{Karl Böhm, Berliner Philharmoniker (1962)} -- Würdevoll, klassisch, perfekt ausbalanciert
+\item \textbf{Nikolaus Harnoncourt, Concentus Musicus (1988)} -- Historisch informiert, lebendig, überraschend
+\end{itemize}
+}
+
+\newpage
+
+% =============================================================================
+% TEIL I: DIE REISE
+% =============================================================================
+\teil{I}{DIE REISE}
+
+% -----------------------------------------------------------------------------
+\section{Zwei Anfänge}
+% -----------------------------------------------------------------------------
+
+Sie hätten unterschiedlicher nicht sein können.
+
+\subsection{Joseph Haydn: Der Selfmade-Mann}
+
+\bild{haydn_portrait_1792.jpg}{Joseph Haydn -- Der ``Vater der Symphonie''}{Gemälde von Thomas Hardy, 1792, gemeinfrei}
+
+Joseph Haydn wurde 1732 in Rohrau geboren, einem Dorf an der österreichisch-ungarischen Grenze. Sein Vater war Stellmacher -- er baute Räder für Kutschen. Seine Mutter war Köchin.
+
+Mit sechs Jahren wurde Joseph als Chorknabe nach Hainburg geschickt, dann nach Wien, in den Chor des Stephansdoms. Er hatte eine wunderschöne Stimme -- bis sie brach. Mit 17 wurde er auf die Straße gesetzt. Kein Geld, keine Verbindungen, keine Zukunft.
+
+Was tat er? Er übte. Er lernte. Er hungerte und komponierte. Er spielte in Straßenbands, gab Unterricht, schlief in Dachkammern. Zehn Jahre lang kämpfte er sich nach oben.
+
+\geschmark{%
+Haydn war Autodidakt. Er lernte Komposition aus Büchern -- vor allem aus einem Traktat von Johann Joseph Fux und aus den Werken von Carl Philipp Emanuel Bach (dem Sohn von Johann Sebastian). Er hatte keinen berühmten Lehrer, keinen reichen Vater. Alles, was er wurde, wurde er aus eigener Kraft.
+}
+
+1761, mit 29 Jahren, bekam er endlich eine feste Stelle: Vizekapellmeister beim Fürsten Esterházy, einer der reichsten Familien Europas. Er blieb fast 30 Jahre.
+
+\subsection{Wolfgang Amadeus Mozart: Das Wunderkind}
+
+\bild{mozart_jung_1763.jpg}{Der junge Mozart am Klavier -- Das berühmteste Wunderkind der Geschichte}{Gemälde, ca. 1763, gemeinfrei}
+
+Wolfgang Amadeus Mozart wurde 1756 in Salzburg geboren -- 24 Jahre nach Haydn. Sein Vater Leopold war Vizekapellmeister am Hof des Erzbischofs, ein angesehener Musiker und Pädagoge.
+
+Mit drei Jahren hörte Wolfgang seiner älteren Schwester Nannerl beim Klavierüben zu -- und begann selbst zu spielen. Mit fünf komponierte er seine ersten Stücke. Mit sechs spielte er vor der Kaiserin Maria Theresia in Wien.
+
+Leopold erkannte sofort, was er hatte: ein Genie, ein Wunder, eine Geldquelle. Er nahm Wolfgang und Nannerl auf Tournee durch Europa. London, Paris, Rom, München -- überall spielte das Wunderkind, überall staunten die Mächtigen.
+
+\stelldirvor{%
+Du bist sechs Jahre alt. Du sitzt vor der Kaiserin von Österreich und spielst Klavier. Dann verbinden sie dir die Augen -- und du spielst weiter. Dann legen sie ein Tuch über die Tasten -- und du spielst weiter. Du bist kein Kind mehr. Du bist ein Phänomen.
+}
+
+Aber Wunderkinder werden erwachsen. Und erwachsene Ex-Wunderkinder sind weniger interessant. Mozart kämpfte sein ganzes Leben mit diesem Fluch: Er war zu früh zu gut gewesen.
+
+\subsection{Der Unterschied}
+
+\begin{center}
+\begin{tabular}{p{6cm}p{6cm}}
+\toprule
+\textbf{Haydn} & \textbf{Mozart} \\
+\midrule
+Arm geboren & In Musikerfamilie geboren \\
+Autodidakt & Vom Vater unterrichtet \\
+Späte Anerkennung (mit 29) & Frühe Anerkennung (mit 6) \\
+Eine feste Stelle (30 Jahre) & Freischaffend, unsicher \\
+Langes Leben (77 Jahre) & Kurzes Leben (35 Jahre) \\
+Über 100 Symphonien & 41 Symphonien \\
+``Papa Haydn'' & ``Das ewige Kind'' \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\newpage
+
+% -----------------------------------------------------------------------------
+\section{Die Welt, in der sie lebten}
+% -----------------------------------------------------------------------------
+
+\subsection{Das 18. Jahrhundert}
+
+Das 18. Jahrhundert war das Zeitalter der Aufklärung. Die Menschen begannen, an die Vernunft zu glauben -- an Wissenschaft, an Fortschritt, an die Möglichkeit, die Welt zu verstehen und zu verbessern.
+
+\textbf{1776:} Die amerikanische Unabhängigkeitserklärung -- ``Alle Menschen sind gleich erschaffen.''
+
+\textbf{1781:} Kant veröffentlicht die ``Kritik der reinen Vernunft'' -- Philosophie wird Wissenschaft.
+
+\textbf{1789:} Die Französische Revolution -- Freiheit, Gleichheit, Brüderlichkeit.
+
+Die Musik spiegelte diese Ideale wider: Klarheit, Balance, Proportion. Keine barocken Exzesse mehr, keine endlosen Verzierungen. Die klassische Musik wollte \textit{verständlich} sein -- wie ein gut gebautes Argument.
+
+\subsection{Wien: Die Hauptstadt der Musik}
+
+Wien war das Zentrum. Hier lebte der Kaiser. Hier versammelten sich die Adeligen aus dem ganzen Habsburgerreich. Und sie alle liebten Musik.
+
+\geschmark{%
+In Wien gab es mehr Musiker pro Einwohner als irgendwo sonst in Europa. Jeder Adelige hatte sein eigenes Orchester oder zumindest ein Streichquartett. Musik war kein Luxus -- sie war Lebensstil. Bei Diners wurde gespielt, bei Empfängen, bei Bällen. Ein Adeliger, der keine Musik verstand, war kein richtiger Adeliger.
+}
+
+Haydn lebte nicht in Wien selbst -- er war beim Fürsten Esterházy in Eisenstadt und später in Eszterháza, einem Schloss in Ungarn. Aber sein Ruf reichte bis Wien und darüber hinaus.
+
+Mozart zog 1781 nach Wien, brach mit seinem Arbeitgeber, dem Erzbischof von Salzburg, und versuchte, als freier Künstler zu überleben. Es war ein Wagnis -- und es ging fast schief.
+
+\newpage
+
+% -----------------------------------------------------------------------------
+\section{Wie man im 18. Jahrhundert Musik hörte}
+% -----------------------------------------------------------------------------
+
+Vergiss alles, was du über Musikhören weißt. Das 18. Jahrhundert war eine völlig andere Welt.
+
+\subsection{Keine Aufnahmen}
+
+Es gab keine Möglichkeit, Musik zu konservieren. Keine Schallplatten, keine CDs, kein Streaming. Wenn du Mozarts Jupiter-Symphonie hören wolltest, musstest du in ein Konzert gehen -- oder hoffen, dass jemand sie in deinem Salon spielte.
+
+Das bedeutet: Mozart selbst hörte die meisten seiner Werke nur wenige Male. Manche vielleicht nur einmal -- bei der Uraufführung. Dann waren sie weg.
+
+\geschmark{%
+\textbf{Das Paradox:} Mozart schrieb über 600 Werke. Die meisten hörte er nie so, wie wir sie heute hören -- wieder und wieder, jedes Detail analysierbar. Er schrieb aus der Vorstellung heraus. Die Musik existierte in seinem Kopf, bevor sie in der Welt existierte.
+}
+
+\subsection{Musik als soziales Ereignis}
+
+Konzerte waren selten -- und teuer. Die meiste Musik erklang in privaten Räumen:
+
+\textbf{Im Salon:} Adelige hielten regelmäßig Musikabende ab. Ein Streichquartett, ein Klavierkonzert, eine Arie. Die Gäste hörten zu, plauderten, aßen.
+
+\textbf{In der Kirche:} Jeden Sonntag erklang Musik -- Messen, Motetten, Orgelwerke. Das war kostenlos, für jeden zugänglich.
+
+\textbf{Im Theater:} Opern waren das Massenmedium der Zeit. Hier traf sich die ganze Stadt -- vom Fürsten bis zum Handwerker.
+
+\stelldirvor{%
+Du lebst in Wien, 1788. Du hörst, dass Mozart eine neue Symphonie geschrieben hat. Aber es gibt kein Konzert. Niemand führt sie auf. Du wirst sie vielleicht nie hören -- es sei denn, du kennst jemanden, der ein Orchester hat.
+
+Das war normal. Die meisten Menschen hörten die meiste Musik nie.
+}
+
+\subsection{Das Instrument im Haus}
+
+Wer selbst Musik machen wollte, brauchte ein Instrument -- und die Fähigkeit, es zu spielen. Das Klavier wurde im 18. Jahrhundert zum bürgerlichen Statussymbol. Wer ein Klavier hatte, konnte Mozarts Sonaten spielen -- oder es zumindest versuchen.
+
+\textbf{Noten waren teuer.} Eine gedruckte Partitur kostete so viel wie ein Arbeiter in einer Woche verdiente. Deshalb wurden Noten oft abgeschrieben -- von Hand, mühsam, fehleranfällig.
+
+\subsection{Der Unterschied zu heute}
+
+\textbf{Damals:} Musik war ein Ereignis. Selten, kostbar, unwiederbringlich. Du hörtest aufmerksam, weil du nicht wusstest, ob du es je wieder hören würdest.
+
+\textbf{Heute:} Musik ist überall. Du kannst die Jupiter-Symphonie beim Kochen hören, beim Joggen, auf dem Weg zur Arbeit. Die Seltenheit ist verschwunden -- und damit auch etwas von der Kostbarkeit.
+
+\geschmark{%
+\textbf{Was gewonnen wurde:} Du kannst Mozart hören, wann immer du willst. Du kannst Aufnahmen vergleichen, Partituren studieren, jedes Detail analysieren.
+
+\textbf{Was verloren ging:} Die Einmaligkeit. Das Gefühl, dass dieser Moment -- dieses Konzert, diese Aufführung -- nie wiederkehren wird. Mozart wusste das. Wir haben es vergessen.
+}
+
+\newpage
+
+% -----------------------------------------------------------------------------
+\section{Die Begegnung}
+% -----------------------------------------------------------------------------
+
+1785. Wien. Ein Abend, der in die Geschichte einging.
+
+Joseph Haydn, 53 Jahre alt, der berühmteste Komponist Europas, besucht das Haus von Wolfgang Amadeus Mozart, 29 Jahre alt, das ehemalige Wunderkind.
+
+Mozart hat sechs Streichquartette komponiert -- und er hat sie Haydn gewidmet. An diesem Abend werden drei davon gespielt. Mozart selbst spielt Bratsche. Haydn hört zu.
+
+Nach dem Konzert nimmt Haydn Leopold Mozart beiseite -- Wolfgangs Vater ist zu Besuch -- und sagt:
+
+\zitat{Ich sage Ihnen vor Gott, als ein ehrlicher Mann: Ihr Sohn ist der größte Komponist, den ich von Person und dem Namen nach kenne. Er hat Geschmack und überdies die größte Kompositionswissenschaft.}{Joseph Haydn zu Leopold Mozart, 1785}
+
+Das war keine Höflichkeit. Das war das Urteil eines Meisters über einen anderen Meister.
+
+\subsection{Was sie voneinander lernten}
+
+\textbf{Mozart lernte von Haydn:}
+\begin{itemize}[leftmargin=2em]
+\item Die \textbf{Entwicklung} -- wie man ein kleines Motiv nimmt und daraus einen ganzen Satz baut
+\item Den \textbf{Witz} -- Überraschungen, falsche Erwartungen, Humor in der Musik
+\item Die \textbf{Streichquartett-Technik} -- vier gleichberechtigte Stimmen im Gespräch
+\end{itemize}
+
+\textbf{Haydn lernte von Mozart:}
+\begin{itemize}[leftmargin=2em]
+\item Die \textbf{Chromatik} -- kühne Harmonien, überraschende Modulationen
+\item Die \textbf{Oper} -- dramatische Kontraste, auch in Instrumentalmusik
+\item Die \textbf{Tiefe} -- Emotionen, die über das Gefällige hinausgehen
+\end{itemize}
+
+Sie waren keine Rivalen. Sie waren Bewunderer. Haydn war 24 Jahre älter, aber er hatte keine Angst vor dem jüngeren Genie. Er lernte von ihm -- und Mozart lernte zurück.
+
+\geschmark{%
+Mozart nannte Haydn seinen ``geliebten Freund''. Haydn weinte, als Mozart 1791 starb. Er sagte: ``Die Nachwelt wird in 100 Jahren kein solches Talent wieder sehen.''
+}
+
+\newpage
+
+% -----------------------------------------------------------------------------
+\section{Ihre Wege}
+% -----------------------------------------------------------------------------
+
+\subsection{Haydn: Der lange Weg nach oben}
+
+Haydn blieb bei den Esterházys bis 1790. Dreißig Jahre im Dienst eines Fürsten -- aber was für ein Dienst! Er hatte ein eigenes Orchester, ein eigenes Opernhaus, unbegrenzte Möglichkeiten zu experimentieren.
+
+Er schrieb über 100 Symphonien. Nicht weil er musste -- weil er wollte. Jede Symphonie war ein Experiment: Was passiert, wenn ich das Menuett vor den langsamen Satz stelle? Was passiert, wenn ich die Pauken allein spielen lasse? Was passiert, wenn das Finale beginnt, als wäre es der Anfang?
+
+1790 starb Fürst Nikolaus Esterházy. Sein Nachfolger interessierte sich nicht für Musik. Haydn war frei -- und sofort kam ein Angebot aus London.
+
+Johann Peter Salomon, ein deutscher Impresario, bot ihm ein Vermögen: Zwei Reisen nach London, zwölf neue Symphonien, Konzerte vor begeistertem Publikum. Haydn, fast 60 Jahre alt, sagte ja.
+
+Die ``Londoner Symphonien'' (Nr. 93--104) wurden sein Triumph. Endlich hörte ihn nicht nur der Adel, sondern die Öffentlichkeit. Er wurde gefeiert wie ein Rockstar.
+
+\subsection{Mozart: Der kurze Flug}
+
+Mozart hatte weniger Glück. Nach dem Bruch mit dem Erzbischof 1781 versuchte er, in Wien als freier Künstler zu überleben. Die ersten Jahre waren gut -- Konzerte, Opern, Schüler. ``Die Entführung aus dem Serail'' (1782) war ein Erfolg. ``Le nozze di Figaro'' (1786) ein noch größerer.
+
+Aber dann wendete sich das Blatt. Der Geschmack änderte sich. Die Adeligen, die ihn unterstützt hatten, starben oder verloren ihr Geld. Mozart verschuldete sich, bettelte bei Freunden, zog von Wohnung zu Wohnung.
+
+1791, mit 35 Jahren, schrieb er ``Die Zauberflöte'' -- seinen größten Opernerfolg. Er schrieb das Requiem -- unvollendet. Und dann starb er, am 5. Dezember 1791, in Armut.
+
+\stelldirvor{%
+Du bist der größte Komponist deiner Zeit. Du hast Opern geschrieben, die heute noch gespielt werden. Du hast Symphonien geschrieben, die heute noch Menschen zu Tränen rühren. Und du stirbst mit 35, in Schulden, und wirst in einem Massengrab beerdigt.
+
+Das war Mozart.
+}
+
+\newpage
+
+% =============================================================================
+% TEIL II: DIE ZWEI GIPFEL
+% =============================================================================
+\teil{II}{DIE ZWEI GIPFEL}
+
+% -----------------------------------------------------------------------------
+\section{Haydn: Symphonie Nr. 104 ``London''}
+% -----------------------------------------------------------------------------
+
+{\color{mediumgray}\textit{D-Dur~·~1795~·~Haydns letzte Symphonie}}
+
+\vspace{0.5em}
+
+\subsection{Das Werk}
+
+Die Symphonie Nr. 104 ist Haydns Abschied von der Gattung, die er erfunden hat. Er war 63 Jahre alt, am Höhepunkt seines Ruhms. Er hätte noch mehr schreiben können -- aber er wusste, wann Schluss war.
+
+\geschmark{%
+Haydn schrieb in sein Tagebuch nach der Uraufführung: ``Der Saal war voll von einer ausgewählten Gesellschaft. Das ganze Konzert wurde mit Zufriedenheit aufgenommen, aber besonders das letzte Andante, wegen seiner einzigartigen Melodie.'' Haydn war kein Mann großer Worte -- ``Zufriedenheit'' war für ihn das höchste Lob.
+}
+
+\subsection{Die vier Sätze}
+
+\textbf{I. Adagio -- Allegro (D-Dur)}\\
+Ein langsamer, düsterer Beginn -- dann explodiert das Allegro mit einem volksliedhaften Thema. Das ist Haydns Markenzeichen: aus dem Einfachen das Komplexe entwickeln.
+
+\textbf{II. Andante (G-Dur)}\\
+Die ``einzigartige Melodie'', die Haydn erwähnte. Schlicht, schön, unvergesslich. Variationen darüber, aber nie überladen.
+
+\textbf{III. Menuetto (D-Dur)}\\
+Ein rustikales Menuett -- fast ein Ländler, ein Bauerntanz. Haydn vergisst nie, woher er kommt.
+
+\textbf{IV. Finale: Spiritoso (D-Dur)}\\
+Ein Thema, das klingt wie ein kroatisches Volkslied (Haydn war in der Nähe der kroatischen Grenze aufgewachsen). Brillant, virtuos, triumphierend.
+
+\subsection{Was du hörst}
+
+\begin{itemize}[leftmargin=2em]
+\item \textbf{Entwicklung:} Wie Haydn aus einem kleinen Motiv einen ganzen Satz baut
+\item \textbf{Überraschungen:} Plötzliche Pausen, falsche Schlüsse, Witz
+\item \textbf{Orchesterfarben:} Wie er die Instrumente gegeneinander setzt
+\item \textbf{Freude:} Diese Musik lächelt
+\end{itemize}
+
+\beethovenbox{%
+Beethoven studierte Haydns ``London''-Symphonie genau. Die Art, wie Haydn ein Thema entwickelt -- es zerlegt, umkehrt, neu zusammensetzt -- wurde Beethovens wichtigstes Werkzeug. In der Neunten hörst du das überall: das berühmte ``Schicksals''-Motiv der Fünften (da-da-da-DUM) ist Haydn in Reinform.
+}
+
+\newpage
+
+% -----------------------------------------------------------------------------
+\section{Mozart: Symphonie Nr. 41 ``Jupiter''}
+% -----------------------------------------------------------------------------
+
+{\color{mediumgray}\textit{C-Dur, KV 551~·~1788~·~Mozarts letzte Symphonie}}
+
+\vspace{0.5em}
+
+\subsection{Das Werk}
+
+Die Symphonie Nr. 41 ist Mozarts Vermächtnis an die Gattung. Er schrieb sie im Sommer 1788, zusammen mit den Symphonien Nr. 39 und 40 -- drei Meisterwerke in sechs Wochen. Niemand weiß, warum er sie schrieb. Es gab keinen Auftrag. Vielleicht wollte er einfach zeigen, was möglich war.
+
+Den Namen ``Jupiter'' gab nicht Mozart -- er kam später, wahrscheinlich von Johann Peter Salomon, dem Londoner Impresario. Aber er passt: Das ist Musik von göttlicher Dimension.
+
+\geschmark{%
+Das Finale der ``Jupiter'' enthält eine \textbf{Fünffach-Fuge}: Fünf Themen, die gleichzeitig erklingen, sich umkreisen, ineinander verschränken. Es ist das komplexeste Stück Kontrapunkt seit Bach -- und es klingt leicht, fast spielerisch. Das ist Mozart: die größte Kunst, die nicht nach Kunst aussieht.
+}
+
+\subsection{Die vier Sätze}
+
+\textbf{I. Allegro vivace (C-Dur)}\\
+Ein heroisches Thema -- dann ein zärtliches. Dann Entwicklung, Drama, Triumph. Alles in perfekter Balance.
+
+\textbf{II. Andante cantabile (F-Dur)}\\
+Musik, die singt. Keine Oper, aber opernhaft. Eine Arie für Orchester.
+
+\textbf{III. Menuetto: Allegretto (C-Dur)}\\
+Eleganz, Anmut, ein Hauch von Chromatik. Das Trio ist dunkler -- ein Schatten über dem Tanz.
+
+\textbf{IV. Finale: Molto Allegro (C-Dur)}\\
+DIE Fuge. Der Gipfel. Alles, was Mozart konnte, in einem Satz.
+
+\bachbox{%
+Das Finale der ``Jupiter'' ist die Antwort auf Bach. Mozart nimmt die Kunst des Kontrapunkts -- die du in den Goldberg-Variationen gehört hast -- und verbindet sie mit der klassischen Sonatenform. Das Ergebnis ist etwas völlig Neues: Fuge und Drama in einem. Bach wäre stolz gewesen.
+}
+
+\subsection{Was du hörst}
+
+\begin{itemize}[leftmargin=2em]
+\item \textbf{Kontraste:} Laut/leise, hoch/tief, kraftvoll/zart -- alles in Balance
+\item \textbf{Melodien:} Jede Melodie ist singbar, unvergesslich
+\item \textbf{Kontrapunkt:} Im Finale: mehrere Melodien gleichzeitig
+\item \textbf{Perfektion:} Kein Ton zu viel, keiner zu wenig
+\end{itemize}
+
+\beethovenbox{%
+Beethoven kannte die ``Jupiter'' genau. Die Fuge im Finale der Neunten ist ohne Mozarts Vorbild undenkbar. Aber Beethoven fügt etwas hinzu, das Mozart nicht hatte: \textit{Worte}. In der Neunten singt ein Chor. Mozart ließ das Orchester singen -- Beethoven ließ Menschen singen.
+}
+
+\newpage
+
+% -----------------------------------------------------------------------------
+\section{Vergleich: Haydn und Mozart}
+% -----------------------------------------------------------------------------
+
+\begin{center}
+\begin{tabular}{p{6cm}p{6cm}}
+\toprule
+\textbf{Haydn: ``London''} & \textbf{Mozart: ``Jupiter''} \\
+\midrule
+Volksliedhaft & Kosmisch \\
+Witz, Überraschung & Perfektion, Balance \\
+Entwicklung aus kleinen Motiven & Große Melodien \\
+Erdung & Transzendenz \\
+Der Handwerker & Der Götterbote \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\vspace{1em}
+
+Beide Symphonien sind Meisterwerke. Aber sie sind unterschiedlich.
+
+\textbf{Haydn} ist wie ein Architekt, der aus Ziegelsteinen einen Palast baut. Du siehst die Steine, du bewunderst die Konstruktion. Das Einfache wird komplex.
+
+\textbf{Mozart} ist wie ein Zauberer, der den Palast aus dem Nichts erscheinen lässt. Du siehst die Konstruktion nicht -- du siehst nur die Schönheit. Das Komplexe wirkt einfach.
+
+\stelldirvor{%
+Haydn ist der Lehrer, der dir zeigt, wie man einen perfekten Satz schreibt. Mozart ist der Dichter, der einen Satz schreibt, den du nie vergisst.
+
+Beethoven war der Student, der von beiden lernte -- und dann den Satz in Flammen setzte.
+}
+
+\newpage
+
+% =============================================================================
+% TEIL III: DAS WERK -- MOZARTS JUPITER
+% =============================================================================
+\teil{III}{DAS WERK}
+
+{\Large\centering\color{mozartblau}Wolfgang Amadeus Mozart\\
+\textbf{Symphonie Nr. 41 ``Jupiter''}\\
+C-Dur, KV 551\\[0.5em]
+{\normalsize\color{mediumgray}Vollendet am 10. August 1788 in Wien}}
+
+\vspace{2em}
+
+Jetzt hören wir.
+
+Die ``Jupiter'' dauert etwa 33 Minuten. Vier Sätze, ein Bogen von der Kraft zur Transzendenz.
+
+\begin{center}
+\begin{tabular}{clcc}
+\toprule
+\textbf{Satz} & \textbf{Bezeichnung} & \textbf{Tonart} & \textbf{Dauer} \\
+\midrule
+I & Allegro vivace & C-Dur & ca. 11 Min. \\
+II & Andante cantabile & F-Dur & ca. 8 Min. \\
+III & Menuetto: Allegretto & C-Dur & ca. 5 Min. \\
+IV & Molto Allegro & C-Dur & ca. 9 Min. \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\geschmark{%
+\textbf{Empfohlene Aufnahme für die detaillierte Analyse:}\\
+\textbf{Karl Böhm, Berliner Philharmoniker (1962)} -- Die Timecodes in diesem Buch beziehen sich auf diese Aufnahme. Andere Aufnahmen können leicht abweichen.
+}
+
+\newpage
+
+% -----------------------------------------------------------------------------
+\section{Erster Satz: Allegro vivace}
+% -----------------------------------------------------------------------------
+
+{\color{mediumgray}\textit{Dauer: ca. 11 Minuten~·~C-Dur~·~Sonatenform}}
+
+\vspace{0.5em}
+
+\zitat{Dies ist heroische Musik -- aber Heroismus ohne Schweiß.}{Musikwissenschaftler Charles Rosen}
+
+\subsection*{Die Idee}
+
+Der erste Satz ist ein Drama in Miniatur. Zwei Charaktere -- ein heroisches Thema, ein zärtliches -- treffen aufeinander, kämpfen, versöhnen sich. Das ist die \textbf{Sonatenform}: Exposition (Vorstellung), Durchführung (Konflikt), Reprise (Lösung).
+
+\subsection*{Exposition: Die Themen (0:00 -- 4:30)}
+
+\timecode{0:00 -- 0:30 | Das erste Thema}
+\note{Das Orchester explodiert in C-Dur. Ein kraftvolles Thema: Fanfare der Bläser, Antwort der Streicher. Das ist das ``heroische'' Gesicht der Symphonie.}
+
+\achteauf{Den Dialog. Die Bläser rufen (laut) -- die Streicher antworten (leise). Frage und Antwort. Das ist klassische Rhetorik in Musik.}
+
+\timecode{0:30 -- 1:00 | Überleitung}
+\note{Das Thema wird entwickelt, fragmentiert. Die Tonart beginnt zu wandern. Wir verlassen C-Dur, suchen etwas Neues.}
+
+\timecode{1:00 -- 1:45 | Das zweite Thema}
+\note{Plötzlich: Zärtlichkeit. Eine singende Melodie in G-Dur, getragen von den Streichern. Das ist das ``weiche'' Gesicht der Symphonie.}
+
+\achteauf{Den Kontrast. Das erste Thema war Kraft. Das zweite ist Anmut. Beide gehören zusammen wie zwei Seiten einer Medaille.}
+
+\timecode{1:45 -- 3:00 | Weiteres Material}
+\note{Mozart fügt weitere Ideen hinzu -- ein tänzerisches Motiv, eine chromatische Passage. Alles Material für später.}
+
+\timecode{3:00 -- 4:30 | Schlussgruppe und Wiederholung}
+\note{Die Exposition endet triumphal. In historischen Aufführungen wurde sie wiederholt -- du hörst alles noch einmal.}
+
+\subsection*{Durchführung: Der Konflikt (4:30 -- 7:00)}
+
+\timecode{4:30 -- 5:30 | Beginn der Durchführung}
+\note{Mozart nimmt das erste Thema und zerlegt es. Fragmente erscheinen in verschiedenen Tonarten. Die Musik wird unruhig, suchend.}
+
+\achteauf{Die Modulationen. Die Tonart wechselt schnell: e-Moll, a-Moll, d-Moll. Das ist Spannung -- wir sind weit weg von zu Hause.}
+
+\timecode{5:30 -- 6:30 | Höhepunkt}
+\note{Die Spannung wächst. Dissonanzen, Synkopen, das Orchester kämpft. Das ist das Drama der Sonatenform.}
+
+\timecode{6:30 -- 7:00 | Rückleitung}
+\note{Langsam findet die Musik zurück nach C-Dur. Die Spannung löst sich. Wir sind fast zu Hause.}
+
+\subsection*{Reprise: Die Lösung (7:00 -- 11:00)}
+
+\timecode{7:00 -- 8:30 | Das erste Thema kehrt zurück}
+\note{C-Dur! Das heroische Thema, wie am Anfang. Aber jetzt klingt es triumphaler -- wir haben den Konflikt überstanden.}
+
+\timecode{8:30 -- 9:30 | Das zweite Thema in C-Dur}
+\note{Auch das zärtliche Thema kehrt zurück -- aber jetzt in C-Dur statt G-Dur. Die beiden Charaktere sind vereint.}
+
+\timecode{9:30 -- 11:00 | Coda}
+\note{Mozart fügt eine ausgedehnte Coda hinzu. Das erste Thema wird noch einmal gefeiert. Der Satz endet strahlend.}
+
+\bachbox{%
+Die Sonatenform ist wie ein Dialog: These, Antithese, Synthese. Bach kannte das noch nicht -- er schrieb in anderen Formen. Aber Mozarts Kunst der Entwicklung, der Variation, der Transformation: Das ist Bachs Erbe in neuer Gestalt.
+}
+
+\newpage
+
+% -----------------------------------------------------------------------------
+\section{Zweiter Satz: Andante cantabile}
+% -----------------------------------------------------------------------------
+
+{\color{mediumgray}\textit{Dauer: ca. 8 Minuten~·~F-Dur~·~Sonatenform}}
+
+\vspace{0.5em}
+
+\zitat{Das ist Musik, die singt -- auch ohne Worte.}{Nicht zugeschrieben}
+
+\subsection*{Die Idee}
+
+Der zweite Satz ist eine Arie für Orchester. ``Cantabile'' bedeutet ``singend'' -- und das ist es: eine Melodie, die atmet, die seufzt, die sich sehnt. Nach dem heroischen ersten Satz kommt Intimität.
+
+\subsection*{Das erste Thema (0:00 -- 2:00)}
+
+\timecode{0:00 -- 0:45 | Die Melodie}
+\note{Die Violinen beginnen mit gedämpften Saiten (con sordino). Eine lange, geschwungene Melodie in F-Dur. Darunter: pochende Begleitung, wie ein ruhiger Herzschlag.}
+
+\achteauf{Die Dämpfer. Die Violinen klingen verhangen, geheimnisvoll. Das ist nicht der strahlende Klang des ersten Satzes -- das ist Nacht, nicht Tag.}
+
+\timecode{0:45 -- 2:00 | Entwicklung des Themas}
+\note{Die Melodie wird weitergereicht: erst Violinen, dann Holzbläser, dann wieder Streicher. Jeder singt seinen Teil.}
+
+\subsection*{Das zweite Thema und Durchführung (2:00 -- 5:00)}
+
+\timecode{2:00 -- 3:00 | Das zweite Thema}
+\note{Ein neues Motiv, chromatischer, unruhiger. Die Harmonie wird komplexer. Ein Schatten fällt über die Musik.}
+
+\achteauf{Die Chromatik. Mozart fügt Halbtöne ein, die nicht ``dazugehören''. Das erzeugt Sehnsucht, Melancholie.}
+
+\timecode{3:00 -- 5:00 | Durchführung}
+\note{Die Themen werden verarbeitet, moduliert. Aber sanfter als im ersten Satz -- das ist ein innerer Konflikt, kein äußerer.}
+
+\subsection*{Reprise und Coda (5:00 -- 8:00)}
+
+\timecode{5:00 -- 7:00 | Rückkehr der Themen}
+\note{Beide Themen kehren zurück, in F-Dur. Die Spannung löst sich. Die Melodie singt weiter.}
+
+\timecode{7:00 -- 8:00 | Coda}
+\note{Ein sanfter Ausklang. Die Musik wird leiser, verabschiedet sich. Ein Seufzer.}
+
+\newpage
+
+% -----------------------------------------------------------------------------
+\section{Dritter Satz: Menuetto (Allegretto)}
+% -----------------------------------------------------------------------------
+
+{\color{mediumgray}\textit{Dauer: ca. 5 Minuten~·~C-Dur~·~Menuett mit Trio}}
+
+\vspace{0.5em}
+
+\subsection*{Die Idee}
+
+Das Menuett war ursprünglich ein Hoftanz -- elegant, gemessen, in Dreiertakt. Mozart verwandelt es in etwas Komplexeres: Ein Tanz, der nicht nur tanzt, sondern denkt.
+
+\subsection*{Menuett (0:00 -- 1:45)}
+
+\timecode{0:00 -- 0:45 | Das Thema}
+\note{Ein anmutiges Thema in C-Dur. Aber höre genau: Die Melodie hat eine chromatische Wendung, einen Hauch von Dunkelheit.}
+
+\achteauf{Die Chromatik. In Takt 3 und 4 sinkt die Melodie durch Halbtöne ab. Das ist typisch Mozart: Eleganz mit einem Tropfen Gift.}
+
+\timecode{0:45 -- 1:45 | Wiederholungen und Variationen}
+\note{Das Thema wird wiederholt, die zweite Hälfte entwickelt. Das Menuett endet, das Trio beginnt.}
+
+\subsection*{Trio (1:45 -- 3:15)}
+
+\timecode{1:45 -- 2:30 | Das Trio-Thema}
+\note{Wechsel zu weicheren Klängen. Die Holzbläser übernehmen. Das Thema ist legato, fließend -- ein Kontrast zum Menuett.}
+
+\achteauf{Den Klangwechsel. Das Menuett war Streicher-dominiert. Das Trio gehört den Holzbläsern. Zwei Farben, ein Satz.}
+
+\timecode{2:30 -- 3:15 | Fortsetzung und Ende}
+\note{Das Trio wird wiederholt. Dann: zurück zum Menuett (da capo).}
+
+\subsection*{Menuett da capo (3:15 -- 5:00)}
+
+\timecode{3:15 -- 5:00 | Wiederholung des Menuetts}
+\note{Das Menuett erklingt noch einmal -- diesmal ohne Wiederholungen. Der Satz endet, wie er begann.}
+
+\newpage
+
+% -----------------------------------------------------------------------------
+\section{Vierter Satz: Molto Allegro}
+% -----------------------------------------------------------------------------
+
+{\color{mediumgray}\textit{Dauer: ca. 9 Minuten~·~C-Dur~·~Sonatenform mit Fuge}}
+
+\vspace{0.5em}
+
+\zitat{Das Finale der Jupiter ist das Wunder der Musik: Komplexität, die wie Einfachheit klingt.}{Leonard Bernstein}
+
+\subsection*{Die Idee}
+
+Das Finale ist Mozarts Vermächtnis. Er nimmt die barocke Kunst der Fuge -- mehrere Melodien gleichzeitig -- und verbindet sie mit der klassischen Sonatenform. Das Ergebnis ist einzigartig: ein Satz, der Bach und die Zukunft in einem enthält.
+
+\subsection*{Die fünf Themen}
+
+Merke dir diese fünf Themen -- sie werden alle gleichzeitig erklingen:
+
+\textbf{Thema 1:} C-D-F-E (vier Noten, aufsteigend) -- das ``Jupiter-Motiv''
+
+\textbf{Thema 2:} Ein tänzerisches Motiv, synkopiert
+
+\textbf{Thema 3:} Eine absteigende Linie in Halben Noten
+
+\textbf{Thema 4:} Ein virtuoses Laufwerk in Achteln
+
+\textbf{Thema 5:} Eine aufsteigende Tonleiter
+
+\bachbox{%
+Das ``Jupiter-Motiv'' (C-D-F-E) ist uralt. Bach verwendete es. Händel verwendete es. Mozart zitiert die Geschichte -- und macht etwas völlig Neues daraus.
+}
+
+\subsection*{Exposition (0:00 -- 3:00)}
+
+\timecode{0:00 -- 0:30 | Thema 1: Das Jupiter-Motiv}
+\note{Vier Noten. C-D-F-E. Schlicht, fast kindlich. Aber aus diesen vier Noten wird Mozart ein Universum bauen.}
+
+\achteauf{Die Schlichtheit. Das Motiv ist so einfach, dass du es dir sofort merken kannst. Genau das ist Mozarts Genie.}
+
+\timecode{0:30 -- 1:00 | Thema 2 und 3}
+\note{Weitere Themen werden vorgestellt. Sie scheinen unabhängig -- aber warte ab.}
+
+\timecode{1:00 -- 2:00 | Überleitung zur Dominante}
+\note{Die Musik moduliert nach G-Dur. Thema 4 erscheint -- virtuose Läufe.}
+
+\timecode{2:00 -- 3:00 | Schlussgruppe}
+\note{Thema 5 und eine triumphale Schlussgruppe. Die Exposition ist komplett.}
+
+\subsection*{Durchführung (3:00 -- 5:30)}
+
+\timecode{3:00 -- 4:00 | Beginn}
+\note{Das Jupiter-Motiv wird zerlegt, durch verschiedene Tonarten gejagt. Fugato-Passagen erscheinen -- Vorgeschmack auf das Finale.}
+
+\achteauf{Die Fugato-Technik. Die Stimmen setzen nacheinander ein, jede mit demselben Motiv. Das ist Kontrapunkt -- mehrere Melodien gleichzeitig.}
+
+\timecode{4:00 -- 5:30 | Entwicklung und Rückleitung}
+\note{Die Spannung wächst, löst sich. Wir kehren nach C-Dur zurück.}
+
+\subsection*{Reprise (5:30 -- 7:30)}
+
+\timecode{5:30 -- 7:30 | Alle Themen in C-Dur}
+\note{Die Exposition wiederholt sich, diesmal alles in C-Dur. Wir nähern uns dem Höhepunkt.}
+
+\subsection*{Coda: Die Fünffach-Fuge (7:30 -- 9:00)}
+
+\timecode{7:30 -- 8:00 | Beginn der Coda}
+\note{Zuerst: einzelne Themen, fugiert. Thema 1 erscheint, dann Thema 2 als Gegenmelodie.}
+
+\timecode{8:00 -- 8:30 | Die Verdichtung}
+\note{Thema 3 kommt dazu. Drei Melodien gleichzeitig! Das Orchester klingt wie ein riesiger Chor.}
+
+\timecode{8:30 -- 8:45 | ALLE FÜNF THEMEN GLEICHZEITIG}
+\note{DER Moment. Alle fünf Themen erklingen gleichzeitig, übereinander geschichtet, perfekt ineinander verzahnt. Das ist Kontrapunkt auf dem höchsten Niveau, das je erreicht wurde.}
+
+\achteauf{Die einzelnen Stimmen. Versuche, jedes Thema zu hören -- die vier Noten (C-D-F-E), den Tanz, die langen Noten, die Läufe, die Tonleiter. Sie sind alle da. Gleichzeitig. Perfekt.}
+
+\timecode{8:45 -- 9:00 | Schluss}
+\note{Ein triumphaler Schluss. C-Dur, strahlend. Das Orchester feiert. Ende.}
+
+\beethovenbox{%
+Die Fuge im Finale der Neunten ist Mozarts Erbe. Beethoven nimmt zwei Themen -- ``Freude, schöner Götterfunken'' und ``Seid umschlungen, Millionen'' -- und lässt sie gleichzeitig erklingen. Aber er fügt Worte hinzu. Was Mozart instrumental erreichte, macht Beethoven vokal: die Menschheit singt.
+}
+
+\newpage
+
+% =============================================================================
+% TEIL IV: DIE BRÜCKE ZU BEETHOVEN
+% =============================================================================
+\teil{IV}{DIE BRÜCKE ZU BEETHOVEN}
+
+% -----------------------------------------------------------------------------
+\section{Was Beethoven von ihnen lernte}
+% -----------------------------------------------------------------------------
+
+Ludwig van Beethoven kam 1792 nach Wien -- ein Jahr nach Mozarts Tod. Er war 21 Jahre alt und wollte bei Haydn studieren.
+
+\subsection{Von Haydn}
+
+Beethoven nahm Unterricht bei Haydn. Das Verhältnis war kompliziert -- Beethoven war ungeduldig, Haydn war beschäftigt. Aber Beethoven lernte:
+
+\begin{itemize}[leftmargin=2em]
+\item \textbf{Motivische Entwicklung:} Wie man aus einem kleinen Motiv (wie da-da-da-DUM) einen ganzen Satz baut
+\item \textbf{Überraschungen:} Falsche Schlüsse, unerwartete Pausen, Witz
+\item \textbf{Orchesterfarben:} Wie man Instrumente gegeneinander setzt
+\end{itemize}
+
+\subsection{Von Mozart}
+
+Beethoven traf Mozart wahrscheinlich 1787, kurz bevor dieser starb. Sie spielten zusammen -- Mozart soll beeindruckt gewesen sein. Aber wichtiger war Mozarts Musik:
+
+\begin{itemize}[leftmargin=2em]
+\item \textbf{Melodie:} Die Fähigkeit, unvergessliche Melodien zu schreiben
+\item \textbf{Kontrapunkt:} Die Kunst, mehrere Melodien gleichzeitig zu führen
+\item \textbf{Drama:} Die Verbindung von Musik und Emotion
+\end{itemize}
+
+\subsection{Über beide hinaus}
+
+Was Beethoven hinzufügte:
+
+\begin{itemize}[leftmargin=2em]
+\item \textbf{Größe:} Seine Symphonien sind länger, lauter, gewaltiger
+\item \textbf{Subjektivität:} Seine Musik ist persönlich -- sie drückt \textit{sein} Leiden, \textit{seinen} Trotz aus
+\item \textbf{Die menschliche Stimme:} In der Neunten singt ein Chor -- das gab es bei Haydn und Mozart nicht
+\end{itemize}
+
+\geschmark{%
+Beethoven sagte über Mozart: ``Er wird nie übertroffen werden.'' Er sagte über Haydn: ``Von ihm habe ich nichts gelernt.'' Das zweite war unfair -- aber es zeigt Beethovens Stolz. Er wollte originell sein, nicht ein Epigone.
+}
+
+\newpage
+
+% -----------------------------------------------------------------------------
+\section{Die Linie: Bach -- Mozart/Haydn -- Beethoven}
+% -----------------------------------------------------------------------------
+
+Du hast jetzt drei Epochen gehört:
+
+\textbf{Bach (Goldberg-Variationen, 1741):}\\
+Das Fundament. Kontrapunkt, Variation, Architektur. Musik als Mathematik und Gebet.
+
+\textbf{Mozart/Haydn (Jupiter / London, 1788/1795):}\\
+Die Vollendung. Sonatenform, Drama, Melodie. Musik als perfekte Balance zwischen Verstand und Gefühl.
+
+\textbf{Beethoven (Neunte, 1824):}\\
+Der Aufbruch. Die klassischen Formen werden gesprengt. Musik wird Botschaft, Manifest, Schrei.
+
+\subsection{Was sie verbindet}
+
+\textbf{Kontrapunkt.} Bach erfand ihn. Mozart perfektionierte ihn (Jupiter-Finale). Beethoven verwendete ihn (Doppelfuge in der Neunten).
+
+\textbf{Variation.} Bach zeigte, wie man ein Thema verwandelt. Haydn machte daraus sein Hauptwerkzeug. Beethoven baute ganze Sätze aus Variationen.
+
+\textbf{Form.} Die Sonatenform, die Haydn und Mozart entwickelten, ist das Gerüst, das Beethoven füllt -- und überschreitet.
+
+\subsection{Was sie trennt}
+
+\textbf{Bach} schrieb für Gott und für sich selbst. Seine Musik ist objektiv -- sie drückt keine persönlichen Gefühle aus.
+
+\textbf{Mozart/Haydn} schrieben für das Publikum. Ihre Musik ist schön, verständlich, gefällig -- aber nicht autobiografisch.
+
+\textbf{Beethoven} schrieb für die Menschheit -- und für sich selbst. Seine Musik ist ein Bekenntnis. Er ist taub, einsam, wütend -- und du hörst es.
+
+\beethovenbox{%
+Wenn du jetzt die Neunte hörst, hörst du die ganze Geschichte. Du hörst Bachs Kontrapunkt in der Doppelfuge. Du hörst Mozarts Melodie in der ``Ode an die Freude''. Du hörst Haydns Entwicklung in der Art, wie das Thema wächst.
+
+Aber du hörst auch etwas Neues: einen Menschen, der schreit.
+}
+
+\newpage
+
+% =============================================================================
+% TEIL V: DANACH
+% =============================================================================
+\teil{V}{DANACH}
+
+% -----------------------------------------------------------------------------
+\section{Was nach Mozart und Haydn kam}
+% -----------------------------------------------------------------------------
+
+\subsection{Die Romantik}
+
+Nach Beethoven kam die Romantik: Schubert, Schumann, Brahms, Wagner. Die Musik wurde noch persönlicher, noch emotionaler. Die klassische Balance ging verloren -- aber das Fundament blieb.
+
+\textbf{Brahms} studierte Mozart und Haydn sein Leben lang. Seine Symphonien sind klassisch in der Form, romantisch im Gefühl.
+
+\textbf{Wagner} verachtete die klassische Symphonie -- aber er baute auf Mozarts Opern auf. ``Don Giovanni'' war sein Vorbild.
+
+\subsection{Das 20. Jahrhundert}
+
+Die Moderne stellte alles infrage. Schönberg zerlegte die Tonalität. Strawinsky zerlegte den Rhythmus. Cage zerlegte den Begriff ``Musik'' selbst.
+
+Aber auch sie schauten zurück. Strawinsky schrieb ``neoklassische'' Werke, die Mozart zitierten. Schönberg analysierte Mozarts Symphonien, um zu verstehen, wie Form funktioniert.
+
+\subsection{Heute}
+
+Mozart und Haydn werden mehr gespielt als je zuvor. Ihre Musik ist nicht veraltet -- sie ist zeitlos. Jede Generation entdeckt sie neu.
+
+\newpage
+
+% -----------------------------------------------------------------------------
+\section{Für jemanden aus der Zukunft}
+% -----------------------------------------------------------------------------
+
+Du hörst Mozart und Haydn vielleicht 300, 400 oder 500 Jahre nach ihrer Zeit. Hier ist, was du aus deiner Zeitposition nicht intuitiv verstehst:
+
+\subsection{Die Kürze des Lebens}
+
+Mozart wurde 35 Jahre alt. In dieser Zeit schrieb er über 600 Werke -- Opern, Symphonien, Konzerte, Kammermusik, Kirchenmusik. Er arbeitete wie besessen, weil er wusste: Die Zeit ist kurz.
+
+Haydn wurde 77 -- ein langes Leben für seine Zeit. Aber selbst er erlebte den Tod seiner Mutter, seines Bruders, vieler Freunde. Der Tod war allgegenwärtig. Musik war ein Weg, ihm zu trotzen.
+
+\geschmark{%
+\textbf{Was verloren ging:} Du lebst wahrscheinlich länger als beide. Du hast Zeit, die sie nicht hatten. Aber hast du die gleiche Dringlichkeit? Mozart schrieb die Jupiter-Symphonie, als wäre es sein letztes Werk -- und drei Jahre später war er tot. Was würdest du schreiben, wenn du wüsstest, dass du nicht mehr lange hast?
+}
+
+\subsection{Die Hierarchie der Gesellschaft}
+
+Mozart und Haydn waren Angestellte. Mozart arbeitete für den Erzbischof von Salzburg, bis er rebellierte. Haydn arbeitete für die Fürsten Esterházy -- 30 Jahre lang.
+
+Ein Komponist war ein Diener. Er saß nicht mit den Herrschaften am Tisch. Er trug Livree. Er schrieb, was man von ihm verlangte.
+
+\stelldirvor{%
+Du bist Mozart. Du bist das größte Genie deiner Zeit. Aber der Erzbischof behandelt dich wie einen Lakaien. Du musst um Erlaubnis bitten, ein Konzert zu geben. Du musst warten, bis er dich ruft. Und wenn du dich beschwerst, wirst du ``mit einem Fußtritt'' aus seinem Dienst entlassen.
+
+Das war keine Metapher. Mozart wurde buchstäblich getreten.
+}
+
+\subsection{Was geblieben ist}
+
+Trotz allem: Die Musik hat überlebt. Die Hierarchien sind gefallen. Die Erzbischöfe sind vergessen. Aber Mozarts Jupiter-Symphonie erklingt noch immer -- in Konzertsälen, in Wohnzimmern, in deinen Kopfhörern.
+
+Das ist der Triumph der Kunst über die Macht.
+
+\newpage
+
+% -----------------------------------------------------------------------------
+\section{Die unsichtbaren Helden}
+% -----------------------------------------------------------------------------
+
+Hinter den Aufnahmen, die du hörst, stehen Menschen, deren Namen fast niemand kennt.
+
+\subsection{Karl Böhm und die Berliner Philharmoniker (1962)}
+
+\textbf{Karl Böhm} war ein österreichischer Dirigent, der für seine Mozart-Interpretationen berühmt wurde. Seine Jupiter-Symphonie gilt als Referenzaufnahme: würdevoll, ausgewogen, klassisch im besten Sinne.
+
+\textbf{Die Berliner Philharmoniker} waren (und sind) eines der besten Orchester der Welt. 1962 spielten sie mit einer Präzision und Wärme, die bis heute Maßstäbe setzt.
+
+\textbf{Die Toningenieure der Deutschen Grammophon} -- Namen wie Günter Hermanns und Klaus Hiemann -- schufen den charakteristischen Klang dieser Aufnahmen: warm, aber transparent, nah, aber nicht aufdringlich.
+
+\geschmark{%
+Eine Aufnahme ist kein neutrales Dokument. Die Mikrofon-Positionen, die Raumakustik, die Abmischung -- alles beeinflusst, was du hörst. Böhms Jupiter klingt anders als jede Live-Aufführung. Aber sie klingt so, wie Böhm wollte, dass Mozart klingt.
+}
+
+\subsection{Nikolaus Harnoncourt und der Concentus Musicus (1988)}
+
+\textbf{Nikolaus Harnoncourt} war ein Pionier der ``historisch informierten Aufführungspraxis''. Er fragte: Wie hat Mozart seine Musik gehört? Wie klangen die Instrumente seiner Zeit?
+
+\textbf{Der Concentus Musicus Wien} spielte auf historischen Instrumenten oder Nachbauten. Der Klang ist anders: heller, schärfer, manchmal rauer als moderne Orchester.
+
+\textbf{Die Toningenieure** mussten einen neuen Weg finden, diese Klänge einzufangen. Die Mikrofone standen anders. Die Abmischung war transparenter. Das Ergebnis klingt ``alt'' -- aber auf eine neue Weise.
+
+\stelldirvor{%
+Du hörst dieselben Noten, dieselbe Symphonie. Aber einmal mit modernem Orchester, einmal mit historischen Instrumenten. Der Unterschied ist enorm. Welche Version ist ``richtig''? Beide. Keine. Es kommt darauf an, was du suchst.
+}
+
+\subsection{Die Kopisten und Verleger}
+
+Bevor es Aufnahmen gab, überlebte Musik nur durch Noten. Mozarts Werke wurden von \textbf{Kopisten} abgeschrieben -- Menschen, die sein ganzes Schaffen von Hand kopierten, Note für Note.
+
+Später kamen \textbf{Verleger} wie Breitkopf \& Härtel, die Mozarts Werke druckten und verbreiteten. Ohne sie wäre die Jupiter-Symphonie vielleicht verloren gegangen.
+
+\geschmark{%
+Die erste ``Gesamtausgabe'' von Mozarts Werken erschien 1877--1883 -- fast 100 Jahre nach seinem Tod. Vorher existierten viele Werke nur in verstreuten Abschriften. Dass du heute alle 600+ Werke hören kannst, verdankst du Generationen von Forschern, Kopisten und Verlegern.
+}
+
+\newpage
+
+% -----------------------------------------------------------------------------
+\section{Empfohlene Aufnahmen}
+% -----------------------------------------------------------------------------
+
+\subsection{Mozarts Jupiter-Symphonie}
+
+\textbf{Karl Böhm, Berliner Philharmoniker (1962)}\\
+Die Referenzaufnahme. Würdevoll, ausgewogen, perfekt.
+
+\textbf{Nikolaus Harnoncourt, Concentus Musicus Wien (1988)}\\
+Historisch informiert. Schneller, leichter, überraschender.
+
+\textbf{Claudio Abbado, Orchestra Mozart (2006)}\\
+Modern und klar. Ein guter Einstieg.
+
+\subsection{Haydns London-Symphonie}
+
+\textbf{Leonard Bernstein, Wiener Philharmoniker (1985)}\\
+Lebendig, dramatisch, mitreißend.
+
+\textbf{Antal Doráti, Philharmonia Hungarica (1972)}\\
+Teil einer Gesamtaufnahme aller 104 Haydn-Symphonien. Referenz.
+
+\newpage
+
+% -----------------------------------------------------------------------------
+\section{Empfohlene Versionen}
+
+\textbf{Haydns ``Kaiser-Quartett'':}
+\begin{itemize}[leftmargin=2em]
+\item Alban Berg Quartett (EMI/Warner) -- Referenz-Aufnahme
+\item Emerson String Quartet (DG) -- Moderner, brillanter
+\end{itemize}
+
+\textbf{Mozarts ``Große g-Moll-Sinfonie'':}
+\begin{itemize}[leftmargin=2em]
+\item Nikolaus Harnoncourt / Concentus Musicus (historisch informiert)
+\item Bruno Walter / Columbia Symphony (klassische Interpretation)
+\item John Eliot Gardiner / English Baroque Soloists (auf Originalinstrumenten)
+\end{itemize}
+
+\textbf{Streaming-Hinweis:}\\
+Bei Klassik ist die Aufnahme entscheidend. Prüfe immer, welcher Dirigent
+und welches Orchester es ist -- nicht nur ``Mozart: Symphony No. 40''.
+
+\newpage
+
+\section{Quellen und Literatur}
+
+\textbf{Bücher:}
+\begin{itemize}[leftmargin=2em]
+\item H.C. Robbins Landon: \textit{Haydn: Chronicle and Works}.
+      5 Bände, Thames and Hudson, 1976--1980.
+\item Maynard Solomon: \textit{Mozart: A Life}. Harper Perennial, 1995.
+\end{itemize}
+
+\textbf{Dokumentarfilme:}
+\begin{itemize}[leftmargin=2em]
+\item \textit{In Search of Haydn} (2012, Regie: Phil Grabsky)
+\item \textit{Mozart: Das wahre Leben} (2019, Arte)
+\end{itemize}
+
+\newpage
+
+\section{Weiterführende Werke}
+% -----------------------------------------------------------------------------
+
+\subsection{Von Mozart}
+
+\textbf{Symphonie Nr. 40 (g-Moll, KV 550)} -- Die dunkle Schwester der Jupiter. Dramatisch, leidenschaftlich.
+
+\textbf{Klarinettenkonzert (KV 622)} -- Mozarts letztes Instrumentalkonzert. Unbeschreiblich schön.
+
+\textbf{Requiem (KV 626)} -- Unvollendet. Mozarts Abschied.
+
+\textbf{Don Giovanni} -- Die Oper. Drama, Dunkelheit, Genie.
+
+\subsection{Von Haydn}
+
+\textbf{Symphonie Nr. 94 ``Mit dem Paukenschlag''} -- Der berühmte Schlag im zweiten Satz. Haydns Witz.
+
+\textbf{Streichquartette op. 76} -- Der Gipfel der Gattung.
+
+\textbf{Die Schöpfung} -- Oratorium mit Chor. Direkte Brücke zu Beethovens Neunter.
+
+\textbf{Symphonie Nr. 45 ``Abschiedssymphonie''} -- Die Musiker gehen einer nach dem anderen -- Haydns Protest gegen den Fürsten.
+
+\newpage
+
+% =============================================================================
+% ANHANG
+% =============================================================================
+\appendix
+
+\section{Glossar}
+
+\textbf{Chromatik} -- Die Verwendung von Halbtönen außerhalb der Tonleiter. Erzeugt Spannung, Sehnsucht.
+
+\textbf{Coda} -- Der Schlussteil eines Satzes, nach der Reprise.
+
+\textbf{Durchführung} -- Der mittlere Teil der Sonatenform, in dem die Themen verarbeitet werden.
+
+\textbf{Exposition} -- Der erste Teil der Sonatenform, in dem die Themen vorgestellt werden.
+
+\textbf{Fuge} -- Eine Kompositionstechnik, bei der ein Thema nacheinander in verschiedenen Stimmen einsetzt und dann gleichzeitig erklingt.
+
+\textbf{Kontrapunkt} -- Die Kunst, mehrere Melodien gleichzeitig zu führen.
+
+\textbf{Menuett} -- Ein Tanz im Dreiertakt. Dritter Satz in klassischen Symphonien.
+
+\textbf{Modulation} -- Der Wechsel von einer Tonart in eine andere.
+
+\textbf{Reprise} -- Der dritte Teil der Sonatenform, in dem die Themen in der Grundtonart wiederkehren.
+
+\textbf{Sonatenform} -- Die wichtigste Form der klassischen Musik: Exposition -- Durchführung -- Reprise.
+
+\textbf{Trio} -- Der Mittelteil eines Menuetts, oft in kontrastierender Klangfarbe.
+
+\newpage
+
+\section{Zeitleiste}
+
+\begin{tabular}{p{1.5cm}p{12.5cm}}
+\toprule
+\textbf{Jahr} & \textbf{Ereignis} \\
+\midrule
+1732 & Joseph Haydn wird in Rohrau geboren \\
+1756 & Wolfgang Amadeus Mozart wird in Salzburg geboren \\
+1761 & Haydn tritt in den Dienst der Fürsten Esterházy \\
+1762 & Mozart (6 Jahre) spielt vor Kaiserin Maria Theresia \\
+1781 & Mozart zieht nach Wien, bricht mit dem Erzbischof \\
+1785 & \textbf{Haydn und Mozart treffen sich in Wien} \\
+1786 & Mozart: ``Le nozze di Figaro'' \\
+\textbf{1788} & \textbf{Mozart: Symphonien Nr. 39, 40, 41 (``Jupiter'')} \\
+1790 & Haydn wird frei -- geht nach London \\
+\textbf{1791} & \textbf{Mozart stirbt in Wien, 35 Jahre alt} \\
+1792 & Beethoven kommt nach Wien, studiert bei Haydn \\
+\textbf{1795} & \textbf{Haydn: Symphonie Nr. 104 ``London''} \\
+1809 & Haydn stirbt in Wien, 77 Jahre alt \\
+1824 & Beethoven: Symphonie Nr. 9 \\
+\bottomrule
+\end{tabular}
+
+\newpage
+
+\section{Bildnachweis}
+
+Für dieses Buch werden folgende gemeinfreie Bilder empfohlen:
+
+\textbf{Porträts:}
+\begin{itemize}[leftmargin=2em]
+\item Wolfgang Amadeus Mozart, Gemälde von Barbara Krafft (1819) -- posthum, aber berühmt
+\item Joseph Haydn, Gemälde von Thomas Hardy (1792) -- Wikimedia Commons
+\item Der junge Mozart am Klavier, ca. 1763 -- verschiedene Versionen verfügbar
+\end{itemize}
+
+\textbf{Orte:}
+\begin{itemize}[leftmargin=2em]
+\item Wien im 18. Jahrhundert -- historische Stiche
+\item Schloss Esterházy -- Haydns Wirkungsstätte
+\end{itemize}
+
+\newpage
+
+\section{Hörvorschläge}
+
+Wenn dir \textit{Mozart und Haydn} gefallen haben:
+
+\textbf{Mehr von Wolfgang Amadeus Mozart:}
+\begin{itemize}[leftmargin=2em]
+    \item \textbf{Klavierkonzert Nr. 21} --- Das berühmte ``Elvira Madigan''-Konzert.
+    \item \textbf{Requiem} --- Mozarts letztes, unvollendetes Werk. Erschütternd.
+    \item \textbf{Don Giovanni} --- Die perfekte Oper. Komödie und Tragödie.
+    \item \textbf{Klarinettenkonzert} --- Geschrieben kurz vor seinem Tod. Reine Schönheit.
+\end{itemize}
+
+\textbf{Mehr von Joseph Haydn:}
+\begin{itemize}[leftmargin=2em]
+    \item \textbf{Die Schöpfung} --- Haydns Oratorium. Monumentale Feier des Lebens.
+    \item \textbf{Streichquartette Op. 76} --- ``Kaiser-Quartett'' und mehr. Kammermusik in Perfektion.
+    \item \textbf{Symphonie Nr. 94 ``Mit dem Paukenschlag''} --- Humor in der Symphonie.
+    \item \textbf{Klaviersonaten} --- Oft unterschätzt, wunderschön.
+\end{itemize}
+
+\textbf{Die Verbindung:}
+\begin{itemize}[leftmargin=2em]
+    \item \textbf{Bach: Goldberg-Variationen} --- Das erste Buch dieser Trilogie.
+    \item \textbf{Beethoven: Die Neunte} --- Das letzte Buch dieser Trilogie.
+\end{itemize}
+
+\vfill
+
+\begin{center}
+{\color{haydngold}\rule{0.4\textwidth}{0.5pt}}
+
+\vspace{1em}
+
+Für meine Kinder mit {\color{wienrot}\heartsuit}
+
+\vspace{0.5cm}
+
+{\small Dieses Buch ist ein Geschenk\\
+und darf und soll weitergereicht werden.}
+
+\vspace{1em}
+
+\textit{``Ihr Sohn ist der größte Komponist, den ich kenne.''}\\[0.3em]
+{\small--- Joseph Haydn über Mozart, 1785}
+
+\vspace{2em}
+
+\textbf{\color{mozartblau}Klassik-Trilogie: Buch 2 von 3}
+
+\vspace{0.5em}
+
+{\small Weiter mit Beethoven: Die Neunte}
+\end{center}
+
+\end{document}

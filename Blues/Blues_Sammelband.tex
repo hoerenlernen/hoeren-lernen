@@ -1,0 +1,568 @@
+%!TEX program = xelatex
+\documentclass[11pt,a4paper]{book}
+
+% =============================================================================
+% HÖREN LERNEN: BLUES
+% Ein Sammelband mit drei Alben
+% =============================================================================
+
+% === PAKETE ===
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\usepackage{parskip}
+\usepackage{enumitem}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage{tabularx}
+\usepackage{booktabs}
+\usepackage{wrapfig}
+\usepackage{caption}
+\usepackage{float}
+\usepackage{tcolorbox}
+
+% === SCHRIFTEN (Blues: rau, authentisch) ===
+\setmainfont{American Typewriter}
+\setsansfont{Helvetica Neue}
+
+% === SEITENGEOMETRIE ===
+\geometry{
+    a4paper,
+    left=2.5cm,
+    right=2.5cm,
+    top=2.5cm,
+    bottom=2.5cm
+}
+
+% === FARBEN ===
+% Haupt-Palette (Blues-Farben)
+\definecolor{bluesblau}{HTML}{003366}
+\definecolor{bluesdunkel}{HTML}{191932}
+\definecolor{bluesgold}{HTML}{D4AF37}
+\definecolor{bluesrot}{HTML}{8B0000}
+\definecolor{bluescreme}{HTML}{FFFDF0}
+\definecolor{darkgray}{HTML}{333333}
+\definecolor{mediumgray}{HTML}{666666}
+\definecolor{softgray}{HTML}{f5f5f5}
+
+% Album-spezifische Farben
+\definecolor{deltabraun}{HTML}{654321}
+\definecolor{deltasand}{HTML}{C2B280}
+\definecolor{chicagoblau}{HTML}{003366}
+\definecolor{chicagosilber}{HTML}{C0C0C0}
+\definecolor{regalgold}{HTML}{D4AF37}
+
+% === TITEL-FORMATIERUNG ===
+\titleformat{\section}
+    {\Large\bfseries\color{bluesdunkel}}
+    {}{0em}{}
+\titleformat{\subsection}
+    {\large\bfseries\color{bluesblau}}
+    {}{0em}{}
+\titleformat{\subsubsection}
+    {\normalsize\bfseries\color{bluesgold}}
+    {}{0em}{}
+
+% === KAPITEL-FORMATIERUNG ===
+\titleformat{\chapter}[display]
+    {\huge\bfseries\color{bluesdunkel}}
+    {\color{bluesgold}BUCH \thechapter}{20pt}{\Huge}
+\titlespacing*{\chapter}{0pt}{50pt}{40pt}
+
+% === HYPERLINKS ===
+\hypersetup{
+    colorlinks=true,
+    linkcolor=bluesblau,
+    urlcolor=bluesdunkel
+}
+
+% === KOPF/FUSSZEILE ===
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[LE]{\small\sffamily\color{mediumgray}Hören Lernen: Blues}
+\fancyhead[RO]{\small\sffamily\color{mediumgray}\leftmark}
+\fancyfoot[C]{\small\sffamily\color{mediumgray}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+% === CUSTOM COMMANDS ===
+
+% Timecode für Hörhinweise
+\newcommand{\timecode}[1]{%
+    \vspace{0.5em}
+    {\sffamily\bfseries\color{bluesgold}#1}
+    \vspace{0.2em}
+}
+
+% Listening Note
+\newcommand{\note}[1]{%
+    \par\hspace{1em}{\small\color{mediumgray}#1}
+}
+
+% Achte auf
+\newcommand{\achteauf}[1]{%
+    \par\hspace{1em}{\small\color{darkgray}\textbf{ACHTE AUF:} #1}
+}
+
+% Musiker-Profil
+\newcommand{\musiker}[3]{%
+    \vspace{0.5em}
+    \par{\sffamily\bfseries\color{bluesdunkel}#1} {\small\color{mediumgray}-- #2}
+    \par\hspace{1em}{\small\color{darkgray}#3}
+    \vspace{0.3em}
+}
+
+% Zitat
+\newcommand{\zitat}[2]{%
+    \begin{center}
+    \textit{``#1''}\\[0.3em]
+    {\small-- #2}
+    \end{center}
+}
+
+% Geschichtsbox (Info-Box)
+\newcommand{\geschmark}[1]{%
+    \vspace{0.5em}
+    \noindent\fcolorbox{bluesgold}{bluescreme}{%
+        \parbox{0.93\textwidth}{%
+            \small\color{darkgray}
+            #1
+        }%
+    }
+    \vspace{0.5em}
+}
+
+% Stell dir vor (Analogien)
+\newcommand{\stelldirvorbox}[1]{%
+    \vspace{0.5em}
+    \noindent\fcolorbox{bluesblau}{softgray}{%
+        \parbox{0.93\textwidth}{%
+            \small\color{darkgray}
+            \textbf{Stell dir vor:} #1
+        }%
+    }
+    \vspace{0.5em}
+}
+
+% Erinnerung an vorherige Alben
+\newcommand{\erinnerung}[1]{%
+    \vspace{0.5em}
+    \noindent\fcolorbox{deltabraun}{deltasand}{%
+        \parbox{0.93\textwidth}{%
+            \small\color{darkgray}
+            \textbf{Erinnerst du dich?} #1
+        }%
+    }
+    \vspace{0.5em}
+}
+
+% Mythos-Box (für Robert Johnson)
+\newcommand{\mythos}[1]{%
+    \vspace{0.5em}
+    \noindent\fcolorbox{bluesdunkel}{softgray}{%
+        \parbox{0.93\textwidth}{%
+            \small\color{darkgray}
+            \textbf{Der Mythos:} #1
+        }%
+    }
+    \vspace{0.5em}
+}
+
+% Lucille-Box (für B.B. King)
+\newcommand{\lucille}[1]{%
+    \vspace{0.5em}
+    \noindent\fcolorbox{regalgold}{bluescreme}{%
+        \parbox{0.93\textwidth}{%
+            \small\color{darkgray}
+            \textbf{Lucille spricht:} #1
+        }%
+    }
+    \vspace{0.5em}
+}
+
+% Bild-Platzhalter (für fehlende Bilder)
+\newcommand{\bildplatzhalter}[2]{%
+    \vspace{0.5em}
+    \begin{center}
+    \fbox{\parbox{0.8\textwidth}{%
+        \centering\small\color{mediumgray}
+        \vspace{2em}
+        [BILD: #1]\\[0.5em]
+        {\footnotesize #2}
+        \vspace{2em}
+    }}
+    \end{center}
+    \vspace{0.5em}
+}
+
+% Echtes Bild mit Bildunterschrift
+\newcommand{\bild}[3]{%
+    \vspace{0.5em}
+    \begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{#1}
+    \caption*{\small #2\\{\footnotesize #3}}
+    \end{figure}
+    \vspace{0.5em}
+}
+
+% Graphicspath für Bilder
+\graphicspath{{../images/}}
+
+% === TCOLORBOX ENVIRONMENTS (für Kompatibilität mit Content-Dateien) ===
+\newtcolorbox{geschichtebox}{
+  colback=bluescreme,
+  colframe=bluesblau,
+  fonttitle=\bfseries,
+  title=Historischer Kontext
+}
+
+\newtcolorbox{erinnerungbox}{
+  colback=deltasand,
+  colframe=deltabraun,
+  fonttitle=\bfseries
+}
+
+\newtcolorbox{achteaufbox}{
+  colback=softgray,
+  colframe=bluesrot,
+  fonttitle=\bfseries,
+  title=ACHTE AUF
+}
+
+\newtcolorbox{mythosbox}{
+  colback=softgray,
+  colframe=bluesdunkel,
+  fonttitle=\bfseries,
+  title=Der Mythos
+}
+
+\newtcolorbox{stelldirvor}{
+  colback=softgray,
+  colframe=bluesblau,
+  fonttitle=\bfseries,
+  title=Stell dir vor
+}
+
+\newtcolorbox{lucillebox}{
+  colback=bluescreme,
+  colframe=regalgold,
+  fonttitle=\bfseries,
+  title=Lucille spricht
+}
+
+\newtcolorbox{albumbox}[1][]{
+  colback=bluescreme,
+  colframe=bluesgold,
+  fonttitle=\bfseries,
+  title=#1
+}
+
+% Teil-Überschrift
+\newcommand{\teil}[2]{%
+    \newpage
+    \thispagestyle{empty}
+    \vspace*{5cm}
+    \begin{center}
+    {\huge\sffamily\color{bluesblau}TEIL #1}\\[1cm]
+    {\Large\sffamily\color{bluesdunkel}#2}\\[0.5cm]
+    {\color{bluesgold}\rule{6cm}{0.5pt}}
+    \end{center}
+    \newpage
+}
+
+% Buch-Trennseite
+\newcommand{\buchseite}[4]{%
+    \cleardoublepage
+    \thispagestyle{empty}
+    \vspace*{4cm}
+    \begin{center}
+    {\small\sffamily\color{mediumgray}BUCH #1 VON 3}
+
+    \vspace{1cm}
+
+    {\Large\sffamily\color{bluesblau}#2}
+
+    \vspace{0.5cm}
+
+    {\Huge\bfseries\sffamily\color{bluesdunkel}#3}
+
+    \vspace{1cm}
+
+    {\color{bluesgold}\rule{8cm}{0.5pt}}
+
+    \vspace{1cm}
+
+    {\large\sffamily\color{bluesblau}#4}
+    \end{center}
+    \cleardoublepage
+}
+
+% =============================================================================
+% DOKUMENT
+% =============================================================================
+\begin{document}
+
+% =============================================================================
+% TITELSEITE
+% =============================================================================
+\thispagestyle{empty}
+\begin{center}
+\vspace*{3cm}
+
+{\small\sffamily\color{mediumgray}HÖREN LERNEN}
+
+\vspace{0.5cm}
+
+{\color{bluesgold}\rule{6cm}{0.5pt}}
+
+\vspace{1.5cm}
+
+{\Huge\bfseries\sffamily\color{bluesdunkel}BLUES}
+
+\vspace{0.5cm}
+
+{\Large\sffamily\color{bluesblau}Von der Kreuzung zur Krönung}
+
+\vspace{2cm}
+
+{\color{bluesgold}\rule{8cm}{0.5pt}}
+
+\vspace{2cm}
+
+{\large
+\textbf{Robert Johnson} -- King of the Delta Blues Singers (1936-37)\\[0.5em]
+\textbf{Muddy Waters} -- At Newport 1960\\[0.5em]
+\textbf{B.B. King} -- Live at the Regal (1964)
+}
+
+\vspace{2cm}
+
+{\normalsize Für Menschen, die verstehen wollen, woher die Musik kommt}
+
+\vspace{1.5cm}
+
+\textit{``The blues is a feeling.''}\\[0.3em]
+{\small--- B.B. King}
+
+\end{center}
+\newpage
+
+% =============================================================================
+% IMPRESSUM
+% =============================================================================
+\thispagestyle{empty}
+\vspace*{\fill}
+\begin{center}
+{\small\color{mediumgray}
+Dieses Buch ist ein Geschenk und darf weitergereicht werden.\\[1em]
+Alle verwendeten Bilder sind gemeinfrei (Public Domain).\\[1em]
+Erstellt mit Liebe für meine Kinder.
+}
+\end{center}
+\vspace*{\fill}
+\newpage
+
+% =============================================================================
+% INHALTSVERZEICHNIS
+% =============================================================================
+\tableofcontents
+\newpage
+
+% =============================================================================
+% EINFÜHRUNG
+% =============================================================================
+\input{Blues_Einfuehrung}
+
+% =============================================================================
+% BUCH 1: ROBERT JOHNSON
+% =============================================================================
+\buchseite{1}{ROBERT JOHNSON}{KING OF THE DELTA BLUES SINGERS}{Der Ursprung -- 1936-37}
+
+\input{Robert_Johnson_Content}
+
+% =============================================================================
+% BUCH 2: MUDDY WATERS
+% =============================================================================
+\buchseite{2}{MUDDY WATERS}{AT NEWPORT 1960}{Die Transformation -- 1960}
+
+\input{Muddy_Waters_Content}
+
+% =============================================================================
+% BUCH 3: B.B. KING
+% =============================================================================
+\buchseite{3}{B.B. KING}{LIVE AT THE REGAL}{Die Krönung -- 1964}
+
+\input{BB_King_Content}
+
+% =============================================================================
+% ANHANG
+% =============================================================================
+\appendix
+
+\chapter*{Anhang}
+\addcontentsline{toc}{chapter}{Anhang}
+
+% -----------------------------------------------------------------------------
+\section*{Gemeinsames Glossar}
+\addcontentsline{toc}{section}{Gemeinsames Glossar}
+
+\textbf{Blue Notes} -- Töne zwischen den ``normalen'' Tönen. Sie geben dem Blues seinen charakteristischen Klang.
+
+\textbf{Call and Response} -- Musikalisches Prinzip: Eine Phrase wird gespielt, eine andere antwortet.
+
+\textbf{Chess Records} -- Legendäres Blues-Label in Chicago (1950-1975). Heimat von Muddy Waters, Howlin' Wolf, Chuck Berry.
+
+\textbf{Chicago Blues} -- Elektrische Form des Blues, entstanden in Chicago ab den 1940ern.
+
+\textbf{Chitlin' Circuit} -- Netzwerk von Theatern und Clubs für schwarze Künstler während der Segregation.
+
+\textbf{Delta Blues} -- Die älteste Form des Blues. Ein Mann, eine Gitarre, meist akustisch.
+
+\textbf{Jim Crow} -- Gesetze, die Schwarze und Weiße in den USA trennten (ca. 1870-1965).
+
+\textbf{Juke Joint} -- Illegale Kneipen für Schwarze im Süden. Hier wurde Blues gespielt.
+
+\textbf{Lucille} -- B.B. Kings Name für seine Gitarren (Gibson ES-355).
+
+\textbf{Mojo} -- Zauber-Amulett in der Hoodoo-Tradition. Symbolisch für magische Kraft.
+
+\textbf{Race Records} -- Bezeichnung für Musik von Schwarzen für Schwarze (1920er-1940er).
+
+\textbf{Regal Theater} -- Legendäres Theater für schwarze Unterhaltung in Chicago (1928-1968).
+
+\textbf{Sharecropping} -- System nach der Sklaverei: Schwarze Bauern gaben die Hälfte ihrer Ernte ab.
+
+\textbf{Slide-Gitarre} -- Spieltechnik mit einem Objekt (Flaschenhals), das über die Saiten gleitet.
+
+\textbf{Stop-Time} -- Rhythmische Technik, bei der die Band pausiert, während der Sänger weitermacht.
+
+\textbf{Vibrato} -- Technik, bei der ein Ton durch schnelles Zittern des Fingers ``wackelt''.
+
+\newpage
+
+% -----------------------------------------------------------------------------
+\section*{Quellen und Literatur}
+\addcontentsline{toc}{section}{Quellen und Literatur}
+
+\subsection*{Bücher}
+
+\textbf{Zu Robert Johnson:}
+\begin{itemize}[leftmargin=2em]
+\item Peter Guralnick: \textit{Searching for Robert Johnson}. Dutton, 1989.
+\item Elijah Wald: \textit{Escaping the Delta: Robert Johnson and the Invention of the Blues}. Amistad, 2004.
+\item Barry Lee Pearson \& Bill McCulloch: \textit{Robert Johnson: Lost and Found}. University of Illinois Press, 2003.
+\end{itemize}
+
+\textbf{Zu Muddy Waters:}
+\begin{itemize}[leftmargin=2em]
+\item Robert Gordon: \textit{Can't Be Satisfied: The Life and Times of Muddy Waters}. Little, Brown, 2002.
+\item Sandra B. Tooze: \textit{Muddy Waters: The Mojo Man}. ECW Press, 1997.
+\item Nadine Cohodas: \textit{Spinning Blues into Gold: The Chess Brothers}. St. Martin's Press, 2000.
+\end{itemize}
+
+\textbf{Zu B.B. King:}
+\begin{itemize}[leftmargin=2em]
+\item B.B. King \& David Ritz: \textit{Blues All Around Me: The Autobiography of B.B. King}. Avon Books, 1996.
+\item Charles Sawyer: \textit{The Arrival of B.B. King}. Da Capo Press, 1980.
+\item Daniel de Visé: \textit{King of the Blues}. Atlantic Monthly Press, 2021.
+\end{itemize}
+
+\textbf{Allgemein:}
+\begin{itemize}[leftmargin=2em]
+\item Francis Davis: \textit{The History of the Blues}. Hyperion, 1995.
+\item Ted Gioia: \textit{Delta Blues: The Life and Times of the Mississippi Masters}. W.W. Norton, 2008.
+\end{itemize}
+
+\subsection*{Dokumentarfilme}
+
+\begin{itemize}[leftmargin=2em]
+\item \textit{The Search for Robert Johnson} (1992, Regie: Chris Hunt)
+\item \textit{Can't You Hear the Wind Howl? The Life and Music of Robert Johnson} (1998)
+\item \textit{Muddy Waters: Can't Be Satisfied} (2003, Regie: Morgan Neville)
+\item \textit{B.B. King: The Life of Riley} (2012, Regie: Jon Brewer)
+\item \textit{The Blues} (2003, PBS-Serie, Regie: Martin Scorsese u.a.)
+\end{itemize}
+
+\newpage
+
+% -----------------------------------------------------------------------------
+\section*{Bildnachweis}
+\addcontentsline{toc}{section}{Bildnachweis}
+
+Alle verwendeten Fotografien sind gemeinfrei (Public Domain) und stammen aus den Sammlungen der Library of Congress.
+
+\subsection*{Farm Security Administration / Office of War Information Collection}
+
+Die FSA/OWI-Sammlung dokumentiert amerikanisches Leben von 1935 bis 1945.
+
+\begin{itemize}[leftmargin=2em]
+\item Baumwollfeld im Mississippi Delta -- Marion Post Wolcott, 1939
+\item ``Colored'' Trinkbrunnen -- John Vachon, 1938
+\item Juke Joint im ländlichen Süden -- ca. 1930er
+\item Chicago South Side -- ca. 1940er
+\item Greyhound Bus Terminal mit Segregation -- Esther Bubley, 1943
+\end{itemize}
+
+\subsection*{Weitere Sammlungen}
+
+\begin{itemize}[leftmargin=2em]
+\item Beale Street, Memphis -- Historic American Buildings Survey
+\item Bürgerrechtsmarsch -- U.S. News \& World Report Collection
+\end{itemize}
+
+\vspace{1em}
+
+{\small Die Inhalte der Library of Congress sind gemeinfrei und können frei verwendet werden. Empfohlene Quellenangabe: ``Library of Congress, Prints \& Photographs Division.''}
+
+\newpage
+
+% =============================================================================
+% WIDMUNG
+% =============================================================================
+\thispagestyle{empty}
+\vspace*{5cm}
+
+\begin{center}
+{\color{bluesgold}\rule{0.4\textwidth}{0.5pt}}
+
+\vspace{2em}
+
+{\Large Für meine Kinder mit {\color{bluesgold}$\heartsuit$}}
+
+\vspace{1cm}
+
+{\normalsize Dieses Buch ist ein Geschenk\\
+und darf und soll weitergereicht werden.}
+
+\vspace{2em}
+
+\textit{``The blues had a baby and they named it rock and roll.''}\\[0.3em]
+{\small--- Muddy Waters}
+
+\vspace{0.5cm}
+
+\textit{``The blues is a feeling.''}\\[0.3em]
+{\small--- B.B. King}
+
+\vspace{3em}
+
+{\color{bluesgold}\rule{0.4\textwidth}{0.5pt}}
+
+\vspace{2em}
+
+\textbf{\color{bluesdunkel}HÖREN LERNEN: BLUES}
+
+\vspace{0.5em}
+
+{\small Die Blues-Trilogie ist vollständig.}
+
+\vspace{1em}
+
+{\small Weiter mit: Jazz, Rock, Soul oder Klassik?}
+
+\end{center}
+
+\end{document}

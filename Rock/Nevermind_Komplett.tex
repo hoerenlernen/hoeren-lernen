@@ -1,0 +1,1095 @@
+% Nevermind - Ein Hörführer
+% Teil 3 der Rock-Trilogie
+% Für die Familie - Hören lernen
+
+\documentclass[11pt,a4paper]{article}
+
+% Packages
+\usepackage{fontspec}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\usepackage{parskip}
+\usepackage{enumitem}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage{tabularx}
+\usepackage{booktabs}
+\usepackage{wrapfig}
+\usepackage{caption}
+\usepackage{float}
+
+% Schriften
+\setmainfont{Palatino}
+\setsansfont{Helvetica Neue}
+
+% Farben - Grunge/Seattle für Nirvana
+\definecolor{grungeblue}{RGB}{0,51,102}
+\definecolor{seattlegray}{RGB}{105,105,105}
+\definecolor{flanellred}{RGB}{139,0,0}
+\definecolor{softgray}{RGB}{240,240,240}
+\definecolor{warmwhite}{RGB}{255,253,248}
+\definecolor{raincloud}{RGB}{70,70,80}
+
+% Hyperlinks
+\hypersetup{
+    colorlinks=true,
+    linkcolor=grungeblue,
+    urlcolor=flanellred
+}
+
+% Kopf- und Fußzeile
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{seattlegray}\textsf{Nevermind}}
+\fancyhead[R]{\small\color{seattlegray}\textsf{Hören Lernen}}
+\fancyfoot[C]{\small\color{seattlegray}\textsf{Seite \thepage\ von \pageref{LastPage}}}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+
+% Überschriften
+\titleformat{\section}
+    {\Large\bfseries\sffamily\color{grungeblue}}
+    {\thesection}{1em}{}
+\titleformat{\subsection}
+    {\large\bfseries\sffamily\color{raincloud}}
+    {\thesubsection}{1em}{}
+
+% Custom Befehle
+\newcommand{\timecode}[1]{%
+    \textcolor{flanellred}{\textsf{[#1]}}%
+}
+
+\newcommand{\achteauf}[1]{%
+    \vspace{0.5em}
+    \noindent\fcolorbox{grungeblue}{warmwhite}{%
+        \parbox{0.93\textwidth}{%
+            \small\color{raincloud}
+            \textbf{Achte auf:} #1
+        }%
+    }
+    \vspace{0.5em}
+}
+
+\newcommand{\geschmack}[1]{%
+    \vspace{0.5em}
+    \noindent\fcolorbox{seattlegray}{softgray}{%
+        \parbox{0.93\textwidth}{%
+            \small\color{raincloud}
+            \textbf{Geschmackssache:} #1
+        }%
+    }
+    \vspace{0.5em}
+}
+
+\newcommand{\stelldirvor}[1]{%
+    \vspace{0.5em}
+    \noindent\fcolorbox{flanellred}{warmwhite}{%
+        \parbox{0.93\textwidth}{%
+            \small\color{raincloud}
+            \textbf{Stell dir vor:} #1
+        }%
+    }
+    \vspace{0.5em}
+}
+
+% Verbindung zu den vorherigen Büchern
+\newcommand{\rocktrilogie}[1]{%
+    \vspace{0.5em}
+    \noindent\fcolorbox{raincloud}{softgray}{%
+        \parbox{0.93\textwidth}{%
+            \small\color{raincloud}
+            \textbf{Erinnerst du dich an VU und Bowie?} #1
+        }%
+    }
+    \vspace{0.5em}
+}
+
+\newcommand{\teil}[2]{%
+    \section*{Teil #1: #2}
+    \addcontentsline{toc}{section}{Teil #1: #2}
+}
+
+\newcommand{\bild}[3]{%
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=#2\textwidth]{#1}
+        \caption*{\small\textit{#3}}
+    \end{figure}
+}
+
+\begin{document}
+
+% Titelseite
+\begin{titlepage}
+    \begin{center}
+        \vspace*{2cm}
+
+        {\Huge\bfseries\sffamily\color{grungeblue}
+        Nevermind}
+
+        \vspace{0.5cm}
+
+        {\Large\color{seattlegray}
+        Nirvana (1991)}
+
+        \vspace{2cm}
+
+        {\large\color{raincloud}
+        \textit{Ein Hörführer für die Familie}}
+
+        \vspace{1cm}
+
+        {\color{flanellred}\rule{0.6\textwidth}{2pt}}
+
+        \vspace{1cm}
+
+        {\Large\sffamily\color{raincloud}
+        Teil 3 der Rock-Trilogie}
+
+        \vspace{0.5cm}
+
+        {\normalsize\color{seattlegray}
+        Nach \textit{The Velvet Underground \& Nico} (1967)\\
+        und \textit{Ziggy Stardust} (1972)}
+
+        \vspace{2cm}
+
+        {\large\color{raincloud}
+        \textbf{Hören Lernen}\\[0.5em]
+        Die Kunst, Musik wirklich zu hören}
+
+        \vfill
+
+        {\small\color{gray}
+        2025}
+
+    \end{center}
+\end{titlepage}
+
+% Widmung
+\thispagestyle{empty}
+\vspace*{5cm}
+\begin{center}
+    \textit{\color{raincloud}
+    ``I found it hard, it's hard to find\\
+    Oh well, whatever, nevermind''\\[1em]
+    --- Kurt Cobain, 1991}
+\end{center}
+\newpage
+
+% Inhaltsverzeichnis
+\tableofcontents
+\newpage
+
+% Einleitung
+\section*{Bevor du hörst}
+\addcontentsline{toc}{section}{Bevor du hörst}
+
+Es ist September 1991. Du gehst in einen Plattenladen.
+
+An der Wand hängen Poster von Guns N' Roses, Bon Jovi, Mötley Crüe --- Bands mit aufgetürmten Haaren, Spandex-Hosen, Gitarrensoli, die endlos dauern. Das ist Rock im Jahr 1991: laut, selbstverliebt, kommerziell.
+
+Dann siehst du ein neues Album. Auf dem Cover: ein nacktes Baby, das unter Wasser einem Dollarschein nachjagt. Der Bandname: Nirvana. Der Albumtitel: \textit{Nevermind}.
+
+Du kaufst es, weil das Cover seltsam ist.
+
+Zu Hause legst du es ein. Ein leises Gitarrenriff beginnt. Dann --- EXPLOSION. Schlagzeug, Bass, Gesang, alles auf einmal, alles laut, alles wütend.
+
+In diesem Moment --- ohne es zu wissen --- hörst du den Anfang vom Ende.
+
+Das Ende der 1980er. Das Ende von Hair Metal. Das Ende einer ganzen Ära.
+
+\stelldirvor{Du bist 16, in einer amerikanischen Kleinstadt. Du hasst alles, was im Radio läuft. Du hasst die falschen Emotionen, die leeren Gesten, die endlosen Gitarrensoli. Dann hörst du dieses Album --- und jemand schreit, was du fühlst.}
+
+\textit{Nevermind} verkaufte sich 30 Millionen Mal. Es ersetzte Michael Jackson auf Platz 1 der Charts. Es machte drei Außenseiter aus einer Regenstadt zu den größten Rockstars der Welt.
+
+Und es zerstörte seinen Schöpfer.
+
+\rocktrilogie{Lou Reed sang über die dunkle Seite --- aber er überlebte. David Bowie erschuf Masken --- und konnte sie ablegen. Kurt Cobain hatte keine Maske. Was du auf diesem Album hörst, ist EER. Und das war sein Verhängnis.}
+
+\teil{I}{DIE WELT VON 1991}
+
+% -----------------------------------------------------------------------------
+\section{Wie man 1991 Musik hörte}
+% -----------------------------------------------------------------------------
+
+1991 war der letzte Moment vor der digitalen Revolution. Musik war noch physisch --- aber das sollte sich bald ändern.
+
+\subsection*{Die Formate}
+
+\textbf{CDs dominierten:}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Compact Discs} hatten Vinyl endgültig überholt
+    \item Der ``perfekte Sound'' --- digital, klar, ohne Knistern
+    \item \textit{Nevermind} kostete etwa \$15--18 als CD
+    \item Das war 2--3 Stunden Arbeit zum Mindestlohn
+\end{itemize}
+
+\textbf{Kassetten lebten noch:}
+\begin{itemize}[leftmargin=*]
+    \item Billiger als CDs (\$8--10)
+    \item Der Walkman machte Musik mobil
+    \item Mixtapes waren Liebeserklärungen
+    \item Die Qualität war schlechter, aber das war egal
+\end{itemize}
+
+\textbf{Vinyl war Nostalgie:}
+\begin{itemize}[leftmargin=*]
+    \item Nur noch für Sammler und DJs
+    \item Independent-Labels pressten noch Vinyl
+    \item \textit{Nevermind} erschien auch auf Vinyl --- aber die meisten kauften CD
+\end{itemize}
+
+\subsection*{MTV: Die Macht der Bilder}
+
+MTV war 1991 auf dem Höhepunkt seiner Macht.
+
+\textbf{Was MTV bedeutete:}
+\begin{itemize}[leftmargin=*]
+    \item Das Video war so wichtig wie der Song
+    \item Kein Video = keine Karriere
+    \item MTV-Rotation = Welterfolg
+    \item Die VJs (Video-Jockeys) waren Stars
+\end{itemize}
+
+Das Video zu ``Smells Like Teen Spirit'' wurde zur Hymne einer Generation --- nicht nur wegen des Songs, sondern wegen der BILDER: Die dunkle Turnhalle, die Cheerleader mit Anarchie-Symbolen, Kurt, der seine Gitarre zerstört.
+
+\stelldirvor{Du sitzt vor dem Fernseher. MTV läuft 24 Stunden am Tag. Zwischen Bon Jovi und Paula Abdul kommt plötzlich dieses Video: dunkel, wütend, anders. Du weißt nicht, was es ist --- aber du weißt, dass es DEIN ist.}
+
+\subsection*{Radio}
+
+Radio war noch wichtig, aber fragmentiert:
+
+\begin{itemize}[leftmargin=*]
+    \item \textbf{College Radio} spielte Underground-Musik
+    \item \textbf{Commercial Radio} war streng formatiert
+    \item \textbf{Alternative Radio} entstand gerade erst
+\end{itemize}
+
+\textit{Nevermind} durchbrach diese Barrieren: Es begann im College Radio, wurde von MTV gepusht, und landete schließlich im Mainstream-Radio.
+
+\subsection*{Der Plattenladen}
+
+1991 kaufte man Musik noch im Laden:
+
+\begin{itemize}[leftmargin=*]
+    \item Tower Records, Virgin Megastores, lokale Independent-Läden
+    \item Du konntest CDs oft vor dem Kauf anhören
+    \item Der Verkäufer konnte dich beraten
+    \item Das Cover war Teil des Erlebnisses
+\end{itemize}
+
+Das Cover von \textit{Nevermind} --- das Baby unter Wasser, das dem Geldschein nachjagt --- war ein Statement, das du IN DER HAND hieltest.
+
+\achteauf{Innerhalb von 15 Jahren würde all das verschwinden: Tower Records bankrott, Napster, iTunes, Spotify. \textit{Nevermind} war eines der letzten Alben der physischen Ära.}
+
+% -----------------------------------------------------------------------------
+\section{Das Jahr 1991}
+% -----------------------------------------------------------------------------
+
+\subsection*{Das Ende des Kalten Krieges}
+
+1991 war das Jahr, in dem die Welt sich veränderte:
+
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Die Sowjetunion löste sich auf} --- der Kalte Krieg war vorbei
+    \item \textbf{Der Golfkrieg} wurde im Fernsehen übertragen --- Krieg als Spektakel
+    \item \textbf{Das Internet} begann sich auszubreiten --- eine neue Welt entstand
+\end{itemize}
+
+Die Baby-Boomer hatten gewonnen: Kapitalismus, Demokratie, das Ende der Geschichte. Francis Fukuyama schrieb genau das: ``Das Ende der Geschichte.''
+
+Aber ihre Kinder --- die Generation X --- fühlten sich nicht wie Sieger. Sie fühlten sich leer.
+
+\subsection*{Generation X}
+
+Generation X: geboren zwischen 1965 und 1980. Aufgewachsen mit:
+
+\begin{itemize}[leftmargin=*]
+    \item Scheidungsraten, die explodierten
+    \item Beide Eltern arbeiteten --- Schlüsselkinder
+    \item MTV, das Musik zum Bild machte
+    \item Reagan-Ära-Materialismus
+    \item Der Angst vor AIDS
+\end{itemize}
+
+Diese Generation hatte alles --- außer einem Gefühl von Sinn. Douglas Couplands Roman \textit{Generation X} (1991) beschrieb sie: überqualifiziert, unterbeschäftigt, ironisch, distanziert.
+
+Nirvana wurde ihre Stimme.
+
+\subsection*{Die Musikindustrie 1991}
+
+Rock im Jahr 1991 war ein Geschäft geworden:
+
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Hair Metal} dominierte: Poison, Warrant, Winger --- Bands mit mehr Haarspray als Ideen
+    \item \textbf{MTV} bestimmte, was ein Hit war --- Image über Substanz
+    \item \textbf{Die Major Labels} suchten nach dem nächsten Bon Jovi
+\end{itemize}
+
+Underground-Musik existierte --- aber getrennt vom Mainstream. Bands wie Sonic Youth, Pixies, Dinosaur Jr. spielten in kleinen Clubs für treue Fans. Niemand erwartete, dass einer von ihnen je im Radio laufen würde.
+
+\achteauf{Nirvana kam aus diesem Underground. Sie unterschrieben bei einem Major Label (DGC/Geffen) --- und brachten den Underground in den Mainstream. Das veränderte alles.}
+
+% -----------------------------------------------------------------------------
+\section{Für jemanden aus der Zukunft}
+% -----------------------------------------------------------------------------
+
+Vielleicht liest du das 2040. Oder 2060. Vielleicht ist 1991 für dich so fern wie die 1960er für uns. Hier ist, was du verstehen musst.
+
+\subsection*{Warum das wichtig war}
+
+\textit{Nevermind} war nicht nur ein gutes Album. Es war ein ERDRUTSCH.
+
+Vor \textit{Nevermind}: Rock war eine Industrie. Hair Metal --- Bands mit aufgetürmten Haaren und hohlen Texten --- dominierte. Authentizität war out. Show war in.
+
+Nach \textit{Nevermind}: Authentizität wurde wieder wichtig. Echte Emotionen, echte Schmerzen, echte Wut. Die Maske fiel.
+
+\subsection*{Was ``Grunge'' bedeutete}
+
+Grunge war mehr als ein Sound. Es war eine Haltung:
+
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Anti-Mode:} Flanellhemden, zerrissene Jeans, ungepflegte Haare --- das Gegenteil von Glam
+    \item \textbf{Anti-Pose:} Keine Bühnenshow, kein Tanz, kein Lächeln
+    \item \textbf{Anti-Virtuosität:} Einfache Akkorde, roher Sound
+    \item \textbf{Pro-Ehrlichkeit:} Echte Gefühle, auch wenn sie hässlich sind
+\end{itemize}
+
+Das war eine Rebellion --- nicht gegen das Establishment, sondern gegen die Rebellion selbst. Punk war Performance geworden. Grunge sagte: Wir meinen es ernst.
+
+\subsection*{Der Einfluss}
+
+Ohne \textit{Nevermind} kein:
+
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Alternative Rock als Mainstream} --- Radiohead, Pearl Jam, Soundgarden folgten
+    \item \textbf{Emo} (2000er) --- Die emotionale Offenheit, die Verletzlichkeit
+    \item \textbf{Post-Grunge} --- Foo Fighters, Nickelback (ob man sie mag oder nicht)
+    \item \textbf{Indie Rock Revival} --- Die Idee, dass Underground-Musik zählt
+    \item \textbf{Billie Eilish} (2010er) --- Die Intimität, die leisen Momente, die Dunkelheit
+\end{itemize}
+
+\stelldirvor{Stell dir vor, alles im Radio ist Plastik. Perfekte Stimmen, perfekte Produktion, perfekte Leere. Dann kommt jemand und schreit ins Mikrofon, was er wirklich fühlt. Das war \textit{Nevermind}.}
+
+\subsection*{Die dunkle Seite}
+
+Aber es gibt auch eine Warnung.
+
+Kurt Cobain wurde zur Stimme einer Generation --- und er hasste es. Er wollte Musik machen, nicht ein Symbol sein. Der Ruhm fraß ihn auf.
+
+Er starb mit 27. Das Album, das ihn berühmt machte, wurde auch sein Gefängnis.
+
+Die Lektion: Authentizität hat einen Preis. Wenn du alles gibst, bleibt nichts für dich.
+
+\geschmack{Manche sehen \textit{Nevermind} als Befreiung. Andere sehen es als Warnung. Das Album enthält beides --- den Triumph und die Tragödie.}
+
+\subsection*{Seattle}
+
+Warum Seattle?
+
+Seattle war eine Stadt am Rand. Weit weg von New York und Los Angeles. Verregnet, isoliert, vergessen.
+
+Aber genau das machte sie fruchtbar:
+
+\begin{itemize}[leftmargin=*]
+    \item Billige Mieten für Musiker
+    \item Keine Musikindustrie-Erwartungen
+    \item Eine Tradition des Außenseitertums
+    \item Eine Szene, die sich gegenseitig unterstützte
+\end{itemize}
+
+Sub Pop Records --- das lokale Label --- veröffentlichte Bands wie Mudhoney, Soundgarden, und: Nirvana.
+
+Der ``Seattle Sound'' (später ``Grunge'' genannt) mischte:
+
+\begin{itemize}[leftmargin=*]
+    \item Die Schwere von Black Sabbath und Led Zeppelin
+    \item Die Energie von Punk
+    \item Die Melodien der Beatles
+    \item Die Intensität von Feedback und Verzerrung
+\end{itemize}
+
+\teil{II}{Die Menschen}
+
+\subsection*{Kurt Cobain: Der Zerrissene}
+
+Kurt Donald Cobain wurde am 20. Februar 1967 in Aberdeen, Washington, geboren. Aberdeen war eine Holzfällerstadt --- arm, rau, sterbend.
+
+Seine Eltern ließen sich scheiden, als er acht war. Kurt erlebte es als Trauma. Er wurde von Verwandten zu Verwandten geschoben. Er schlief zeitweise unter einer Brücke.
+
+Er hatte chronische Magenprobleme --- Schmerzen, die ihn sein Leben lang verfolgten. Später wurde er heroinsüchtig, teilweise um diese Schmerzen zu betäuben.
+
+Aber er hatte auch: Talent. Er malte, er schrieb, er hörte Musik obsessiv. Die Beatles, Black Sabbath, die Pixies, die Raincoats.
+
+\stelldirvor{Du bist ein sensibler Junge in einer Machismo-Stadt. Du interessierst dich für Kunst, während alle anderen Trucks und Football mögen. Du fühlst dich falsch, überall. Dann findest du Punkrock --- und verstehst: Es gibt andere wie dich.}
+
+\rocktrilogie{Lou Reed kam aus der Mittelklasse und spielte den Außenseiter. Bowie erfand Charaktere, um sich zu schützen. Kurt WAR ein Außenseiter. Er spielte nicht --- er war.}
+
+\subsection*{Krist Novoselic: Der Große}
+
+Krist Novoselic --- 1,98 Meter groß, kroatischer Abstammung --- war Kurts bester Freund seit der Highschool.
+
+Er spielte Bass. Er war das Gegengewicht zu Kurt: stabiler, humorvoller, politisch engagiert.
+
+Später wurde er Politiker und Aktivist für Wahlrechtsreformen. Er überlebte --- weil er andere Interessen hatte als nur die Musik.
+
+\subsection*{Dave Grohl: Der Neue}
+
+Dave Grohl kam erst 1990 zur Band, als vierter Schlagzeuger.
+
+Er war das Gegenteil von Kurts melancholischer Intensität: energisch, freundlich, ein Kraftwerk am Schlagzeug.
+
+Nach Nirvana gründete er die Foo Fighters und wurde selbst zum Rockstar. Auch er überlebte.
+
+\achteauf{Die Dynamik der Band: Kurt --- der fragile Visionär. Krist --- der solide Freund. Dave --- die pure Energie. Zusammen schufen sie einen Sound, der größer war als seine Teile.}
+
+% -----------------------------------------------------------------------------
+\section{Die unsichtbaren Helden}
+% -----------------------------------------------------------------------------
+
+Hinter \textit{Nevermind} standen Menschen, die du nie auf dem Cover siehst --- aber ohne die das Album nicht existieren würde.
+
+\subsection*{Butch Vig: Der Produzent}
+
+Butch Vig war ein Indie-Produzent aus Madison, Wisconsin. Er hatte mit Underground-Bands gearbeitet --- Acts, die niemand außerhalb der Szene kannte.
+
+DGC wählte ihn, weil sie jemanden wollten, der den rohen Nirvana-Sound einfangen konnte --- aber auch die Melodien herausarbeiten.
+
+\textbf{Was Vig mitbrachte:}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Geduld:} Kurt war schwierig im Studio. Vig gab ihm Raum.
+    \item \textbf{Ohren für Melodien:} Er wusste, dass unter dem Lärm Pop-Songs steckten.
+    \item \textbf{Technisches Know-how:} Saubere Aufnahmen trotz des rohen Sounds.
+    \item \textbf{Schichtung:} Die Gitarren sind oft drei- oder vierfach übereinandergelegt.
+\end{itemize}
+
+Vig erinnerte sich später: Kurt hasste es, Gesang aufzunehmen. Er fühlte sich unwohl dabei. Vig musste ihn überzeugen, dass seine Stimme das Wichtigste war.
+
+\subsection*{Andy Wallace: Der Mixer}
+
+Andy Wallace war bekannt für Heavy-Metal-Produktionen. DGC brachte ihn für den finalen Mix.
+
+Wallace machte das Album LAUT. Er komprimierte die Dynamik, schärfte die Höhen, brachte den Bass nach vorne. Das Ergebnis war radio-tauglich --- und kontrovers.
+
+\textbf{Kurt war anfangs unzufrieden:}
+\begin{itemize}[leftmargin=*]
+    \item Er fand den Mix zu poliert, zu ``kommerziell''
+    \item Die rohe Energie von \textit{Bleach} war weg
+    \item Es klang wie ein ``richtiges'' Album
+\end{itemize}
+
+\textbf{Aber Wallace hatte recht:}
+\begin{itemize}[leftmargin=*]
+    \item Der Mix machte das Album radio-fähig
+    \item Ohne diesen Sound wäre es kein Welterfolg geworden
+    \item Die Songs waren stark genug für den polierten Rahmen
+\end{itemize}
+
+\geschmack{Manche Fans schwören auf die rauen Demos. Andere lieben den Wallace-Mix. Beide Versionen haben ihre Berechtigung --- aber nur eine veränderte die Welt.}
+
+\subsection*{Sound City Studios}
+
+Das Album wurde in den Sound City Studios in Van Nuys, Kalifornien aufgenommen --- einem legendären Ort:
+
+\begin{itemize}[leftmargin=*]
+    \item Fleetwood Mac hatte hier \textit{Rumours} aufgenommen
+    \item Neil Young, Tom Petty, Cheap Trick --- alle kamen hierher
+    \item Die Neve-Konsole war berühmt für ihren warmen Sound
+    \item Dave Grohl machte später einen Dokumentarfilm über das Studio
+\end{itemize}
+
+\subsection*{Gary Gersh: Der A\&R-Mann}
+
+Gary Gersh war der Mann bei DGC, der Nirvana unterschrieb. Er hatte sie live gesehen und verstanden, dass hier etwas Besonderes war.
+
+Ohne Gersh hätte Nirvana vielleicht nie einen Major-Deal bekommen. Er war die Brücke zwischen Underground und Mainstream.
+
+\teil{III}{Die Entstehung}
+
+\subsection*{Vor Nevermind}
+
+Nirvana existierte seit 1987. Ihr erstes Album, \textit{Bleach} (1989), kostete 606 Dollar in der Produktion und wurde auf Sub Pop veröffentlicht.
+
+Es verkaufte sich gut für Underground-Verhältnisse --- etwa 40.000 Kopien. Genug, um die Aufmerksamkeit größerer Labels zu wecken.
+
+DGC Records (Teil von Geffen) unterschrieb die Band 1990. Sie bekamen ein Budget von 135.000 Dollar --- das Fünfzigfache von \textit{Bleach}.
+
+\subsection*{Die Aufnahmen}
+
+Das Album wurde im Mai und Juni 1991 in den Sound City Studios in Van Nuys, Kalifornien, aufgenommen.
+
+Die Sessions waren intensiv aber effizient. Butch Vig arbeitete hart daran, Kurts Gesang einzufangen --- oft nahm er denselben Song dutzende Male auf, um die richtige Emotion zu bekommen.
+
+Der ``Nevermind-Sound'' entstand:
+
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Leise Strophen, laute Refrains} --- die Dynamik, die zum Markenzeichen wurde
+    \item \textbf{Geschichtete Gitarren} --- oft drei oder vier Spuren übereinander
+    \item \textbf{Präzises Schlagzeug} --- Dave Grohls kraftvoller, treibender Stil
+    \item \textbf{Begraben-aber-präsente Stimme} --- Kurt wollte nicht im Vordergrund stehen
+\end{itemize}
+
+\subsection*{Das Mischen}
+
+Andy Wallace, bekannt für seine Arbeit mit Heavy-Metal-Bands, mischte das Album.
+
+Sein Mix war kontroverser als die Aufnahmen selbst: Er machte alles LAUTER, GLATTER, RADIO-FREUNDLICHER.
+
+Kurt hasste den Mix anfangs --- er fand ihn zu poliert. Später akzeptierte er, dass genau dieser Sound das Album zum Hit machte.
+
+\geschmack{Manche Fans bevorzugen die roheren Demos. Andere lieben den polierten Sound. Die Wahrheit: Ohne diesen Mix wäre Nevermind wahrscheinlich kein Welterfolg geworden.}
+
+\subsection*{Das Cover}
+
+Das Cover zeigt ein nacktes Baby unter Wasser, das einem an einem Angelhaken befestigten Dollarschein nachjagt.
+
+Die Bedeutung: Von Geburt an werden wir auf Geld konditioniert. Kapitalismus als Natur.
+
+Kurt entwarf das Konzept. Es war provokant, unvergesslich, perfekt.
+
+\teil{IV}{Die Musik}
+
+\textit{Lege jetzt das Album ein. Wir hören es gemeinsam.}
+
+Gesamtlaufzeit: etwa 49 Minuten. Zwölf Songs, plus einen versteckten dreizehnten.
+
+\subsection*{Track 1: ``Smells Like Teen Spirit'' (5:01)}
+
+\textbf{Das Thema:} Niemand weiß es genau --- nicht einmal Kurt. Jugend, Apathie, Wut, Ironie? Alles zusammen?
+
+\textbf{Der Sound:} Das Riff, das eine Generation definierte. Die perfekte Demonstration der leise/laut-Dynamik.
+
+\timecode{0:00--0:05} Vier Gitarrenakkorde. Simpel. Perfekt. Du erkennst sie nach zwei Sekunden. Die Formel, die alles veränderte.
+
+\timecode{0:05--0:25} Das Riff wiederholt sich. Du denkst, du weißt, was kommt. Du irrst dich.
+
+\timecode{0:25--0:30} Dave Grohls Schlagzeug setzt ein --- vier Schläge auf die Hi-Hat. Die Ankündigung.
+
+\timecode{0:30--0:50} EXPLOSION. Alles zusammen. Die Gitarre verzerrt, der Bass dröhnt, das Schlagzeug hämmert. Ein Schock.
+
+\achteauf{Der Kontrast. Gerade noch leise --- jetzt ohrenbetäubend. Das war Nirvanas Geheimwaffe.}
+
+\timecode{0:50--1:05} Die Strophe beginnt. Kurts Stimme, fast gemurmelt, kaum hörbar über der leisen Begleitung. Die Worte ergeben keinen offensichtlichen Sinn --- ``Load up on guns, bring your friends...''
+
+\timecode{1:05--1:20} Der Pre-Chorus. Die Spannung steigt. Kurts Stimme wird lauter. ``Hello, hello, hello, how low...''
+
+\timecode{1:20--1:50} DER REFRAIN. Kurt SCHREIT. Die Band EXPLODIERT. Du verstehst kein Wort --- aber du FÜHLST alles. Die Energie ist rein, ungefiltert, absolut.
+
+\timecode{1:50--2:30} Zweite Strophe und Refrain. Das Muster wiederholt sich. Leise, laut. Spannung, Erlösung. Immer wieder.
+
+\timecode{2:30--3:00} Der dritte Refrain. Noch intensiver. Kurt schreit, als würde sein Leben davon abhängen.
+
+\timecode{3:00--3:30} Das Gitarrensolo. Es ist absichtlich schief, fast kaputt. Keine Virtuosität --- nur Ausdruck. Kurt spielt, als würde er die Gitarre foltern.
+
+\timecode{3:30--4:00} Zurück zum Refrain. Die Energie bleibt hoch.
+
+\timecode{4:00--4:30} Das Breakdown. Die Musik wird chaotischer. Die Struktur löst sich auf.
+
+\timecode{4:30--5:01} Das Ende. Kurt schreit ``A denial'' --- immer wieder, bis seine Stimme bricht. Dann Stille.
+
+\achteauf{Der Text --- Nonsens oder Genie? Kurt sagte später, er habe die meisten Zeilen in letzter Minute geschrieben. Aber ``Mullatto / Albino / A mosquito / My libido'' wurde zur Hymne einer Generation.}
+
+\stelldirvor{Du bist 16. Im Radio läuft nur Plastik-Pop. Dann hörst du dieses Riff. Diese Stimme. Diese Wut. Und plötzlich weißt du: Du bist nicht allein.}
+
+\subsection*{Track 2: ``In Bloom'' (4:14)}
+
+\textbf{Das Thema:} Die Fans, die die Musik lieben, aber die Texte nicht verstehen.
+
+\textbf{Der Sound:} Pop-Melodien, versteckt unter Verzerrung.
+
+\timecode{0:00} Ein sanftes Gitarrenriff. Fast hübsch.
+
+\timecode{0:30} Kurt singt über jemanden, der die Songs mitsingen kann, aber keine Ahnung hat, was sie bedeuten.
+
+\timecode{1:15} Der Refrain --- melodisch, eingängig, mit einer Bitterkeit darunter.
+
+\stelldirvor{Du schreibst Songs über Schmerz und Entfremdung. Sie werden Hits. Die Leute singen mit, während sie Party machen. Sie verstehen NICHTS. Was machst du?}
+
+\subsection*{Track 3: ``Come as You Are'' (3:39)}
+
+\textbf{Das Thema:} Akzeptanz --- oder Täuschung? Die Bedeutung ist absichtlich unklar.
+
+\textbf{Der Sound:} Hypnotisch. Ein Echo-Gitarrenriff, das durch den ganzen Song pulsiert.
+
+\timecode{0:00} Das Riff. Es klingt unter Wasser --- passend zum Albumcover.
+
+\timecode{0:30} Kurt singt: ``Komm wie du bist, so wie du warst, so wie ich dich haben will.'' Widersprüchlich.
+
+\timecode{2:20} ``Und ich schwöre, dass ich keine Waffe habe.'' Eine Zeile, die später unheimlich werden sollte.
+
+\rocktrilogie{Lou Reed sang ``I'll be your mirror'' --- ich zeige dir, wer du bist. Kurt singt ``Come as you are'' --- aber meint er es? Die Velvet Underground war direkt. Nirvana ist verschleiert.}
+
+\subsection*{Track 4: ``Breed'' (3:03)}
+
+\textbf{Das Thema:} Wut ohne klares Ziel. Die Erwartung, sich zu reproduzieren, zu funktionieren.
+
+\textbf{Der Sound:} Schnell. Aggressiv. Keine Pause.
+
+\timecode{0:00} Sofortiger Angriff. Keine Einleitung.
+
+\timecode{0:30} Kurt schreit mehr als er singt.
+
+\timecode{2:00} Das Tempo lässt nie nach. Drei Minuten Adrenalin.
+
+\subsection*{Track 5: ``Lithium'' (4:17)}
+
+\textbf{Das Thema:} Religion als Droge. Ein Mann findet Gott nach einem Trauma --- aber ist das Heilung oder Betäubung? Ein Song über bipolare Schwankungen.
+
+\textbf{Der Sound:} Die ultimative leise/laut-Dynamik. Das Meisterwerk der Kontraste.
+
+\timecode{0:00--0:20} Sanfte Akkorde. Kurt singt fast freundlich, fast naiv. Es klingt wie eine Folk-Ballade.
+
+\timecode{0:20--0:45} Die erste Strophe entfaltet sich. Der Erzähler hat sein Mädchen verloren, aber er ist nicht traurig. Er hat Gott gefunden. Oder?
+
+\timecode{0:45--1:05} Der Refrain: ``Yeah yeah yeah yeah...'' Es KLINGT fröhlich. Es IST nicht fröhlich. Kurt singt Manie.
+
+\achteauf{Der Titelheld ist manisch-depressiv (bipolar). ``Lithium'' ist ein Medikament zur Behandlung dieser Krankheit. Der Song IST die Krankheit --- die Schwankungen zwischen Euphorie und Leere.}
+
+\timecode{1:05--1:30} Zurück zur leisen Strophe. Die Euphorie ist weg. Die Leere kehrt zurück.
+
+\timecode{1:30--1:50} Der Aufbau beginnt. Die Gitarren werden lauter. Die Spannung steigt.
+
+\timecode{1:50--2:15} EXPLOSION. Der Refrain als Katharsis. Die Band gibt alles. Kurt SCHREIT die ``Yeah''s.
+
+\timecode{2:15--2:45} Zweite leise Passage. Wieder der Kontrast. Leise, fragil.
+
+\timecode{2:45--3:15} Wieder der laute Refrain. Die Schwankungen setzen sich fort.
+
+\timecode{3:15--3:45} Das Outro beginnt. Die Musik wird chaotischer.
+
+\timecode{3:45--4:17} Das Ende. Kurt wiederholt ``I'm so happy'' --- immer wieder. Aber er klingt nicht happy. Er klingt verzweifelt.
+
+\stelldirvor{Du wachst auf und die Welt ist strahlend. Alles ist möglich. Drei Stunden später willst du nicht mehr aufstehen. Das ist ``Lithium''. Das ist, was Kurt fühlte.}
+
+\geschmack{Das ist einer der persönlichsten Songs auf dem Album. Kurt litt selbst unter Depressionen. Der Song ist keine Beobachtung --- er ist Selbstporträt.}
+
+\subsection*{Track 6: ``Polly'' (2:57)}
+
+\textbf{Das Thema:} Die wahre Geschichte einer Entführung und Vergewaltigung. Erzählt aus der Sicht des Täters.
+
+\textbf{Der Sound:} Akustisch. Erschreckend sanft.
+
+\timecode{0:00} Eine akustische Gitarre. Kurt singt leise.
+
+\timecode{0:30} Die Details sind verstörend: Polly will fliehen, der Erzähler ``beruhigt'' sie.
+
+\timecode{2:00} Keine Erlösung. Keine Moral. Nur die Situation.
+
+\geschmack{Dieser Song ist schwer zu hören. Kurt singt als der Täter --- nicht um ihn zu entschuldigen, sondern um zu zeigen, wie Böses sich selbst rechtfertigt. Manche überspringen ihn.}
+
+\subsection*{Track 7: ``Territorial Pissings'' (2:22)}
+
+\textbf{Das Thema:} Angriff auf Hippie-Ideale. Die 1960er sind tot.
+
+\textbf{Der Sound:} Chaos. Lärm. Punk.
+
+\timecode{0:00} Krist singt (falsch) den Hippie-Song ``Get Together'': ``Come on people now, smile on your brother...''
+
+\timecode{0:10} CRASH. Die Band fällt ein. Der Hippie-Traum wird zerstört.
+
+\timecode{2:00} Feedback, Schreie, Ende.
+
+\rocktrilogie{Die Velvet Underground attackierte die Hippies durch Dunkelheit. Nirvana attackiert sie durch Geschwindigkeit und Lärm. Beide sagen: Eure Utopie war eine Lüge.}
+
+\subsection*{Track 8: ``Drain You'' (3:43)}
+
+\textbf{Das Thema:} Eine Liebesbeziehung als gegenseitiger Parasitismus.
+
+\textbf{Der Sound:} Pop-Punk. Einer der melodischsten Songs des Albums.
+
+\timecode{0:00} Ein tanzbarer Beat.
+
+\timecode{0:30} Die Liebeserklärung ist ambivalent: ``Ich schwebe wegen dir.'' Aber wer ernährt sich von wem?
+
+\timecode{2:00} Eine Noise-Passage mit Spielzeug-Sounds.
+
+\timecode{2:45} Zurück zur Melodie.
+
+\subsection*{Track 9: ``Lounge Act'' (2:36)}
+
+\textbf{Das Thema:} Eifersucht. Eine Beziehung, die an Besitzdenken scheitert.
+
+\textbf{Der Sound:} Treibend, melodisch, unterschätzt.
+
+\timecode{0:00} Bass-dominiert. Krists stärkster Moment.
+
+\timecode{1:00} Kurt singt von Selbstverleugnung um der Beziehung willen.
+
+\subsection*{Track 10: ``Stay Away'' (3:32)}
+
+\textbf{Das Thema:} Abstoßung. Bleib weg von mir.
+
+\textbf{Der Sound:} Punk-Energie. Schnell, direkt.
+
+\timecode{0:00} Ein Riff, das sofort losfährt.
+
+\timecode{0:30} Der Refrain: ``Stay away!'' --- eine Warnung oder ein Hilferuf?
+
+\timecode{2:30} Das Ende kommt abrupt.
+
+\subsection*{Track 11: ``On a Plain'' (3:16)}
+
+\textbf{Das Thema:} Kurt singt darüber, dass er nicht weiß, worüber er singt.
+
+\textbf{Der Sound:} Der poppigste Song des Albums.
+
+\timecode{0:00} Eingängiges Riff. Sofort im Ohr.
+
+\timecode{0:30} Kurt gibt zu: ``Ich habe keine Ahnung, was ich meine.'' Er macht die Bedeutungslosigkeit zum Thema.
+
+\timecode{1:30} Der Refrain ist ein Ohrwurm.
+
+\achteauf{Kurt hasste es, Texte zu schreiben. Er schrieb sie oft in letzter Minute. ``On a Plain'' ist sein Eingeständnis: Die Melodie ist wichtiger als die Worte.}
+
+\subsection*{Track 12: ``Something in the Way'' (3:52)}
+
+\textbf{Das Thema:} Obdachlosigkeit. Kurt singt davon, unter einer Brücke zu leben.
+
+\textbf{Der Sound:} Flüsternd. Akustisch. Mit Cello.
+
+\timecode{0:00} Fast unhörbar leise. Du musst lauter drehen.
+
+\timecode{0:30} Kurt singt von Tieren, die unter der Brücke leben. Von Tropfen. Von Einsamkeit.
+
+\timecode{2:30} Ein Cello tritt hinzu. Es klingt wie ein Requiem.
+
+\stelldirvor{Das Album, das mit einer Explosion begann, endet im Flüstern. Nach all dem Lärm: Stille. Nach all der Wut: Traurigkeit.}
+
+\subsection*{Track 13: ``Endless, Nameless'' (6:43)}
+
+\textbf{Ein versteckter Track.} Nach zehn Minuten Stille am Ende von ``Something in the Way''.
+
+\textbf{Der Sound:} Sechs Minuten Lärm, Feedback, Zerstörung.
+
+Dies ist das wahre Ende: nicht die sanfte Traurigkeit, sondern die totale Auslöschung.
+
+\teil{V}{Danach}
+
+\subsection*{Der Erfolg}
+
+Niemand erwartete, was passierte.
+
+DGC rechnete mit 50.000 verkauften Exemplaren. Im Januar 1992 war \textit{Nevermind} auf Platz 1 der Billboard-Charts --- es verdrängte Michael Jacksons \textit{Dangerous}.
+
+Die Band, die nie Rockstars sein wollte, war die größte Rockband der Welt.
+
+\subsection*{Kurt und der Ruhm}
+
+Kurt hasste es.
+
+Er hasste die Fans, die seine Songs nicht verstanden. Er hasste die Medien, die ihn zum ``Sprecher einer Generation'' machten. Er hasste die Musikindustrie, die Grunge zur Mode machte.
+
+Er heiratete Courtney Love (Frontfrau von Hole). Sie bekamen eine Tochter, Frances Bean. Er versuchte, ein normales Leben zu führen.
+
+Aber der Schmerz blieb. Die Magenprobleme, die Depressionen, die Heroinsucht. Der Druck.
+
+\subsection*{Das Ende}
+
+Am 5. April 1994 --- weniger als drei Jahre nach \textit{Nevermind} --- erschoss sich Kurt Cobain in seinem Haus in Seattle. Er war 27 Jahre alt.
+
+Sein Abschiedsbrief zitierte Neil Young: ``It's better to burn out than to fade away.'' (Es ist besser auszubrennen als zu verblassen.)
+
+\rocktrilogie{Lou Reed überlebte Jahrzehnte. Bowie erfand sich immer wieder neu. Kurt hatte keine Distanz zu seiner Kunst --- ER WAR die Kunst. Und als die Kunst zu viel wurde, gab es keinen Ausweg.}
+
+\subsection*{Das Vermächtnis}
+
+\textit{Nevermind} veränderte alles:
+
+\begin{itemize}[leftmargin=*]
+    \item Hair Metal starb über Nacht
+    \item ``Alternative Rock'' wurde Mainstream
+    \item Eine Generation fand ihre Stimme
+    \item Die Musikindustrie jagte jahrelang ``den nächsten Nirvana''
+\end{itemize}
+
+Aber es gab keinen nächsten Nirvana. Es gab nur Nirvana --- und dann die Trümmer.
+
+\subsection*{Warum dieses Album die Trilogie beendet}
+
+Die Rock-Trilogie zeigt einen Bogen:
+
+\begin{enumerate}[leftmargin=*]
+    \item \textbf{1967: Velvet Underground} --- Rock wird Kunst. Die Maske der Authentizität.
+    \item \textbf{1972: Ziggy Stardust} --- Rock wird Theater. Die Maske als Schutz.
+    \item \textbf{1991: Nevermind} --- Rock wird Beichte. Keine Maske mehr.
+\end{enumerate}
+
+Lou Reed spielte den Außenseiter. Bowie spielte Ziggy. Kurt spielte nicht --- er WAR.
+
+Und deshalb endete es, wie es endete.
+
+\textit{Nevermind} ist das Album, das die 1980er beendete. Es ist auch das Album, das zeigte, was passiert, wenn Kunst zu persönlich wird, wenn der Rockstar keine Distanz mehr hat, wenn das Publikum zu nah kommt.
+
+Es ist ein Meisterwerk. Und eine Warnung.
+
+\newpage
+\appendix
+
+\section*{Anhang}
+\addcontentsline{toc}{section}{Anhang}
+
+\subsection*{Glossar}
+
+\begin{description}[leftmargin=!,labelwidth=4cm]
+    \item[Grunge] Musikstil aus Seattle, der Punk, Metal und Indie-Rock vermischte. Musikalisch schwer, textlich oft depressiv.
+    \item[Generation X] Die zwischen 1965 und 1980 Geborenen, oft als zynisch und distanziert beschrieben.
+    \item[Alternative Rock] Sammelbegriff für Rock abseits des Mainstreams, der nach Nirvana selbst zum Mainstream wurde.
+    \item[Sub Pop] Legendäres Independent-Label aus Seattle, das den Grunge-Sound prägte.
+    \item[Feedback] Der schrille Ton einer Gitarre vor einem Verstärker. Bei Nirvana bewusst eingesetzt.
+    \item[Hair Metal] Rock-Stil der 1980er mit aufwändigen Frisuren, Glam-Ästhetik und Power-Balladen.
+\end{description}
+
+\subsection*{Zeitleiste: Nirvana}
+
+\begin{tabularx}{\textwidth}{lX}
+\toprule
+\textbf{Jahr} & \textbf{Ereignis} \\
+\midrule
+1967 & Kurt Cobain wird in Aberdeen, Washington, geboren \\
+1987 & Nirvana wird gegründet (Kurt und Krist) \\
+1989 & \textit{Bleach} erscheint auf Sub Pop \\
+1990 & Dave Grohl wird Schlagzeuger \\
+1991 & \textit{Nevermind} erscheint; weltweiter Erfolg \\
+1992 & Kurt heiratet Courtney Love; Tochter Frances Bean wird geboren \\
+1993 & \textit{In Utero} erscheint --- roher, kompromissloser \\
+1994 & Kurt Cobain stirbt am 5. April \\
+\bottomrule
+\end{tabularx}
+
+\subsection*{Zeitleiste: 1991}
+
+\begin{tabularx}{\textwidth}{lX}
+\toprule
+\textbf{Monat} & \textbf{Ereignis} \\
+\midrule
+Januar & Beginn des Golfkriegs \\
+Juni & Jugoslawien beginnt zu zerfallen \\
+August & Putschversuch in Moskau; Ende der Sowjetunion beginnt \\
+September & \textit{Nevermind} erscheint \\
+Dezember & Sowjetunion löst sich offiziell auf \\
+\bottomrule
+\end{tabularx}
+
+\subsection*{Hörvorschläge}
+
+Wenn dir \textit{Nevermind} gefallen hat:
+
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Nirvana: In Utero (1993)} --- Das kompromisslose Nachfolgealbum
+    \item \textbf{Nirvana: MTV Unplugged (1994)} --- Akustisch, intim, erschütternd
+    \item \textbf{Pixies: Doolittle (1989)} --- Kurts Lieblings-Einfluss
+    \item \textbf{Mudhoney: Superfuzz Bigmuff (1988)} --- Seattle vor Nirvana
+    \item \textbf{Sonic Youth: Daydream Nation (1988)} --- Noise-Rock-Vorbild
+    \item \textbf{Foo Fighters: Foo Fighters (1995)} --- Dave Grohl geht weiter
+\end{itemize}
+
+\subsection*{Die Rock-Trilogie: Abschluss}
+
+\begin{tabularx}{\textwidth}{lXXX}
+\toprule
+ & \textbf{VU \& Nico} & \textbf{Ziggy} & \textbf{Nevermind} \\
+\midrule
+\textbf{Jahr} & 1967 & 1972 & 1991 \\
+\textbf{Ort} & New York & London & Seattle \\
+\textbf{These} & Rock = Kunst & Rock = Theater & Rock = Beichte \\
+\textbf{Strategie} & Distanz & Maske & Authentizität \\
+\textbf{Preis} & Obskurität & Kontrolle & Leben \\
+\bottomrule
+\end{tabularx}
+
+\vspace{1em}
+
+Jede Trilogie zeigt Entwicklung:
+
+\textbf{Jazz-Trilogie:} Von Stille (Miles) über Gebet (Coltrane) zu Explosion (Miles wieder).
+
+\textbf{Soul-Trilogie:} Von Protest (Marvin) über Vision (Stevie) zu Freiheit (Prince).
+
+\textbf{Rock-Trilogie:} Von Kunst (VU) über Theater (Bowie) zu Auslöschung (Nirvana).
+
+% -----------------------------------------------------------------------------
+\section{Empfohlene Versionen}
+% -----------------------------------------------------------------------------
+
+Welche Version sollst du hören?
+
+\subsection*{Die beste Version}
+
+\textbf{2011 Remaster (20th Anniversary):}
+\begin{itemize}[leftmargin=*]
+    \item Neu gemastert von den Originalbändern
+    \item Bessere Dynamik als frühere CDs
+    \item Erhältlich auf CD, Vinyl und Streaming
+    \item Die Deluxe-Edition enthält Bonus-Material
+\end{itemize}
+
+\subsection*{Für Puristen}
+
+\textbf{Original-CD von 1991:}
+\begin{itemize}[leftmargin=*]
+    \item Der Mix, den die meisten Hörer damals kannten
+    \item Andy Wallaces kontroverse Produktion
+    \item Historisch authentisch
+\end{itemize}
+
+\textbf{Original-Vinyl von 1991:}
+\begin{itemize}[leftmargin=*]
+    \item Wärmer als die CD
+    \item Sammler zahlen hohe Preise
+    \item Der analoge Sound hat seinen Reiz
+\end{itemize}
+
+\subsection*{Streaming}
+
+Spotify, Apple Music, Tidal --- alle haben den 2011 Remaster. Die Qualität ist gut.
+
+\textbf{Aber:} Höre mit Kopfhörern. Die Dynamik zwischen leisen Strophen und lauten Refrains verdient deine volle Aufmerksamkeit.
+
+\subsection*{Zu vermeiden}
+
+\begin{itemize}[leftmargin=*]
+    \item Sehr frühe CD-Pressungen (manchmal schlecht gemastert)
+    \item Compilations --- das Album ist als GANZES konzipiert
+\end{itemize}
+
+\subsection*{Bonus-Material}
+
+Die \textbf{20th Anniversary Super Deluxe Edition} (2011) enthält:
+\begin{itemize}[leftmargin=*]
+    \item Butch Vigs Originalmixe (vor Andy Wallace)
+    \item BBC-Sessions
+    \item Live-Aufnahmen
+    \item Demos und B-Seiten
+\end{itemize}
+
+Die Vig-Mixe sind besonders interessant: roher, direkter, näher an Kurts Vision.
+
+% -----------------------------------------------------------------------------
+\section{Quellen und weiterführende Literatur}
+% -----------------------------------------------------------------------------
+
+\subsection*{Bücher}
+
+\textbf{Come As You Are: The Story of Nirvana} von Michael Azerrad (1993)\\
+Die wichtigste Nirvana-Biographie. Geschrieben, als Kurt noch lebte.
+
+\textbf{Heavier Than Heaven} von Charles R. Cross (2001)\\
+Detaillierte Biographie mit Zugang zu Kurts Tagebüchern.
+
+\textbf{Everybody Loves Our Town: An Oral History of Grunge} von Mark Yarm (2011)\\
+Seattle-Szene in den Worten der Beteiligten.
+
+\textbf{Journals} von Kurt Cobain (2002)\\
+Kurts eigene Tagebücher. Fragmentiert, verstörend, erhellend.
+
+\subsection*{Filme und Dokumentationen}
+
+\textbf{Montage of Heck} (2015)\\
+Brett Morgans intimes Portrait mit privatem Filmmaterial.
+
+\textbf{Live! Tonight! Sold Out!!} (1994)\\
+Von Kurt selbst zusammengestellte Konzertdokumentation.
+
+\textbf{Sound City} (2013)\\
+Dave Grohls Dokumentation über das Studio, in dem \textit{Nevermind} aufgenommen wurde.
+
+% -----------------------------------------------------------------------------
+\section{Bildnachweis}
+% -----------------------------------------------------------------------------
+
+Die in diesem Buch verwendeten historischen Fotografien stammen aus gemeinfreien Quellen:
+
+\subsection*{Library of Congress Collections}
+
+Alle Bilder aus der Library of Congress sind gemeinfrei (Public Domain):
+
+\begin{itemize}[leftmargin=*]
+    \item Seattle-Stadtansichten: Carol M. Highsmith Archive
+    \item Historische Konzertfotografien
+    \item Dokumentarfotografien aus der FSA/OWI-Sammlung
+\end{itemize}
+
+\textbf{Hinweis:} Fotografien von Nirvana selbst sind urheberrechtlich geschützt und können hier nicht abgebildet werden. Sie sind jedoch leicht im Internet zu finden.
+
+\subsection*{Empfohlene Quellenangabe}
+
+Library of Congress, Prints \& Photographs Division
+
+\newpage
+
+% -----------------------------------------------------------------------------
+\section{Die Rock-Trilogie: Ein Rückblick}
+% -----------------------------------------------------------------------------
+
+Mit \textit{Nevermind} endet unsere Reise durch drei Jahrzehnte Rock-Geschichte. Drei Alben, drei Revolutionen, eine Linie.
+
+\subsection*{Vergleich der drei Alben}
+
+\begin{tabularx}{\textwidth}{lXXX}
+\toprule
+ & \textbf{Velvet Underground} & \textbf{Ziggy Stardust} & \textbf{Nevermind} \\
+\midrule
+\textbf{Jahr} & 1967 & 1972 & 1991 \\
+\textbf{Künstler} & Velvet Underground & David Bowie & Nirvana \\
+\textbf{Stadt} & New York & London & Seattle \\
+\textbf{Thema} & Realität & Illusion & Entfremdung \\
+\textbf{Innovation} & Rock wird Kunst & Rock wird Theater & Rock wird Mainstream \\
+\textbf{Sound} & Noise + Schönheit & Glam + Science Fiction & Laut + Leise \\
+\textbf{Einfluss} & Punk, Indie, Art Rock & Glam, New Wave, Goth & Grunge, Alternative \\
+\bottomrule
+\end{tabularx}
+
+\vspace{1em}
+
+\textbf{Was sie verbindet:}
+
+\begin{itemize}[leftmargin=*]
+    \item Alle drei Alben wurden zunächst von der Industrie unterschätzt.
+    \item Alle drei veränderten die Regeln dessen, was Rock sein konnte.
+    \item Alle drei hatten tragische Enden: Lou Reeds lebenslanger Kampf, Bowies ständige Neuerfindung aus Notwendigkeit, Kurts Selbstzerstörung.
+    \item Alle drei sind heute Klassiker --- aber keines war ein sofortiger Hit.
+\end{itemize}
+
+\textbf{Die Entwicklung:}
+
+\begin{itemize}[leftmargin=*]
+    \item \textbf{1967 --- Velvet Underground:} Rock darf hässlich sein. Rock darf weh tun. Rock darf über alles singen.
+    \item \textbf{1972 --- Ziggy Stardust:} Der Rockstar ist eine Rolle. Identität ist fluide. Performance ist alles.
+    \item \textbf{1991 --- Nevermind:} Die Spannung zwischen Authentizität und Kommerz zerreißt den Künstler.
+\end{itemize}
+
+Von der Factory zum Hammersmith zum MTV --- drei Stationen einer Reise, die noch nicht zu Ende ist.
+
+\vfill
+
+\begin{center}
+{\color{flanellred}\rule{8cm}{0.5pt}}
+
+\vspace{1cm}
+
+Für meine Kinder mit {\color{flanellred}\heartsuit}
+
+\vspace{0.5cm}
+
+{\small Dieses Buch ist ein Geschenk\\
+und darf und soll weitergereicht werden.}
+
+\vspace{1cm}
+
+\textit{\color{raincloud}``It's better to burn out than to fade away''\\[0.3em]
+--- aber ist es das wirklich?}
+
+\vspace{0.5em}
+
+{\small\color{gray}--- Die Frage, die Nevermind hinterlässt}
+
+\vspace{2em}
+
+\textbf{\color{grungeblue}Ende der Rock-Trilogie}
+\end{center}
+
+\end{document}

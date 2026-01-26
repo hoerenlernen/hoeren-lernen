@@ -1,0 +1,724 @@
+%!TEX program = xelatex
+% =============================================================================
+% SOUL-SAMMELBAND
+% Hören Lernen: Soul-Trilogie
+% What's Going On (1971) · Innervisions (1973) · Sign o' the Times (1987)
+% =============================================================================
+
+\documentclass[11pt,a4paper]{book}
+
+% === PAKETE ===
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\usepackage{parskip}
+\usepackage{enumitem}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage{tabularx}
+\usepackage{booktabs}
+\usepackage{wrapfig}
+\usepackage{caption}
+\usepackage{float}
+
+% === SCHRIFTEN (Soul: warm, fließend) ===
+\setmainfont{Optima}
+\setsansfont{Optima}
+
+% === SEITENGEOMETRIE ===
+\geometry{
+    a4paper,
+    left=2.5cm,
+    right=2.5cm,
+    top=2.5cm,
+    bottom=2.5cm
+}
+
+% === FARBEN ===
+% Gemeinsame Farben
+\definecolor{darkgray}{HTML}{333333}
+\definecolor{mediumgray}{HTML}{666666}
+\definecolor{softgray}{HTML}{f5f5f5}
+\definecolor{gold}{HTML}{DAA520}
+
+% What's Going On (Warme Erdtöne)
+\definecolor{soulgreen}{HTML}{228B22}
+\definecolor{earthbrown}{HTML}{8B4513}
+\definecolor{warmgold}{HTML}{DAA520}
+\definecolor{lightearth}{HTML}{FAEBD7}
+
+% Innervisions (Sonnig/Visionär)
+\definecolor{visiongold}{HTML}{FFD700}
+\definecolor{sunsetorange}{HTML}{FF8C00}
+\definecolor{deepindigo}{HTML}{4B0082}
+\definecolor{lightsunset}{HTML}{FFF8DC}
+
+% Sign o' the Times (Lila/Gold für Prince)
+\definecolor{princepurple}{RGB}{102,51,153}
+\definecolor{paisleypark}{RGB}{75,0,130}
+\definecolor{goldrain}{RGB}{212,175,55}
+\definecolor{warmwhite}{RGB}{255,250,240}
+\definecolor{minneapolis}{RGB}{90,60,120}
+
+% Zusätzliche Farben aus den Einzelbüchern
+\definecolor{motownblue}{HTML}{1E90FF}
+\definecolor{visiongreen}{HTML}{32CD32}
+\definecolor{deepblue}{HTML}{000080}
+
+% === TITEL-FORMATIERUNG ===
+\titleformat{\part}[display]
+    {\centering\Huge\bfseries\sffamily\color{gold}}
+    {}{0em}{}
+\titleformat{\section}
+    {\Large\bfseries\sffamily\color{soulgreen}}
+    {}{0em}{}
+\titleformat{\subsection}
+    {\large\bfseries\sffamily\color{earthbrown}}
+    {}{0em}{}
+\titleformat{\subsubsection}
+    {\normalsize\bfseries\sffamily\color{warmgold}}
+    {}{0em}{}
+
+% === HYPERLINKS ===
+\hypersetup{
+    colorlinks=true,
+    linkcolor=soulgreen,
+    urlcolor=earthbrown
+}
+
+% === KOPF/FUSSZEILE ===
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[LE,RO]{\small\sffamily\color{mediumgray}\thepage}
+\fancyhead[RE]{\small\sffamily\color{mediumgray}Hören Lernen: Soul}
+\fancyhead[LO]{\small\sffamily\color{mediumgray}\leftmark}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% Kapitelseiten ohne Kopfzeile
+\fancypagestyle{plain}{
+    \fancyhf{}
+    \fancyfoot[C]{\small\sffamily\color{mediumgray}\thepage}
+    \renewcommand{\headrulewidth}{0pt}
+}
+
+% === CUSTOM COMMANDS ===
+
+% Timecode für Hörhinweise
+\newcommand{\timecode}[1]{%
+    \vspace{0.5em}
+    {\sffamily\bfseries\color{warmgold}#1}
+    \vspace{0.2em}
+}
+
+% Listening Note
+\newcommand{\note}[1]{%
+    \par\hspace{1em}{\small\color{mediumgray}#1}
+}
+
+% Achte auf
+\newcommand{\achteauf}[1]{%
+    \vspace{0.5em}
+    \noindent\fcolorbox{soulgreen}{lightearth}{%
+        \parbox{0.93\textwidth}{%
+            \small\color{darkgray}
+            \textbf{Achte auf:} #1
+        }%
+    }
+    \vspace{0.5em}
+}
+
+% Musiker-Profil
+\newcommand{\musiker}[3]{%
+    \vspace{0.5em}
+    \par{\sffamily\bfseries\color{soulgreen}#1} {\small\color{mediumgray}-- #2}
+    \par\hspace{1em}{\small\color{darkgray}#3}
+    \vspace{0.3em}
+}
+
+% Zitat
+\newcommand{\zitat}[2]{%
+    \begin{center}
+    \textit{``#1''}\\[0.3em]
+    {\small-- #2}
+    \end{center}
+}
+
+% Geschichtsbox (Info-Box)
+\newcommand{\geschmark}[1]{%
+    \vspace{0.5em}
+    \noindent\fcolorbox{soulgreen}{lightearth}{%
+        \parbox{0.93\textwidth}{%
+            \small\color{darkgray}
+            #1
+        }%
+    }
+    \vspace{0.5em}
+}
+
+% Stell dir vor (Analogien)
+\newcommand{\stelldirvor}[1]{%
+    \vspace{0.5em}
+    \noindent\fcolorbox{earthbrown}{softgray}{%
+        \parbox{0.93\textwidth}{%
+            \small\color{darkgray}
+            \textbf{Stell dir vor:} #1
+        }%
+    }
+    \vspace{0.5em}
+}
+
+% Verbindung zur Jazz-Trilogie
+\newcommand{\jazztrilogie}[1]{%
+    \vspace{0.5em}
+    \noindent\fcolorbox{earthbrown}{softgray}{%
+        \parbox{0.93\textwidth}{%
+            \small\color{earthbrown}
+            \textbf{Aus der Jazz-Trilogie:} #1
+        }%
+    }
+    \vspace{0.5em}
+}
+
+% Verbindung zu What's Going On (für Innervisions)
+\newcommand{\marvin}[1]{%
+    \vspace{0.5em}
+    \noindent\fcolorbox{deepindigo}{softgray}{%
+        \parbox{0.93\textwidth}{%
+            \small\color{deepindigo}
+            \textbf{Erinnerst du dich an What's Going On?} #1
+        }%
+    }
+    \vspace{0.5em}
+}
+
+% Soul-Trilogie Verbindung (für Sign o' the Times)
+\newcommand{\soultrilogie}[1]{%
+    \vspace{0.5em}
+    \noindent\fcolorbox{paisleypark}{softgray}{%
+        \parbox{0.93\textwidth}{%
+            \small\color{paisleypark}
+            \textbf{Erinnerst du dich an Marvin und Stevie?} #1
+        }%
+    }
+    \vspace{0.5em}
+}
+
+% Für jemanden aus der Zukunft
+\newcommand{\zukunft}[1]{%
+    \vspace{0.5em}
+    \noindent\fcolorbox{minneapolis}{softgray}{%
+        \parbox{0.93\textwidth}{%
+            \small\color{minneapolis}
+            \textbf{Für jemanden aus der Zukunft:} #1
+        }%
+    }
+    \vspace{0.5em}
+}
+
+% Verbindung zur Rock-Trilogie
+\newcommand{\rocktrilogie}[1]{%
+    \vspace{0.5em}
+    \noindent\fcolorbox{goldrain}{warmwhite}{%
+        \parbox{0.93\textwidth}{%
+            \small\color{minneapolis}
+            \textbf{Verbindung zur Rock-Trilogie:} #1
+        }%
+    }
+    \vspace{0.5em}
+}
+
+% Geschmackssache (für Sign o' the Times)
+\newcommand{\geschmack}[1]{%
+    \vspace{0.5em}
+    \noindent\fcolorbox{paisleypark}{softgray}{%
+        \parbox{0.93\textwidth}{%
+            \small\color{paisleypark}
+            \textbf{Geschmackssache:} #1
+        }%
+    }
+    \vspace{0.5em}
+}
+
+% Hörmarke
+\newcommand{\bmark}[1]{%
+    \vspace{0.5em}
+    \noindent\fcolorbox{goldrain}{warmwhite}{%
+        \parbox{0.93\textwidth}{%
+            \small\color{minneapolis}
+            \textbf{Hörmarke:} #1
+        }%
+    }
+    \vspace{0.5em}
+}
+
+% Bild-Platzhalter
+\newcommand{\bildplatzhalter}[2]{%
+    \vspace{0.5em}
+    \begin{center}
+    \fbox{\parbox{0.8\textwidth}{%
+        \centering\small\color{mediumgray}
+        \vspace{2em}
+        [BILD: #1]\\[0.5em]
+        {\footnotesize #2}
+        \vspace{2em}
+    }}
+    \end{center}
+    \vspace{0.5em}
+}
+
+% Echtes Bild mit Bildunterschrift
+\newcommand{\bild}[3]{%
+    \vspace{0.3em}
+    \begin{figure}[H]
+    \centering
+    \includegraphics[width=0.65\textwidth]{#1}
+    \caption*{\small #2\\{\footnotesize #3}}
+    \end{figure}
+    \vspace{0.3em}
+    \vspace{0.5em}
+}
+
+% Teil-Überschrift (alternative Version)
+\newcommand{\teil}[2]{%
+    \newpage
+    \thispagestyle{empty}
+    \vspace*{5cm}
+    \begin{center}
+    {\huge\sffamily\color{soulgreen}TEIL #1}\\[1cm]
+    {\Large\sffamily\color{earthbrown}#2}\\[0.5cm]
+    {\color{warmgold}\rule{6cm}{0.5pt}}
+    \end{center}
+    \newpage
+}
+
+% Graphicspath für Bilder
+\graphicspath{{../soul_images/}{../images/}{../rock_images/}}
+
+% =============================================================================
+\begin{document}
+% =============================================================================
+
+% =============================================================================
+% TITELSEITE
+% =============================================================================
+\begin{titlepage}
+\thispagestyle{empty}
+\begin{center}
+\vspace*{1.5cm}
+
+{\small\sffamily\color{mediumgray}HÖREN LERNEN}
+
+\vspace{0.5cm}
+
+{\color{gold}\rule{10cm}{1pt}}
+
+\vspace{1.5cm}
+
+{\Huge\bfseries\sffamily\color{soulgreen}SOUL}
+
+\vspace{0.5cm}
+
+{\Large\sffamily\color{earthbrown}Drei Alben, die Soul veränderten}
+
+\vspace{1.5cm}
+
+{\color{gold}\rule{8cm}{0.5pt}}
+
+\vspace{1.5cm}
+
+{\large\sffamily\color{deepindigo}
+\textbf{What's Going On} (1971)\\[0.3em]
+Marvin Gaye
+}
+
+\vspace{0.8cm}
+
+{\large\sffamily\color{sunsetorange}
+\textbf{Innervisions} (1973)\\[0.3em]
+Stevie Wonder
+}
+
+\vspace{0.8cm}
+
+{\large\sffamily\color{princepurple}
+\textbf{Sign o' the Times} (1987)\\[0.3em]
+Prince
+}
+
+\vspace{2cm}
+
+{\color{gold}\rule{8cm}{0.5pt}}
+
+\vspace{1cm}
+
+{\normalsize\color{darkgray}
+Für Menschen, die Musik verstehen wollen\\[0.3em]
+Und für Menschen, die verstanden werden wollen
+}
+
+\vspace{1.5cm}
+
+{\small\color{mediumgray}
+Vom Protest zur Vision zur Vollendung\\[0.3em]
+1971 · 1973 · 1987
+}
+
+\vfill
+
+{\footnotesize\color{mediumgray}
+Soul-Trilogie · Sammelband
+}
+
+\end{center}
+\end{titlepage}
+
+% =============================================================================
+% WIDMUNGSSEITE
+% =============================================================================
+\thispagestyle{empty}
+\vspace*{6cm}
+\begin{center}
+
+{\color{gold}\rule{4cm}{0.5pt}}
+
+\vspace{1.5cm}
+
+{\Large\itshape\color{earthbrown}
+``Soul is the music people understand.\\[0.3em]
+Sure, it's basic, and it's simple.\\[0.3em]
+But it's something else 'cause it's honest.''}
+
+\vspace{1cm}
+
+{\small\color{mediumgray}--- Sam Cooke}
+
+\vspace{2cm}
+
+{\color{gold}\rule{4cm}{0.5pt}}
+
+\end{center}
+\newpage
+
+% =============================================================================
+% INHALTSVERZEICHNIS
+% =============================================================================
+\thispagestyle{empty}
+\tableofcontents
+\newpage
+
+% =============================================================================
+% EINFÜHRUNG: WAS IST SOUL?
+% =============================================================================
+
+\input{Soul_Einfuehrung}
+
+\newpage
+
+% =============================================================================
+% BUCH 1: WHAT'S GOING ON (1971)
+% =============================================================================
+
+\input{Whats_Going_On_Content}
+
+\newpage
+
+% =============================================================================
+% BUCH 2: INNERVISIONS (1973)
+% =============================================================================
+
+\input{Innervisions_Content}
+
+\newpage
+
+% =============================================================================
+% BUCH 3: SIGN O' THE TIMES (1987)
+% =============================================================================
+
+\input{Sign_o_the_Times_Content}
+
+\newpage
+
+% =============================================================================
+% ANHANG
+% =============================================================================
+
+\part*{Anhang}
+\addcontentsline{toc}{part}{Anhang}
+
+% -----------------------------------------------------------------------------
+\section*{Glossar}
+\addcontentsline{toc}{section}{Glossar}
+% -----------------------------------------------------------------------------
+
+\textbf{Call and Response:} Ein musikalisches Prinzip aus der afrikanischen
+und afroamerikanischen Tradition, bei dem ein Sänger oder Instrument eine
+Phrase singt/spielt und andere darauf antworten. Zentral für Gospel und Soul.
+
+\textbf{Concept Album:} Ein Album, bei dem alle Songs thematisch oder
+musikalisch zusammenhängen und eine gemeinsame Geschichte oder Idee erzählen.
+What's Going On war eines der ersten Soul-Concept-Alben.
+
+\textbf{Crossover:} Wenn ein Song oder Künstler aus einem Genre (z.B. R\&B)
+in den Mainstream-Charts (z.B. Pop) erfolgreich wird. Motown war bekannt
+für seine Crossover-Erfolge.
+
+\textbf{Falsett:} Eine hohe Gesangstechnik, bei der Männer über ihrer
+normalen Stimmlage singen. Zentral für Soul --- von Smokey Robinson
+bis Prince.
+
+\textbf{Funk:} Ein Genre, das sich aus Soul entwickelte und den Rhythmus
+in den Vordergrund stellte. James Brown gilt als Erfinder. Prince
+kombinierte Funk mit Rock und Pop.
+
+\textbf{Gospel:} Afroamerikanische religiöse Musik, die als Wurzel von
+Soul gilt. Fast alle großen Soul-Sänger begannen in der Kirche.
+
+\textbf{Groove:} Das rhythmische Gefühl eines Songs --- wie Bass, Drums
+und andere Rhythmus-Instrumente zusammenwirken und zum Bewegen einladen.
+
+\textbf{Horn Section:} Bläsergruppe (Trompeten, Posaunen, Saxofone),
+die in Soul-Musik oft die Stimme ergänzt oder kommentiert.
+
+\textbf{Melisma:} Das Singen mehrerer Noten auf einer Textsilbe.
+Eine Technik aus dem Gospel, die für Soul zentral ist.
+
+\textbf{Modal Jazz:} Eine Jazz-Form, die auf Tonleitern (Modi) statt
+auf Akkordfolgen basiert. Miles Davis' Kind of Blue war der Durchbruch.
+Beeinflusste auch Soul-Musiker wie Stevie Wonder.
+
+\textbf{Motown:} Label und Sound aus Detroit (1959--). Bekannt für
+polierte, tanzbare Soul-Musik. Home von Marvin Gaye und Stevie Wonder.
+
+\textbf{Multi-Track Recording:} Aufnahmetechnik, bei der verschiedene
+Instrumente auf separate Spuren aufgenommen werden. Ermöglichte es
+Stevie Wonder, fast alle Instrumente selbst zu spielen.
+
+\textbf{Neo-Soul:} Soul-Revival ab den 1990ern (D'Angelo, Erykah Badu,
+Lauryn Hill), das klassischen Soul mit modernen Einflüssen verband.
+
+\textbf{Overdub:} Nachträgliches Hinzufügen von Instrumenten oder Stimmen
+zu einer bestehenden Aufnahme.
+
+\textbf{Philly Sound:} Der üppige, orchestrale Soul-Sound aus Philadelphia
+(1970er), produziert von Gamble und Huff.
+
+\textbf{R\&B (Rhythm and Blues):} Oberbegriff für afroamerikanische
+populäre Musik. Soul ist eine emotionalere, gospeligebeeinflusste
+Spielart von R\&B.
+
+\textbf{Stax:} Soul-Label aus Memphis (1957--1975), bekannt für seinen
+rauen, erdigen Sound. Home von Otis Redding, Isaac Hayes.
+
+\textbf{Synthesizer:} Elektronisches Instrument, das Klänge synthetisch
+erzeugt. Stevie Wonder war einer der ersten Soul-Künstler, die den
+Synthesizer zentral einsetzten.
+
+\textbf{Vamp:} Eine wiederholte musikalische Figur, über die improvisiert
+wird. Zentral für Funk und Soul.
+
+% -----------------------------------------------------------------------------
+\section*{Quellen und Literatur}
+\addcontentsline{toc}{section}{Quellen und Literatur}
+% -----------------------------------------------------------------------------
+
+\subsection*{What's Going On}
+
+\textbf{Bücher:}
+\begin{itemize}[leftmargin=2em]
+\item Ben Edmonds: \textit{What's Going On? Marvin Gaye and the Last Days
+      of the Motown Sound}. Canongate, 2001.
+\item David Ritz: \textit{Divided Soul: The Life of Marvin Gaye}. Da Capo
+      Press, 1991.
+\item Nelson George: \textit{Where Did Our Love Go? The Rise and Fall of
+      the Motown Sound}. St. Martin's Press, 1985.
+\end{itemize}
+
+\textbf{Dokumentarfilme:}
+\begin{itemize}[leftmargin=2em]
+\item \textit{What's Going On} (2019, Motown Records Documentary)
+\item \textit{Standing in the Shadows of Motown} (2002) --- über die Funk Brothers
+\end{itemize}
+
+\subsection*{Innervisions}
+
+\textbf{Bücher:}
+\begin{itemize}[leftmargin=2em]
+\item Mark Ribowsky: \textit{Signed, Sealed, and Delivered: The Soulful
+      Journey of Stevie Wonder}. Wiley, 2010.
+\item Craig Werner: \textit{Higher Ground: Stevie Wonder, Aretha Franklin,
+      Curtis Mayfield, and the Rise and Fall of American Soul}. Crown, 2004.
+\item Tenement Funster: \textit{Stevie Wonder: A Musical Guide to the
+      Classic Albums}. Backbeat Books, 2005.
+\end{itemize}
+
+\textbf{Dokumentarfilme:}
+\begin{itemize}[leftmargin=2em]
+\item \textit{Stevie Wonder: A Musical History} (2005)
+\end{itemize}
+
+\subsection*{Sign o' the Times}
+
+\textbf{Bücher:}
+\begin{itemize}[leftmargin=2em]
+\item Michaelangelo Matos: \textit{Sign o' the Times} (33 1/3 Series).
+      Continuum, 2004.
+\item Touré: \textit{I Would Die 4 U: Why Prince Became an Icon}. Atria, 2013.
+\item Matt Thorne: \textit{Prince: The Man and His Music}. Faber \& Faber, 2016.
+\item Duane Tudahl: \textit{Prince and the Purple Rain Era Studio Sessions:
+      1983 and 1984}. Rowman \& Littlefield, 2017.
+\end{itemize}
+
+\textbf{Dokumentarfilme:}
+\begin{itemize}[leftmargin=2em]
+\item \textit{Sign o' the Times} (1987, Konzertfilm von Prince)
+\item \textit{Prince: The Peach and Black Times} (2016)
+\end{itemize}
+
+\subsection*{Soul allgemein}
+
+\textbf{Bücher:}
+\begin{itemize}[leftmargin=2em]
+\item Peter Guralnick: \textit{Sweet Soul Music: Rhythm and Blues and the
+      Southern Dream of Freedom}. Harper \& Row, 1986.
+\item Gerri Hirshey: \textit{Nowhere to Run: The Story of Soul Music}.
+      Times Books, 1984.
+\item Robert Gordon: \textit{Respect Yourself: Stax Records and the Soul
+      Explosion}. Bloomsbury, 2013.
+\end{itemize}
+
+% -----------------------------------------------------------------------------
+\section*{Bildnachweis}
+\addcontentsline{toc}{section}{Bildnachweis}
+% -----------------------------------------------------------------------------
+
+Die in diesem Buch verwendeten Bilder stammen aus öffentlichen Sammlungen
+und sind gemeinfrei (Public Domain) oder unter Creative Commons lizenziert.
+
+\textbf{Library of Congress Collections:}
+\begin{itemize}[leftmargin=2em]
+\item Farm Security Administration/Office of War Information Collection
+\item U.S. News \& World Report Magazine Collection
+\item National Photo Company Collection
+\end{itemize}
+
+\textbf{National Archives:}
+\begin{itemize}[leftmargin=2em]
+\item Vietnam War Photography Collection
+\item Civil Rights Movement Documentation
+\end{itemize}
+
+\textbf{Wikimedia Commons:}
+\begin{itemize}[leftmargin=2em]
+\item Creative Commons lizenzierte Fotografien
+\item Public Domain Materialien
+\end{itemize}
+
+\vspace{1em}
+{\small Die Inhalte der Library of Congress und der National Archives
+sind gemeinfrei und können frei verwendet werden. Empfohlene Quellenangabe:
+``Library of Congress, Prints \& Photographs Division'' bzw. ``National Archives.''}
+
+% -----------------------------------------------------------------------------
+\section*{Empfohlene Versionen}
+\addcontentsline{toc}{section}{Empfohlene Versionen}
+% -----------------------------------------------------------------------------
+
+\subsection*{What's Going On (1971)}
+
+\textbf{Beste Version:}\\
+Die 2001er Deluxe Edition (Motown/Universal) enthält den Original-Mix
+plus alternative Versionen und das ``Detroit Mix''.
+
+\textbf{Streaming:}\\
+Alle gängigen Dienste haben gute Versionen. Achte auf ``Remastered'' im Titel.
+
+\textbf{Vinyl:}\\
+Die 2016er 180g-Pressung klingt ausgezeichnet.
+
+\subsection*{Innervisions (1973)}
+
+\textbf{Beste Version:}\\
+Der 2000er Remaster (Motown) ist dem Original überlegen.
+
+\textbf{Streaming:}\\
+Überall verfügbar in guter Qualität.
+
+\textbf{Vinyl:}\\
+Original-Pressungen von 1973 sind gut. Moderne 180g-Pressungen ebenfalls.
+
+\subsection*{Sign o' the Times (1987)}
+
+\textbf{Beste Version:}\\
+Die 2020er ``Super Deluxe Edition'' enthält das Album plus Dutzende
+unveröffentlichter Songs aus den Sessions.
+
+\textbf{Streaming:}\\
+Die Standardversion ist überall verfügbar. Die Deluxe Edition hat mehr Material.
+
+\textbf{Vinyl:}\\
+Die 2020er Neuauflage auf vier LPs ist die definitive Vinyl-Version.
+
+% =============================================================================
+% WIDMUNG (am Ende)
+% =============================================================================
+\newpage
+\thispagestyle{empty}
+\vspace*{5cm}
+
+\begin{center}
+
+{\color{gold}\rule{6cm}{0.5pt}}
+
+\vspace{2em}
+
+{\Large\color{earthbrown}Für meine Kinder}
+
+\vspace{0.5em}
+
+{\large\color{warmgold}$\heartsuit$}
+
+\vspace{1.5em}
+
+{\normalsize\color{darkgray}
+Dieses Buch ist ein Geschenk\\
+und darf und soll weitergereicht werden.
+}
+
+\vspace{2em}
+
+{\color{gold}\rule{6cm}{0.5pt}}
+
+\vspace{2em}
+
+{\itshape\color{mediumgray}
+``Music is a world within itself\\
+With a language we all understand.''}
+
+\vspace{0.5em}
+
+{\small\color{mediumgray}--- Stevie Wonder, Sir Duke}
+
+\vspace{3em}
+
+{\sffamily\bfseries\color{soulgreen}SOUL-TRILOGIE}
+
+\vspace{0.5em}
+
+{\small\color{mediumgray}
+Buch 2 von 5 · Hören Lernen\\[0.5em]
+Weiter mit: Rock-Trilogie
+}
+
+\vspace{2em}
+
+{\color{gold}\rule{6cm}{0.5pt}}
+
+\end{center}
+
+% =============================================================================
+\end{document}
+% =============================================================================

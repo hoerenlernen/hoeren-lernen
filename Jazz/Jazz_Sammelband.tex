@@ -1,0 +1,539 @@
+%!TEX program = xelatex
+\documentclass[11pt,a4paper]{book}
+
+% =============================================================================
+% HÖREN LERNEN: JAZZ
+% Ein Sammelband mit drei Alben
+% =============================================================================
+
+% === PAKETE ===
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\usepackage{parskip}
+\usepackage{enumitem}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage{tabularx}
+\usepackage{booktabs}
+\usepackage{wrapfig}
+\usepackage{caption}
+\usepackage{float}
+
+% === SCHRIFTEN (Jazz: cool, modern, Blue Note) ===
+\setmainfont{Helvetica Neue}
+\setsansfont{Helvetica Neue}
+
+% === SEITENGEOMETRIE ===
+\geometry{
+    a4paper,
+    left=2.5cm,
+    right=2.5cm,
+    top=2.5cm,
+    bottom=2.5cm
+}
+
+% === FARBEN ===
+% Haupt-Palette (Blau/Gold für den Sammelband)
+\definecolor{deepblue}{HTML}{1a237e}
+\definecolor{mediumblue}{HTML}{3949ab}
+\definecolor{lightblue}{HTML}{e8eaf6}
+\definecolor{gold}{HTML}{c9a227}
+\definecolor{darkgray}{HTML}{333333}
+\definecolor{mediumgray}{HTML}{666666}
+\definecolor{softgray}{HTML}{f5f5f5}
+
+% Zusätzliche Farben für Bitches Brew Sektionen
+\definecolor{electricpurple}{HTML}{8B008B}
+\definecolor{cosmicblue}{HTML}{191970}
+\definecolor{magentafire}{HTML}{FF00FF}
+\definecolor{lightpurple}{HTML}{E6E6FA}
+\definecolor{electricgreen}{HTML}{00FF00}
+
+% Farben für A Love Supreme
+\definecolor{spiritualgold}{HTML}{DAA520}
+\definecolor{warmcream}{HTML}{FFF8DC}
+\definecolor{deepgold}{HTML}{8B6914}
+\definecolor{mediumgold}{HTML}{B8860B}
+\definecolor{lightgold}{HTML}{FFF8DC}
+\definecolor{sacredblue}{HTML}{1a237e}
+
+% === TITEL-FORMATIERUNG ===
+\titleformat{\section}
+    {\Large\bfseries\sffamily\color{deepblue}}
+    {}{0em}{}
+\titleformat{\subsection}
+    {\large\bfseries\sffamily\color{mediumblue}}
+    {}{0em}{}
+\titleformat{\subsubsection}
+    {\normalsize\bfseries\sffamily\color{gold}}
+    {}{0em}{}
+
+% === KAPITEL-FORMATIERUNG (für book class) ===
+\titleformat{\chapter}[display]
+    {\huge\bfseries\sffamily\color{deepblue}}
+    {\color{gold}BUCH \thechapter}{20pt}{\Huge}
+\titlespacing*{\chapter}{0pt}{50pt}{40pt}
+
+% === HYPERLINKS ===
+\hypersetup{
+    colorlinks=true,
+    linkcolor=deepblue,
+    urlcolor=mediumblue
+}
+
+% === KOPF/FUSSZEILE ===
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[LE]{\small\sffamily\color{mediumgray}Hören Lernen: Jazz}
+\fancyhead[RO]{\small\sffamily\color{mediumgray}\leftmark}
+\fancyfoot[C]{\small\sffamily\color{mediumgray}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+% === CUSTOM COMMANDS ===
+
+% Timecode für Hörhinweise
+\newcommand{\timecode}[1]{%
+    \vspace{0.5em}
+    {\sffamily\bfseries\color{gold}#1}
+    \vspace{0.2em}
+}
+
+% Listening Note
+\newcommand{\note}[1]{%
+    \par\hspace{1em}{\small\color{mediumgray}#1}
+}
+
+% Achte auf
+\newcommand{\achteauf}[1]{%
+    \par\hspace{1em}{\small\color{darkgray}\textbf{ACHTE AUF:} #1}
+}
+
+% Musiker-Profil
+\newcommand{\musiker}[3]{%
+    \vspace{0.5em}
+    \par{\sffamily\bfseries\color{deepblue}#1} {\small\color{mediumgray}-- #2}
+    \par\hspace{1em}{\small\color{darkgray}#3}
+    \vspace{0.3em}
+}
+
+% Zitat
+\newcommand{\zitat}[2]{%
+    \begin{center}
+    \textit{``#1''}\\[0.3em]
+    {\small-- #2}
+    \end{center}
+}
+
+% Geschichtsbox (Info-Box)
+\newcommand{\geschmark}[1]{%
+    \vspace{0.5em}
+    \noindent\fcolorbox{gold}{lightblue}{%
+        \parbox{0.93\textwidth}{%
+            \small\color{darkgray}
+            #1
+        }%
+    }
+    \vspace{0.5em}
+}
+
+% Stell dir vor (Analogien)
+\newcommand{\stelldirvor}[1]{%
+    \vspace{0.5em}
+    \noindent\fcolorbox{mediumblue}{softgray}{%
+        \parbox{0.93\textwidth}{%
+            \small\color{darkgray}
+            \textbf{Stell dir vor:} #1
+        }%
+    }
+    \vspace{0.5em}
+}
+
+% Verbindung zu Kind of Blue (für spätere Bücher)
+\newcommand{\kindofblue}[1]{%
+    \vspace{0.5em}
+    \noindent\fcolorbox{deepblue}{lightblue}{%
+        \parbox{0.93\textwidth}{%
+            \small\color{deepblue}
+            \textbf{Erinnerst du dich an Kind of Blue?} #1
+        }%
+    }
+    \vspace{0.5em}
+}
+
+% Verbindung zu A Love Supreme (für Bitches Brew)
+\newcommand{\lovesupreme}[1]{%
+    \vspace{0.5em}
+    \noindent\fcolorbox{spiritualgold}{warmcream}{%
+        \parbox{0.93\textwidth}{%
+            \small\color{darkgray}
+            \textbf{Erinnerst du dich an A Love Supreme?} #1
+        }%
+    }
+    \vspace{0.5em}
+}
+
+% Bild-Platzhalter (für spätere Bilder)
+\newcommand{\bildplatzhalter}[2]{%
+    \vspace{0.5em}
+    \begin{center}
+    \fbox{\parbox{0.8\textwidth}{%
+        \centering\small\color{mediumgray}
+        \vspace{2em}
+        [BILD: #1]\\[0.5em]
+        {\footnotesize #2}
+        \vspace{2em}
+    }}
+    \end{center}
+    \vspace{0.5em}
+}
+
+% Echtes Bild mit Bildunterschrift
+\newcommand{\bild}[3]{%
+    \vspace{0.5em}
+    \begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{#1}
+    \caption*{\small #2\\{\footnotesize #3}}
+    \end{figure}
+    \vspace{0.5em}
+}
+
+% Graphicspath für Bilder
+\graphicspath{{../images/}}
+
+% Teil-Überschrift (aus Einzelbüchern)
+\newcommand{\teil}[2]{%
+    \newpage
+    \thispagestyle{empty}
+    \vspace*{5cm}
+    \begin{center}
+    {\huge\sffamily\color{mediumblue}TEIL #1}\\[1cm]
+    {\Large\sffamily\color{deepblue}#2}\\[0.5cm]
+    {\color{gold}\rule{6cm}{0.5pt}}
+    \end{center}
+    \newpage
+}
+
+% Buch-Trennseite
+\newcommand{\buchseite}[4]{%
+    \cleardoublepage
+    \thispagestyle{empty}
+    \vspace*{4cm}
+    \begin{center}
+    {\small\sffamily\color{mediumgray}BUCH #1 VON 3}
+
+    \vspace{1cm}
+
+    {\Large\sffamily\color{mediumblue}#2}
+
+    \vspace{0.5cm}
+
+    {\Huge\bfseries\sffamily\color{deepblue}#3}
+
+    \vspace{1cm}
+
+    {\color{gold}\rule{8cm}{0.5pt}}
+
+    \vspace{1cm}
+
+    {\large\sffamily\color{mediumblue}#4}
+    \end{center}
+    \cleardoublepage
+}
+
+% =============================================================================
+% DOKUMENT
+% =============================================================================
+\begin{document}
+
+% =============================================================================
+% TITELSEITE
+% =============================================================================
+\thispagestyle{empty}
+\begin{center}
+\vspace*{3cm}
+
+{\small\sffamily\color{mediumgray}HÖREN LERNEN}
+
+\vspace{0.5cm}
+
+{\color{gold}\rule{6cm}{0.5pt}}
+
+\vspace{1.5cm}
+
+{\Huge\bfseries\sffamily\color{deepblue}JAZZ}
+
+\vspace{0.5cm}
+
+{\Large\sffamily\color{mediumblue}Drei Alben, die Jazz veränderten}
+
+\vspace{2cm}
+
+{\color{gold}\rule{8cm}{0.5pt}}
+
+\vspace{2cm}
+
+{\large
+\textbf{Kind of Blue} (1959)\\[0.5em]
+\textbf{A Love Supreme} (1965)\\[0.5em]
+\textbf{Bitches Brew} (1970)
+}
+
+\vspace{2cm}
+
+{\normalsize Für Menschen, die Musik verstehen und fühlen wollen}
+
+\vspace{1.5cm}
+
+\textit{``Do not fear mistakes. There are none.''}\\[0.3em]
+{\small--- Miles Davis}
+
+\end{center}
+\newpage
+
+% =============================================================================
+% IMPRESSUM / LEERSEITE
+% =============================================================================
+\thispagestyle{empty}
+\vspace*{\fill}
+\begin{center}
+{\small\color{mediumgray}
+Dieses Buch ist ein Geschenk und darf weitergereicht werden.\\[1em]
+Alle verwendeten Bilder sind gemeinfrei (Public Domain).\\[1em]
+Erstellt mit Liebe für meine Kinder.
+}
+\end{center}
+\vspace*{\fill}
+\newpage
+
+% =============================================================================
+% INHALTSVERZEICHNIS
+% =============================================================================
+\tableofcontents
+\newpage
+
+% =============================================================================
+% EINFÜHRUNG
+% =============================================================================
+\input{Jazz_Einfuehrung}
+
+% =============================================================================
+% BUCH 1: KIND OF BLUE
+% =============================================================================
+\buchseite{1}{MILES DAVIS}{KIND OF BLUE}{Die Geburt des Modal Jazz -- 1959}
+
+\input{Kind_of_Blue_Content}
+
+% =============================================================================
+% BUCH 2: A LOVE SUPREME
+% =============================================================================
+\buchseite{2}{JOHN COLTRANE}{A LOVE SUPREME}{Die spirituelle Suche -- 1965}
+
+\input{A_Love_Supreme_Content}
+
+% =============================================================================
+% BUCH 3: BITCHES BREW
+% =============================================================================
+\buchseite{3}{MILES DAVIS}{BITCHES BREW}{Die Explosion -- 1970}
+
+\input{Bitches_Brew_Content}
+
+% =============================================================================
+% ANHANG: ZUSAMMENGEFÜHRT
+% =============================================================================
+\appendix
+
+\chapter*{Anhang}
+\addcontentsline{toc}{chapter}{Anhang}
+
+% -----------------------------------------------------------------------------
+\section*{Gemeinsames Glossar}
+\addcontentsline{toc}{section}{Gemeinsames Glossar}
+
+\textbf{Bebop} -- Jazz-Stil der 1940er Jahre. Schnell, komplex, intellektuell. Schlüsselfiguren: Charlie Parker, Dizzy Gillespie, Thelonious Monk.
+
+\textbf{Blue Note} -- (1) Ein Ton zwischen Dur und Moll, typisch für Blues und Jazz. (2) Legendäres Jazz-Label, gegründet 1939.
+
+\textbf{Changes} -- Die Akkordfolge eines Jazz-Stücks. ``Über die Changes spielen'' bedeutet, darüber zu improvisieren.
+
+\textbf{Cool Jazz} -- Entspannter Jazz-Stil der 1950er. Weniger aggressiv als Bebop. Miles Davis' ``Birth of the Cool'' (1949-50) gilt als Beginn.
+
+\textbf{Dorisch} -- Eine Tonleiter (Modus). Kind of Blue basiert hauptsächlich auf dorischen Skalen.
+
+\textbf{Fender Rhodes} -- Elektrisches Piano. Der warme, weiche Klang prägt Fusion-Musik und ist auf Bitches Brew allgegenwärtig.
+
+\textbf{Free Jazz} -- Stil ohne feste Akkorde oder Rhythmen. Ornette Coleman prägte den Begriff 1960.
+
+\textbf{Fusion} -- Verbindung von Jazz mit Rock, Funk und elektronischer Musik. Bitches Brew gilt als Initialzündung.
+
+\textbf{Hard Bop} -- Bluesiger Jazz-Stil der 1950er/60er. Art Blakey, Horace Silver.
+
+\textbf{Harmon-Dämpfer} -- Metallener Dämpfer für Trompete. Erzeugt Miles Davis' charakteristischen intimen, ``flüsternden'' Ton.
+
+\textbf{Head} -- Die Melodie eines Jazz-Stücks, gespielt am Anfang und Ende.
+
+\textbf{Improvisation} -- Musik, die im Moment erfunden wird.
+
+\textbf{Loop} -- Ein wiederholtes Musikfragment. Teo Macero verwendete Loops auf Bitches Brew, bevor es Sampler gab.
+
+\textbf{Modal Jazz} -- Stil basierend auf Skalen statt schnellen Akkordwechseln. Kind of Blue ist das Schlüsselalbum.
+
+\textbf{Polyrhythmik} -- Mehrere Rhythmen gleichzeitig. Bitches Brew hat oft zwei Schlagzeuger mit verschiedenen Rhythmen.
+
+\textbf{Rhythm Section} -- Begleitgruppe: Klavier, Bass, Schlagzeug.
+
+\textbf{Solo} -- Improvisierte Passage im Vordergrund.
+
+\textbf{Standard} -- Bekanntes Stück, das Jazzmusiker weltweit kennen.
+
+\textbf{Swing} -- (1) Der rhythmische Groove des Jazz. (2) Stil der 1930er/40er mit Big Bands.
+
+\textbf{Take} -- Eine Aufnahme. ``Take 1'', ``Take 2'' etc.
+
+\textbf{Textur} -- Klangliche Dichte und Farbe, unabhängig von Melodie.
+
+\textbf{Vamp} -- Sich wiederholendes rhythmisches oder harmonisches Muster.
+
+\newpage
+
+% -----------------------------------------------------------------------------
+\section*{Quellen und Literatur}
+\addcontentsline{toc}{section}{Quellen und Literatur}
+
+\subsection*{Bücher}
+
+\textbf{Zu Kind of Blue:}
+\begin{itemize}[leftmargin=2em]
+\item Ashley Kahn: \textit{Kind of Blue: The Making of the Miles Davis Masterpiece}. Da Capo Press, 2000.
+\item Eric Nisenson: \textit{The Making of Kind of Blue}. St. Martin's Press, 2000.
+\end{itemize}
+
+\textbf{Zu A Love Supreme:}
+\begin{itemize}[leftmargin=2em]
+\item Ashley Kahn: \textit{A Love Supreme: The Story of John Coltrane's Signature Album}. Viking, 2002.
+\item Lewis Porter: \textit{John Coltrane: His Life and Music}. University of Michigan Press, 1998.
+\end{itemize}
+
+\textbf{Zu Bitches Brew:}
+\begin{itemize}[leftmargin=2em]
+\item George Grella Jr.: \textit{Bitches Brew} (33 1/3 Series). Bloomsbury, 2015.
+\item Paul Tingen: \textit{Miles Beyond: The Electric Explorations of Miles Davis}. Billboard Books, 2001.
+\end{itemize}
+
+\textbf{Allgemein:}
+\begin{itemize}[leftmargin=2em]
+\item Miles Davis \& Quincy Troupe: \textit{Miles: The Autobiography}. Simon \& Schuster, 1989.
+\item Ted Gioia: \textit{The History of Jazz}. Oxford University Press, 2011.
+\item Gary Giddins \& Scott DeVeaux: \textit{Jazz}. W.W. Norton, 2009.
+\end{itemize}
+
+\subsection*{Dokumentarfilme}
+
+\begin{itemize}[leftmargin=2em]
+\item \textit{Miles Davis: Birth of the Cool} (2019, Regie: Stanley Nelson)
+\item \textit{Chasing Trane: The John Coltrane Documentary} (2016, Regie: John Scheinfeld)
+\item \textit{Miles Electric: A Different Kind of Blue} (2004)
+\item \textit{Ken Burns' Jazz} (2001, PBS-Serie)
+\end{itemize}
+
+\newpage
+
+% -----------------------------------------------------------------------------
+\section*{Bildnachweis}
+\addcontentsline{toc}{section}{Bildnachweis}
+
+Alle verwendeten Fotografien sind gemeinfrei (Public Domain) und stammen aus den Sammlungen der Library of Congress sowie anderer öffentlicher Archive.
+
+\subsection*{William P. Gottlieb Collection}
+
+Die William P. Gottlieb Collection enthält über 1.600 Fotografien von Jazz-Musikern, aufgenommen zwischen 1938 und 1948. Gottlieb schenkte seine Sammlung 1995 der Library of Congress und gab sie in die Public Domain.
+
+\begin{itemize}[leftmargin=2em]
+\item Miles Davis mit Charlie Parker, Three Deuces, New York, ca. 1947 (LC-GLB23-0641)
+\item Miles Davis mit Howard McGhee, New York, ca. 1947 (LC-GLB23-0571)
+\item John Coltrane, ca. 1947 (verschiedene Aufnahmen)
+\end{itemize}
+
+\subsection*{Farm Security Administration / Office of War Information Collection}
+
+Die FSA/OWI-Sammlung dokumentiert amerikanisches Leben von 1935 bis 1945.
+
+\begin{itemize}[leftmargin=2em]
+\item ``Rex Theatre for Colored People'', Leland, Mississippi, November 1939. Foto: Dorothea Lange (LC-DIG-fsa-8b32399)
+\item Mann am ``Colored''-Wasserspender, Oklahoma City, Juli 1939. Foto: Russell Lee (LC-DIG-fsa-8a26761)
+\end{itemize}
+
+\subsection*{NASA / Library of Congress}
+
+\begin{itemize}[leftmargin=2em]
+\item Apollo 11 Astronauten beim Training, April 1969 (ppmsca-59787)
+\end{itemize}
+
+\subsection*{U.S. News \& World Report Collection}
+
+\begin{itemize}[leftmargin=2em]
+\item Vietnam-Moratorium mit Coretta Scott King, Oktober 1969 (ds-06479)
+\end{itemize}
+
+\vspace{1em}
+
+{\small Die Inhalte der Library of Congress sind gemeinfrei und können frei verwendet werden. Empfohlene Quellenangabe: ``Library of Congress, Prints \& Photographs Division.''}
+
+\newpage
+
+% =============================================================================
+% WIDMUNG
+% =============================================================================
+\thispagestyle{empty}
+\vspace*{5cm}
+
+\begin{center}
+{\color{gold}\rule{0.4\textwidth}{0.5pt}}
+
+\vspace{2em}
+
+{\Large Für meine Kinder mit {\color{gold}$\heartsuit$}}
+
+\vspace{1cm}
+
+{\normalsize Dieses Buch ist ein Geschenk\\
+und darf und soll weitergereicht werden.}
+
+\vspace{2em}
+
+\textit{``Music is the healing force of the universe.''}\\[0.3em]
+{\small--- Albert Ayler}
+
+\vspace{0.5cm}
+
+\textit{``A Love Supreme, A Love Supreme...''}\\[0.3em]
+{\small--- John Coltrane, 1965}
+
+\vspace{0.5cm}
+
+\textit{``I have to change. It's like a curse.''}\\[0.3em]
+{\small--- Miles Davis}
+
+\vspace{3em}
+
+{\color{gold}\rule{0.4\textwidth}{0.5pt}}
+
+\vspace{2em}
+
+\textbf{\color{deepblue}HÖREN LERNEN: JAZZ}
+
+\vspace{0.5em}
+
+{\small Die Jazz-Trilogie ist vollständig.}
+
+\vspace{1em}
+
+{\small Weiter mit: Blues, Rock, Soul oder Klassik?}
+
+\end{center}
+
+\end{document}

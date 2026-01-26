@@ -1,0 +1,579 @@
+%!TEX program = xelatex
+% =============================================================================
+% HÖREN LERNEN: ROCK
+% Die Rock-Trilogie - Sammelband
+% =============================================================================
+
+\documentclass[11pt,a4paper]{book}
+
+% =============================================================================
+% PACKAGES
+% =============================================================================
+
+\usepackage{fontspec}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\usepackage{parskip}
+\usepackage{enumitem}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage{tabularx}
+\usepackage{booktabs}
+\usepackage{wrapfig}
+\usepackage{caption}
+\usepackage{float}
+
+% =============================================================================
+% SCHRIFTEN
+% =============================================================================
+
+\setmainfont{Palatino}
+\setsansfont{Helvetica Neue}
+
+% =============================================================================
+% FARBEN - Rock-Trilogie
+% =============================================================================
+
+% Hauptfarben
+\definecolor{rockred}{RGB}{180,0,0}
+\definecolor{rockblack}{RGB}{20,20,20}
+\definecolor{rockgold}{RGB}{212,175,55}
+
+% Velvet Underground Farben
+\definecolor{velvetblack}{RGB}{20,20,20}
+\definecolor{factorygray}{RGB}{80,80,80}
+\definecolor{bananayellow}{RGB}{255,225,53}
+
+% Ziggy Stardust Farben
+\definecolor{ziggyred}{RGB}{220,20,60}
+\definecolor{stardustgold}{RGB}{255,215,0}
+\definecolor{spaceblue}{RGB}{25,25,112}
+\definecolor{glamsilver}{RGB}{192,192,192}
+
+% Nirvana/Grunge Farben
+\definecolor{grungeblue}{RGB}{0,51,102}
+\definecolor{seattlegray}{RGB}{105,105,105}
+\definecolor{flanellred}{RGB}{139,0,0}
+\definecolor{raincloud}{RGB}{70,70,80}
+
+% Gemeinsame Farben
+\definecolor{softgray}{RGB}{240,240,240}
+\definecolor{warmwhite}{RGB}{255,252,245}
+\definecolor{underground}{RGB}{50,50,50}
+\definecolor{mediumgray}{RGB}{128,128,128}
+
+% =============================================================================
+% HYPERLINKS
+% =============================================================================
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=rockblack,
+    urlcolor=rockred
+}
+
+% =============================================================================
+% KOPF- UND FUSSZEILE
+% =============================================================================
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[LE]{\small\color{rockblack}\textsf{Hören Lernen: Rock}}
+\fancyhead[RO]{\small\color{rockblack}\textsf{\leftmark}}
+\fancyfoot[C]{\small\color{rockblack}\textsf{Seite \thepage}}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+
+% Für Kapitelanfangsseiten
+\fancypagestyle{plain}{
+    \fancyhf{}
+    \fancyfoot[C]{\small\color{rockblack}\textsf{Seite \thepage}}
+    \renewcommand{\headrulewidth}{0pt}
+    \renewcommand{\footrulewidth}{0.4pt}
+}
+
+% =============================================================================
+% ÜBERSCHRIFTEN
+% =============================================================================
+
+\titleformat{\part}[display]
+    {\Huge\bfseries\sffamily\color{rockred}\centering}
+    {\partname\ \thepart}{20pt}{\Huge}
+
+\titleformat{\section}
+    {\Large\bfseries\sffamily\color{rockblack}}
+    {\thesection}{1em}{}
+
+\titleformat{\subsection}
+    {\large\bfseries\sffamily\color{underground}}
+    {\thesubsection}{1em}{}
+
+% =============================================================================
+% CUSTOM BEFEHLE - Gemeinsam
+% =============================================================================
+
+\newcommand{\timecode}[1]{%
+    \textcolor{rockred}{\textsf{[#1]}}%
+}
+
+\newcommand{\achteauf}[1]{%
+    \vspace{0.5em}
+    \noindent\fcolorbox{rockblack}{warmwhite}{%
+        \parbox{0.93\textwidth}{%
+            \small\color{rockblack}
+            \textbf{Achte auf:} #1
+        }%
+    }
+    \vspace{0.5em}
+}
+
+\newcommand{\geschmack}[1]{%
+    \vspace{0.5em}
+    \noindent\fcolorbox{mediumgray}{softgray}{%
+        \parbox{0.93\textwidth}{%
+            \small\color{underground}
+            \textbf{Geschmackssache:} #1
+        }%
+    }
+    \vspace{0.5em}
+}
+
+\newcommand{\stelldirvor}[1]{%
+    \vspace{0.5em}
+    \noindent\fcolorbox{rockred}{warmwhite}{%
+        \parbox{0.93\textwidth}{%
+            \small\color{rockblack}
+            \textbf{Stell dir vor:} #1
+        }%
+    }
+    \vspace{0.5em}
+}
+
+\newcommand{\teil}[2]{%
+    \section*{Teil #1: #2}
+    \addcontentsline{toc}{section}{Teil #1: #2}
+}
+
+\newcommand{\bild}[3]{%
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=#2\textwidth]{#1}
+        \caption*{\small\textit{#3}}
+    \end{figure}
+}
+
+% =============================================================================
+% CUSTOM BEFEHLE - Velvet Underground spezifisch
+% =============================================================================
+
+\newcommand{\soultrilogie}[1]{%
+    \vspace{0.5em}
+    \noindent\fcolorbox{factorygray}{softgray}{%
+        \parbox{0.93\textwidth}{%
+            \small\color{factorygray}
+            \textbf{Erinnerst du dich an die Soul-Trilogie?} #1
+        }%
+    }
+    \vspace{0.5em}
+}
+
+\newcommand{\bmark}[1]{%
+    \vspace{0.5em}
+    \noindent\fcolorbox{bananayellow}{warmwhite}{%
+        \parbox{0.93\textwidth}{%
+            \small\color{underground}
+            \textbf{Hörmarke:} #1
+        }%
+    }
+    \vspace{0.5em}
+}
+
+\newcommand{\zukunft}[1]{%
+    \vspace{0.5em}
+    \noindent\fcolorbox{velvetblack}{softgray}{%
+        \parbox{0.93\textwidth}{%
+            \small\color{velvetblack}
+            \textbf{Für jemanden aus der Zukunft:} #1
+        }%
+    }
+    \vspace{0.5em}
+}
+
+\newcommand{\ziggybox}[1]{%
+    \vspace{0.5em}
+    \noindent\fcolorbox{bananayellow}{warmwhite}{%
+        \parbox{0.93\textwidth}{%
+            \small\color{underground}
+            \textbf{Vorausblick auf Ziggy Stardust:} #1
+        }%
+    }
+    \vspace{0.5em}
+}
+
+% =============================================================================
+% CUSTOM BEFEHLE - Ziggy Stardust spezifisch
+% =============================================================================
+
+\newcommand{\velvet}[1]{%
+    \vspace{0.5em}
+    \noindent\fcolorbox{spaceblue}{softgray}{%
+        \parbox{0.93\textwidth}{%
+            \small\color{spaceblue}
+            \textbf{Erinnerst du dich an Velvet Underground?} #1
+        }%
+    }
+    \vspace{0.5em}
+}
+
+% =============================================================================
+% CUSTOM BEFEHLE - Nevermind spezifisch
+% =============================================================================
+
+\newcommand{\rocktrilogie}[1]{%
+    \vspace{0.5em}
+    \noindent\fcolorbox{raincloud}{softgray}{%
+        \parbox{0.93\textwidth}{%
+            \small\color{raincloud}
+            \textbf{Erinnerst du dich an VU und Bowie?} #1
+        }%
+    }
+    \vspace{0.5em}
+}
+
+% =============================================================================
+% BILDER-PFAD
+% =============================================================================
+
+\graphicspath{{../rock_images/}{../images/}}
+
+% =============================================================================
+% DOKUMENT BEGINN
+% =============================================================================
+
+\begin{document}
+
+% =============================================================================
+% TITELSEITE
+% =============================================================================
+
+\begin{titlepage}
+    \begin{center}
+        \vspace*{2cm}
+
+        {\large\sffamily\color{rockblack}
+        HÖREN LERNEN}
+
+        \vspace{1cm}
+
+        {\color{rockred}\rule{0.8\textwidth}{3pt}}
+
+        \vspace{1cm}
+
+        {\Huge\bfseries\sffamily\color{rockblack}
+        ROCK}
+
+        \vspace{0.5cm}
+
+        {\Large\color{underground}
+        Drei Alben, die Rock veränderten}
+
+        \vspace{2cm}
+
+        {\large\color{rockblack}
+        \textbf{The Velvet Underground \& Nico} (1967)\\[0.5em]
+        \textbf{Ziggy Stardust} (1972)\\[0.5em]
+        \textbf{Nevermind} (1991)}
+
+        \vspace{2cm}
+
+        {\color{rockgold}\rule{0.5\textwidth}{1pt}}
+
+        \vspace{1cm}
+
+        {\normalsize\color{underground}
+        \textit{Ein Hörführer für die Familie}\\[1em]
+        Die Kunst, Musik wirklich zu hören}
+
+        \vfill
+
+        {\small\color{gray}
+        2025}
+
+    \end{center}
+\end{titlepage}
+
+% =============================================================================
+% WIDMUNGSSEITE
+% =============================================================================
+
+\thispagestyle{empty}
+\vspace*{5cm}
+\begin{center}
+    \textit{\color{underground}
+    ``Rock and roll is here to stay''\\[0.5em]
+    --- Danny and the Juniors, 1958}
+
+    \vspace{2cm}
+
+    \textit{\color{rockblack}
+    Von der Underground-Kunst zum Weltphänomen.\\
+    Drei Jahrzehnte. Drei Revolutionen. Ein roter Faden.}
+\end{center}
+\newpage
+
+% =============================================================================
+% INHALTSVERZEICHNIS
+% =============================================================================
+
+\tableofcontents
+\newpage
+
+% =============================================================================
+% EINFÜHRUNG
+% =============================================================================
+
+\input{Rock_Einfuehrung}
+
+% =============================================================================
+% BUCH 1: THE VELVET UNDERGROUND & NICO
+% =============================================================================
+
+\part{The Velvet Underground \& Nico (1967)}
+
+\vspace*{2cm}
+\begin{center}
+    {\Large\color{velvetblack}
+    New York $\cdot$ Andy Warhol $\cdot$ Lou Reed}
+
+    \vspace{1cm}
+
+    {\color{bananayellow}\rule{0.4\textwidth}{2pt}}
+
+    \vspace{1cm}
+
+    {\large\color{factorygray}\textit{
+    ``Das erste Velvet-Underground-Album verkaufte sich nur 30.000 Mal.\\
+    Aber jeder, der es kaufte, gründete eine Band.''}}
+
+    \vspace{0.5em}
+
+    {\small\color{underground}--- Brian Eno}
+\end{center}
+\newpage
+
+\input{Velvet_Underground_Content}
+
+% =============================================================================
+% BUCH 2: ZIGGY STARDUST
+% =============================================================================
+
+\part{The Rise and Fall of Ziggy Stardust (1972)}
+
+\vspace*{2cm}
+\begin{center}
+    {\Large\color{spaceblue}
+    London $\cdot$ Glam Rock $\cdot$ David Bowie}
+
+    \vspace{1cm}
+
+    {\color{stardustgold}\rule{0.4\textwidth}{2pt}}
+
+    \vspace{1cm}
+
+    {\large\color{ziggyred}\textit{
+    ``Give me your hands\\
+    'Cause you're wonderful''}}
+
+    \vspace{0.5em}
+
+    {\small\color{spaceblue}--- David Bowie, ``Rock 'n' Roll Suicide'', 1972}
+\end{center}
+\newpage
+
+\input{Ziggy_Stardust_Content}
+
+% =============================================================================
+% BUCH 3: NEVERMIND
+% =============================================================================
+
+\part{Nevermind (1991)}
+
+\vspace*{2cm}
+\begin{center}
+    {\Large\color{grungeblue}
+    Seattle $\cdot$ Grunge $\cdot$ Nirvana}
+
+    \vspace{1cm}
+
+    {\color{flanellred}\rule{0.4\textwidth}{2pt}}
+
+    \vspace{1cm}
+
+    {\large\color{raincloud}\textit{
+    ``I found it hard, it's hard to find\\
+    Oh well, whatever, nevermind''}}
+
+    \vspace{0.5em}
+
+    {\small\color{grungeblue}--- Kurt Cobain, 1991}
+\end{center}
+\newpage
+
+\input{Nevermind_Content}
+
+% =============================================================================
+% ANHANG
+% =============================================================================
+
+\part*{Anhang}
+\addcontentsline{toc}{part}{Anhang}
+
+\section*{Die Rock-Trilogie: Ein Überblick}
+\addcontentsline{toc}{section}{Die Rock-Trilogie: Ein Überblick}
+
+\begin{tabularx}{\textwidth}{lXXX}
+\toprule
+ & \textbf{VU \& Nico} & \textbf{Ziggy Stardust} & \textbf{Nevermind} \\
+\midrule
+\textbf{Jahr} & 1967 & 1972 & 1991 \\
+\textbf{Ort} & New York & London & Seattle \\
+\textbf{Künstler} & Velvet Underground & David Bowie & Nirvana \\
+\textbf{These} & Rock = Kunst & Rock = Theater & Rock = Beichte \\
+\textbf{Strategie} & Distanz, Ironie & Maske, Persona & Authentizität \\
+\textbf{Held} & Lou Reed & Ziggy/Bowie & Kurt Cobain \\
+\textbf{Innovation} & Noise + Schönheit & Glam + Konzept & Laut + Leise \\
+\textbf{Einfluss} & Punk, Indie, Art & New Wave, Goth & Grunge, Alternative \\
+\bottomrule
+\end{tabularx}
+
+\vspace{2em}
+
+\textbf{Die Entwicklung:}
+
+\begin{itemize}[leftmargin=*]
+    \item \textbf{1967 --- Velvet Underground:} Rock darf hässlich sein. Rock darf weh tun. Rock ist Kunst.
+    \item \textbf{1972 --- Ziggy Stardust:} Der Rockstar ist eine Rolle. Identität ist fluide. Performance ist alles.
+    \item \textbf{1991 --- Nevermind:} Die Spannung zwischen Authentizität und Kommerz zerreißt den Künstler.
+\end{itemize}
+
+% =============================================================================
+% SAMMEL-QUELLEN
+% =============================================================================
+
+\section*{Quellen und Literatur}
+\addcontentsline{toc}{section}{Quellen und Literatur}
+
+\subsection*{The Velvet Underground \& Nico}
+
+\textbf{Bücher:}
+\begin{itemize}[leftmargin=2em]
+\item Victor Bockris \& Gerard Malanga: \textit{Up-Tight: The Velvet Underground Story}. Omnibus Press, 1983.
+\item Richie Unterberger: \textit{White Light/White Heat: The Velvet Underground Day-by-Day}. Jawbone Press, 2009.
+\end{itemize}
+
+\textbf{Dokumentarfilme:}
+\begin{itemize}[leftmargin=2em]
+\item \textit{The Velvet Underground} (2021, Regie: Todd Haynes)
+\end{itemize}
+
+\subsection*{Ziggy Stardust}
+
+\textbf{Bücher:}
+\begin{itemize}[leftmargin=2em]
+\item David Bowie \& Mick Rock: \textit{Moonage Daydream: The Life and Times of Ziggy Stardust}. Universe Publishing, 2005.
+\item Dylan Jones: \textit{David Bowie: A Life}. Preface Publishing, 2017.
+\item Simon Reynolds: \textit{Shock and Awe: Glam Rock and Its Legacy}. Dey Street Books, 2016.
+\end{itemize}
+
+\textbf{Dokumentarfilme:}
+\begin{itemize}[leftmargin=2em]
+\item \textit{Ziggy Stardust and the Spiders from Mars} (1973/1979, Regie: D.A. Pennebaker)
+\item \textit{David Bowie: Five Years} (2013, BBC)
+\end{itemize}
+
+\subsection*{Nevermind}
+
+\textbf{Bücher:}
+\begin{itemize}[leftmargin=2em]
+\item Michael Azerrad: \textit{Come As You Are: The Story of Nirvana}. Doubleday, 1993.
+\item Charles R. Cross: \textit{Heavier Than Heaven: A Biography of Kurt Cobain}. Hyperion, 2001.
+\item Gillian G. Gaar: \textit{Entertain Us: The Rise of Nirvana}. Jawbone Press, 2012.
+\end{itemize}
+
+\textbf{Dokumentarfilme:}
+\begin{itemize}[leftmargin=2em]
+\item \textit{Kurt Cobain: Montage of Heck} (2015, Regie: Brett Morgen)
+\item \textit{Classic Albums: Nirvana -- Nevermind} (2005, Eagle Rock)
+\end{itemize}
+
+% =============================================================================
+% SAMMEL-BILDNACHWEIS
+% =============================================================================
+
+\section*{Bildnachweis}
+\addcontentsline{toc}{section}{Bildnachweis}
+
+Die in diesem Buch verwendeten historischen Fotografien stammen aus gemeinfreien Quellen:
+
+\subsection*{Library of Congress Collections}
+
+Alle Bilder aus der Library of Congress sind gemeinfrei (Public Domain):
+
+\begin{itemize}[leftmargin=*]
+    \item William P. Gottlieb Collection (Jazz-Fotografien)
+    \item Farm Security Administration/Office of War Information Collection
+    \item Carol M. Highsmith Archive (Stadtansichten)
+    \item Historische Konzertfotografien (sofern älter als 1927)
+\end{itemize}
+
+\textbf{Hinweis:} Fotografien der Künstler selbst (Lou Reed, David Bowie, Kurt Cobain) und Aufnahmen ihrer Konzerte sind urheberrechtlich geschützt und können hier nicht abgebildet werden.
+
+\subsection*{Empfohlene Quellenangabe}
+
+Library of Congress, Prints \& Photographs Division
+
+% =============================================================================
+% WIDMUNG
+% =============================================================================
+
+\newpage
+\thispagestyle{empty}
+\vfill
+
+\begin{center}
+{\color{rockred}\rule{0.4\textwidth}{1pt}}
+
+\vspace{1em}
+
+Für meine Kinder mit {\color{rockgold}$\heartsuit$}
+
+\vspace{0.5cm}
+
+{\small Dieses Buch ist ein Geschenk\\
+und darf und soll weitergereicht werden.}
+
+\vspace{1em}
+
+\textit{\color{underground}``Rock and roll is here to stay''}
+
+\vspace{0.5em}
+
+{\small\color{gray}--- Und sie hatten recht.}
+
+\vspace{2em}
+
+\textbf{\color{rockred}HÖREN LERNEN}
+
+\vspace{0.5em}
+
+{\small Rock-Trilogie $\cdot$ Komplett}
+
+\vspace{2em}
+
+{\color{rockgold}\rule{0.4\textwidth}{1pt}}
+\end{center}
+
+\end{document}

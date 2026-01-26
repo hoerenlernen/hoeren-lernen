@@ -1,0 +1,1138 @@
+%!TEX program = xelatex
+\documentclass[11pt,a4paper]{article}
+
+% === PAKETE ===
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\usepackage{parskip}
+\usepackage{enumitem}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage{tabularx}
+\usepackage{booktabs}
+\usepackage{wrapfig}
+\usepackage{caption}
+\usepackage{float}
+
+% === SCHRIFTEN (Soul: warm, fließend) ===
+\setmainfont{Optima}
+\setsansfont{Optima}
+
+% === SEITENGEOMETRIE ===
+\geometry{
+    a4paper,
+    left=2.5cm,
+    right=2.5cm,
+    top=2.5cm,
+    bottom=2.5cm
+}
+
+% === FARBEN (Sonnig/Visionär für Stevie) ===
+\definecolor{visiongold}{HTML}{FFD700}
+\definecolor{sunsetorange}{HTML}{FF8C00}
+\definecolor{deepindigo}{HTML}{4B0082}
+\definecolor{lightsunset}{HTML}{FFF8DC}
+\definecolor{darkgray}{HTML}{333333}
+\definecolor{mediumgray}{HTML}{666666}
+\definecolor{softgray}{HTML}{f5f5f5}
+
+% === TITEL-FORMATIERUNG ===
+\titleformat{\section}
+    {\Large\bfseries\sffamily\color{deepindigo}}
+    {}{0em}{}
+\titleformat{\subsection}
+    {\large\bfseries\sffamily\color{sunsetorange}}
+    {}{0em}{}
+\titleformat{\subsubsection}
+    {\normalsize\bfseries\sffamily\color{visiongold}}
+    {}{0em}{}
+
+% === HYPERLINKS ===
+\hypersetup{
+    colorlinks=true,
+    linkcolor=deepindigo,
+    urlcolor=sunsetorange
+}
+
+% === KOPF/FUSSZEILE ===
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{mediumgray}Stevie Wonder -- Innervisions}
+\fancyhead[R]{\small\sffamily\color{mediumgray}Hören Lernen}
+\fancyfoot[C]{\small\sffamily\color{mediumgray}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+% === CUSTOM COMMANDS ===
+
+% Timecode für Hörhinweise
+\newcommand{\timecode}[1]{%
+    \vspace{0.5em}
+    {\sffamily\bfseries\color{sunsetorange}#1}
+    \vspace{0.2em}
+}
+
+% Listening Note
+\newcommand{\note}[1]{%
+    \par\hspace{1em}{\small\color{mediumgray}#1}
+}
+
+% Achte auf
+\newcommand{\achteauf}[1]{%
+    \par\hspace{1em}{\small\color{darkgray}\textbf{ACHTE AUF:} #1}
+}
+
+% Musiker-Profil
+\newcommand{\musiker}[3]{%
+    \vspace{0.5em}
+    \par{\sffamily\bfseries\color{deepindigo}#1} {\small\color{mediumgray}-- #2}
+    \par\hspace{1em}{\small\color{darkgray}#3}
+    \vspace{0.3em}
+}
+
+% Zitat
+\newcommand{\zitat}[2]{%
+    \begin{center}
+    \textit{``#1''}\\[0.3em]
+    {\small-- #2}
+    \end{center}
+}
+
+% Geschichtsbox (Info-Box)
+\newcommand{\geschmark}[1]{%
+    \vspace{0.5em}
+    \noindent\fcolorbox{sunsetorange}{lightsunset}{%
+        \parbox{0.93\textwidth}{%
+            \small\color{darkgray}
+            #1
+        }%
+    }
+    \vspace{0.5em}
+}
+
+% Stell dir vor (Analogien)
+\newcommand{\stelldirvor}[1]{%
+    \vspace{0.5em}
+    \noindent\fcolorbox{deepindigo}{softgray}{%
+        \parbox{0.93\textwidth}{%
+            \small\color{darkgray}
+            \textbf{Stell dir vor:} #1
+        }%
+    }
+    \vspace{0.5em}
+}
+
+% Verbindung zu What's Going On
+\newcommand{\marvin}[1]{%
+    \vspace{0.5em}
+    \noindent\fcolorbox{deepindigo}{softgray}{%
+        \parbox{0.93\textwidth}{%
+            \small\color{deepindigo}
+            \textbf{Erinnerst du dich an What's Going On?} #1
+        }%
+    }
+    \vspace{0.5em}
+}
+
+% Bild-Platzhalter
+\newcommand{\bildplatzhalter}[2]{%
+    \vspace{0.5em}
+    \begin{center}
+    \fbox{\parbox{0.8\textwidth}{%
+        \centering\small\color{mediumgray}
+        \vspace{2em}
+        [BILD: #1]\\[0.5em]
+        {\footnotesize #2}
+        \vspace{2em}
+    }}
+    \end{center}
+    \vspace{0.5em}
+}
+
+% Echtes Bild mit Bildunterschrift
+\newcommand{\bild}[3]{%
+    \vspace{0.5em}
+    \begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{#1}
+    \caption*{\small #2\\{\footnotesize #3}}
+    \end{figure}
+    \vspace{0.5em}
+}
+
+% Graphicspath für Bilder
+\graphicspath{{/Users/gr/tmp/images/}}
+
+% Teil-Überschrift
+\newcommand{\teil}[2]{%
+    \newpage
+    \thispagestyle{empty}
+    \vspace*{5cm}
+    \begin{center}
+    {\huge\sffamily\color{deepindigo}TEIL #1}\\[1cm]
+    {\Large\sffamily\color{sunsetorange}#2}\\[0.5cm]
+    {\color{visiongold}\rule{6cm}{0.5pt}}
+    \end{center}
+    \newpage
+}
+
+% === DOKUMENT ===
+\begin{document}
+
+% =============================================================================
+% TITELSEITE
+% =============================================================================
+\thispagestyle{empty}
+\begin{center}
+\vspace*{2cm}
+
+{\small\sffamily\color{mediumgray}HÖREN LERNEN -- SOUL \#2}
+
+\vspace{0.5cm}
+
+{\small\sffamily\color{deepindigo}Nach What's Going On: Der blinde Seher}
+
+\vspace{1cm}
+
+{\Large\sffamily\color{sunsetorange}STEVIE WONDER}
+
+\vspace{0.5cm}
+
+{\Huge\bfseries\sffamily\color{deepindigo}INNERVISIONS}
+
+\vspace{1cm}
+
+{\color{visiongold}\rule{8cm}{0.5pt}}
+
+\vspace{1cm}
+
+{\Large\sffamily\color{sunsetorange}Sehen ohne Augen}
+
+\vspace{0.5cm}
+
+{\normalsize Für Menschen, die verstehen wollen, wie man Dunkelheit in Licht verwandelt\\[0.3em]
+Und für Menschen, die wissen, dass die wichtigsten Dinge unsichtbar sind}
+
+\vspace{1.5cm}
+
+\bild{watergate_hearings_1973.jpg}{Watergate-Anhörungen 1973 -- Amerika verliert seine Unschuld}{Zeichnung: Joseph Papin, Library of Congress, gemeinfrei}
+
+\vspace{1cm}
+
+{\normalsize Tamla/Motown Records~·~3. August 1973}
+
+\vspace{0.5cm}
+
+{\small Record Plant, Los Angeles~·~Electric Lady Studios, New York}
+
+\vspace{1.5cm}
+
+\textit{``When you believe in things that you don't understand,\\then you suffer.''}\\[0.3em]
+{\small-- Stevie Wonder, Superstition}
+
+\end{center}
+\newpage
+
+% =============================================================================
+% INHALTSVERZEICHNIS
+% =============================================================================
+\thispagestyle{empty}
+\tableofcontents
+\newpage
+
+% =============================================================================
+% EINFÜHRUNG
+% =============================================================================
+\section*{Bevor du beginnst}
+\addcontentsline{toc}{section}{Bevor du beginnst}
+
+\marvin{%
+Marvin Gaye fragte: ``What's going on?'' Er schaute auf die Welt und sah Chaos, Krieg, Zerstörung. Er fragte seine Frage mit Traurigkeit, mit Erschöpfung, mit Liebe.
+
+Stevie Wonder fragt nicht. Er \textit{sieht}. Obwohl er blind ist -- oder gerade deswegen. Er sieht in die Seele der Menschen, in die Zukunft, in die Ewigkeit. Innervisions: Innere Visionen.
+}
+
+\vspace{1em}
+
+Stevie Wonder war 23 Jahre alt, als er Innervisions aufnahm. Er war seit seinem elften Lebensjahr bei Motown. Er hatte Hits gehabt: ``Fingertips'', ``Uptight'', ``For Once in My Life'', ``Signed, Sealed, Delivered''.
+
+Aber das war der alte Stevie -- ``Little Stevie Wonder'', das blinde Wunderkind, das die Hits sang, die andere für ihn schrieben.
+
+Der neue Stevie schrieb selbst. Produzierte selbst. Spielte fast alle Instrumente selbst. Er hatte gekämpft -- gegen Motown, für die Kontrolle über seine Musik. Und er hatte gewonnen.
+
+\geschmark{%
+1971, an seinem 21. Geburtstag, wurde Stevies Motown-Vertrag fällig. Er hatte seit seinem 11. Lebensjahr für sie gearbeitet. Sein Geld lag auf einem Treuhandkonto. Er bekam eine Million Dollar -- und die Freiheit, neu zu verhandeln.
+
+Er sagte: Ich will völlige kreative Kontrolle. Motown sagte nein. Er wartete. Sie verhandelten ein Jahr. Schließlich bekam er, was er wollte -- den ersten Vertrag dieser Art in Motowns Geschichte.
+}
+
+Innervisions ist das dritte Album seiner ``klassischen Periode'' (1972-1976). Es ist vielleicht sein bestes. Es gewann drei Grammys, darunter Album des Jahres.
+
+Und drei Tage nach der Veröffentlichung wäre er fast gestorben.
+
+\newpage
+
+% =============================================================================
+% TEIL I: DIE WELT
+% =============================================================================
+\teil{I}{DIE WELT VON 1973}
+
+% -----------------------------------------------------------------------------
+\section{Wie man 1973 Musik hörte}
+% -----------------------------------------------------------------------------
+
+1973 war das goldene Zeitalter der Schallplatte --- und Stevie nutzte jede Sekunde.
+
+\subsection*{Das Album als Kunstwerk}
+
+Nach \textit{What's Going On} (1971) und \textit{Talking Book} (1972) wusste die Welt: Soul-Alben konnten mehr sein als Sammlungen von Singles.
+
+\textit{Innervisions} wurde als Gesamtwerk konzipiert:
+\begin{itemize}[leftmargin=2em]
+    \item Neun Songs, die zusammen eine Reise bilden
+    \item Sorgfältig sequenziert: dunkel, hell, funky, zärtlich
+    \item Das Gatefold-Cover (aufklappbar) war Teil des Erlebnisses
+\end{itemize}
+
+\textbf{Die Kosten:}
+
+Das Album kostete etwa \$5.98 --- ungefähr zwei Stunden Arbeit zum Mindestlohn. Das war eine Investition. Du hörtest es dutzende Male, um jeden Dollar wert zu sein.
+
+\subsection*{Der FM-Radio-Boom}
+
+1973 explodierte das FM-Radio. Anders als AM (das Singles spielte) konnte FM ganze Albumseiten spielen --- in Stereo.
+
+\textbf{Was das bedeutete:}
+\begin{itemize}[leftmargin=2em]
+    \item DJs konnten ``Living for the City'' in voller Länge spielen (7 Minuten!)
+    \item Album-orientiertes Radio (AOR) wurde zur Kultur
+    \item Stevies komplexe Arrangements kamen endlich zur Geltung
+\end{itemize}
+
+\subsection*{Kopfhörer und der private Raum}
+
+Die Koss-Kopfhörer wurden zum Statussymbol. Du konntest dich hinsetzen, die Augen schließen, und in Stevies Welt verschwinden.
+
+\stelldirvor{%
+Du sitzt in deinem Zimmer. Die Tür ist zu. Die Kopfhörer sind an. ``Living for the City'' beginnt --- und plötzlich bist du in Mississippi, dann in New York, dann im Gefängnis. Sieben Minuten Kino, nur für dich.
+}
+
+\subsection*{Stevies Klang}
+
+Das Album klingt anders als alles davor:
+\begin{itemize}[leftmargin=2em]
+    \item \textbf{Synthesizer} --- Der Moog und ARP waren neu. Stevie war einer der ersten, der sie wie echte Instrumente behandelte.
+    \item \textbf{Clavinet} --- Das elektrische Clavichord wurde zu seinem Markenzeichen.
+    \item \textbf{Schichtung} --- Dutzende Spuren übereinander, alle von Stevie selbst gespielt.
+\end{itemize}
+
+Wenn du mit guten Kopfhörern hörst, hörst du Details, die in Lautsprechern verschwinden.
+
+\achteauf{Die Produktion. Stevie wollte einen Klang, der warm und futuristisch zugleich ist. Das Clavinet klingt funky und organisch. Die Synthesizer klingen wie Stimmen aus der Zukunft.}
+
+\newpage
+
+% -----------------------------------------------------------------------------
+\section{Watergate: Amerika verliert den Glauben}
+% -----------------------------------------------------------------------------
+
+1973 war das Jahr, in dem Amerika entdeckte, dass sein Präsident ein Verbrecher war.
+
+\subsection{Was passierte}
+
+Im Juni 1972 wurden fünf Männer verhaftet, als sie versuchten, in das Hauptquartier der Demokratischen Partei im Watergate-Gebäude einzubrechen. Es schien eine kleine Geschichte zu sein.
+
+Ein Jahr später war es die größte Geschichte der Welt.
+
+Die Einbrecher arbeiteten für Nixons Wiederwahlkampagne. Nixon wusste davon. Er versuchte, es zu vertuschen. Er log. Er zahlte Schweigegeld. Er missbrauchte die CIA und das FBI.
+
+\bild{nixon_brezhnev_1973.jpg}{Nixon und Breschnew, Juni 1973 -- Der Präsident lächelt, während sein Imperium zerfällt}{Foto: Warren K. Leffler, Library of Congress, gemeinfrei}
+
+Im Sommer 1973 -- während Stevie Innervisions aufnahm -- sagten Nixons eigene Mitarbeiter vor dem Kongress aus. Sie enthüllten Lügen, Verbrechen, Korruption.
+
+Am 9. August 1974 trat Nixon zurück. Der einzige US-Präsident, der je zurücktrat.
+
+\geschmark{%
+Stevie schrieb keinen direkten Song über Watergate auf Innervisions. Aber das Album atmet den Zynismus dieser Zeit. ``He's Misstra Know-It-All'' ist ein Portrait eines Betrügers, der die Welt täuscht. Viele hörten Nixon darin.
+}
+
+\newpage
+
+% -----------------------------------------------------------------------------
+\section{Das Ende von Vietnam}
+% -----------------------------------------------------------------------------
+
+Im Januar 1973 wurden die Pariser Friedensabkommen unterzeichnet. Der Vietnamkrieg war ``vorbei'' -- zumindest für Amerika.
+
+Die letzten amerikanischen Truppen verließen Vietnam im März 1973. Nach 58.000 toten Amerikanern. Nach Millionen toten Vietnamesen.
+
+Aber der Frieden war eine Lüge. Der Krieg ging weiter -- nur ohne amerikanische Soldaten. 1975 fiel Saigon. Vietnam war kommunistisch. Alles umsonst.
+
+\marvin{%
+Marvin sang 1971: ``Brother, brother, there's far too many of you dying.'' 1973 kamen die Brüder endlich nach Hause. Aber was sie fanden, war ein Land, das sie vergessen wollte. Die Veteranen wurden ignoriert, verachtet, alleingelassen.
+}
+
+\subsection{Die Heimkehr}
+
+Die Veteranen kamen zurück in ein Land, das weitergezogen war. Niemand wollte über Vietnam reden. Niemand wollte sich schuldig fühlen.
+
+PTSD hieß noch nicht PTSD. Die Männer, die nachts schrien, die nicht arbeiten konnten, die sich das Leben nahmen -- sie waren ``verrückt'' oder ``schwach''. Hilfe gab es kaum.
+
+Stevie sah das. Auf Innervisions gibt es keinen expliziten Vietnam-Song. Aber ``Living for the City'' erzählt von einem schwarzen Mann, der in der Großstadt zerstört wird -- eine Geschichte, die viele Veteranen kannten.
+
+\newpage
+
+% -----------------------------------------------------------------------------
+\section{Die Ölkrise}
+% -----------------------------------------------------------------------------
+
+Im Oktober 1973 -- zwei Monate nach Innervisions -- begann die Ölkrise.
+
+Die arabischen Ölstaaten verhängten ein Embargo gegen die USA (wegen ihrer Unterstützung Israels im Jom-Kippur-Krieg). Die Benzinpreise explodierten. Menschen warteten stundenlang an Tankstellen.
+
+Amerika entdeckte: Wir sind abhängig. Wir sind verletzlich.
+
+\geschmark{%
+Die Ölkrise kam nach Innervisions, aber Stevie hatte die Zeichen gesehen. ``Too High'' warnt vor Abhängigkeit -- von Drogen, aber die Metapher funktioniert auch für Öl, für Konsum, für alles, was wir zu brauchen glauben.
+}
+
+\newpage
+
+% -----------------------------------------------------------------------------
+\section{Stevie in dieser Welt}
+% -----------------------------------------------------------------------------
+
+Stevie Wonder war blind seit seiner Geburt. Er sah die Welt nie so, wie wir sie sehen. Vielleicht sah er sie besser.
+
+\subsection{Was er ``sah''}
+
+Er hörte die Lügen in Nixons Stimme. Er hörte den Schmerz in den Stimmen der Veteranen. Er hörte die Angst in den Straßen.
+
+Und er hörte etwas anderes: Hoffnung. Trotz allem. Das ist Stevies Geheimnis. Seine Musik ist nie nur dunkel. Sie findet immer das Licht.
+
+\stelldirvor{%
+Du bist 23 Jahre alt. Du bist blind. Du kannst keine Zeitung lesen, keine Nachrichten schauen. Aber du \textit{hörst} alles. Du hörst, wie Menschen lügen. Du hörst, wie Menschen leiden. Du hörst, wie Menschen hoffen.
+
+Und du verwandelst das in Musik. In Visionen. In Innervisions.
+}
+
+\newpage
+
+% -----------------------------------------------------------------------------
+\section{Für jemanden aus der Zukunft}
+% -----------------------------------------------------------------------------
+
+Vielleicht liest du das 2050. Vielleicht ist 1973 für dich eine ferne Vergangenheit. Hier ist, was du verstehen musst.
+
+\subsection{Warum das wichtig war}
+
+\textit{Innervisions} bewies drei Dinge:
+
+\textbf{1. Ein blinder Mensch kann sehen.}
+
+Stevie sah Dinge, die Menschen mit Augen nicht sahen. Die Korruption in Washington. Den Rassismus in den Städten. Die Hoffnung unter dem Schmerz. Seine Blindheit war kein Handicap --- sie war seine Superkraft.
+
+\textbf{2. Ein schwarzer Künstler kann alles kontrollieren.}
+
+Stevie schrieb, produzierte, arrangierte und spielte fast alles selbst. Das war 1973 unerhört. Schwarze Künstler sollten singen, was andere schrieben. Stevie zerbrach diese Regel.
+
+\textbf{3. Technologie kann Seele haben.}
+
+Die Synthesizer galten als ``kalt'' und ``unmenschlich''. Stevie bewies das Gegenteil. In seinen Händen wurden sie warm, funky, menschlich. Er zeigte der Welt, was möglich war.
+
+\subsection{Der Einfluss}
+
+Ohne \textit{Innervisions} kein:
+
+\begin{itemize}[leftmargin=2em]
+    \item \textbf{Prince} --- Die One-Man-Band, die Kontrolle, die Genremischung
+    \item \textbf{Michael Jackson: Off the Wall/Thriller} --- Die Perfektion, die Vision
+    \item \textbf{D'Angelo} --- Neo-Soul nahm Stevies Erbe auf
+    \item \textbf{Frank Ocean} --- Persönliche Geschichten, virtuose Produktion
+    \item \textbf{Elektronische Musik} --- Stevie zeigte, dass Synthesizer Seele haben können
+\end{itemize}
+
+\geschmark{%
+Jedes Mal, wenn du einen Künstler hörst, der alles selbst macht --- der schreibt, produziert, spielt, singt --- hörst du Stevies Erbe. Er bewies, dass es möglich ist.
+}
+
+\subsection{Die Zeitlosigkeit}
+
+``Living for the City'' handelt von einem schwarzen Mann, der durch das System zerstört wird. Diese Geschichte ist 1973. Diese Geschichte ist 2024. Diese Geschichte wird vielleicht immer wahr sein.
+
+Das ist das Tragische und das Schöne an \textit{Innervisions}: Es altert nicht, weil die Probleme nicht verschwinden.
+
+\stelldirvor{%
+Du hörst ``He's Misstra Know-It-All'' und denkst an Politiker, die heute lügen. Du hörst ``Higher Ground'' und suchst immer noch nach höherem Terrain. Stevie sang für seine Zeit --- und für alle Zeiten danach.
+}
+
+\newpage
+
+% =============================================================================
+% TEIL II: DER MENSCH
+% =============================================================================
+\teil{II}{DER MENSCH}
+
+% -----------------------------------------------------------------------------
+\section{Stevie Wonder: Von Little Stevie zum Genie}
+% -----------------------------------------------------------------------------
+
+\subsection{Die Kindheit (1950-1961)}
+
+Stevland Hardaway Judkins wurde am 13. Mai 1950 in Saginaw, Michigan geboren. Er kam sechs Wochen zu früh. Der Brutkasten im Krankenhaus hatte zu viel Sauerstoff -- seine Netzhäute lösten sich ab. Er war blind.
+
+Seine Mutter, Lula Mae Hardaway, zog mit sechs Kindern nach Detroit. Sie war arm. Sie arbeitete. Sie liebte ihre Kinder.
+
+Stevie entdeckte die Musik. Er konnte alles spielen -- Klavier, Mundharmonika, Drums, Bass. Er sang. Er war ein Wunderkind.
+
+\geschmark{%
+Mit zehn Jahren brachte ihn ein Nachbar zu Motown. Berry Gordy hörte ihn und unterschrieb ihn sofort. Sie nannten ihn ``Little Stevie Wonder''. Das ``Wonder'' -- das Wunder -- war sein Markenzeichen.
+}
+
+\subsection{Die Motown-Jahre (1961-1971)}
+
+Von 1963 (``Fingertips'', sein erster \#1-Hit) bis 1970 war Stevie ein Motown-Star. Er sang, was man ihm gab. Er tat, was man ihm sagte.
+
+Aber er wuchs. Er hörte andere Musik -- Jazz, Rock, Klassik. Er wollte mehr.
+
+\subsection{Die Befreiung (1971-1973)}
+
+An seinem 21. Geburtstag (Mai 1971) endete sein Kindervertrag. Er bekam sein Treuhandvermögen -- und die Chance, neu zu verhandeln.
+
+Er reiste nach New York. Er arbeitete mit Synthesizer-Pionieren zusammen. Er lernte die Moog- und ARP-Synthesizer kennen. Er sah eine neue Welt -- eine Welt der elektronischen Klänge, die er allein erschaffen konnte.
+
+1972 erschien ``Music of My Mind'' -- das erste Album unter seinem neuen Vertrag. Er spielte fast alles selbst. Er produzierte selbst. Es war der Beginn.
+
+Dann kam ``Talking Book'' (1972) mit ``Superstition'' und ``You Are the Sunshine of My Life''. Zwei Nummer-1-Hits. Der Durchbruch.
+
+Dann kam Innervisions.
+
+\newpage
+
+% -----------------------------------------------------------------------------
+\section{Der Unfall}
+% -----------------------------------------------------------------------------
+
+Am 6. August 1973 -- drei Tage nach der Veröffentlichung von Innervisions -- saß Stevie auf dem Beifahrersitz eines Autos in North Carolina.
+
+Der Fahrer verlor die Kontrolle. Das Auto krachte in einen Holztransporter. Ein Baumstamm durchschlug die Windschutzscheibe und traf Stevie am Kopf.
+
+\subsection{Vier Tage im Koma}
+
+Stevie war vier Tage im Koma. Die Ärzte wussten nicht, ob er leben würde. Ob er je wieder singen würde. Ob sein Gehirn beschädigt war.
+
+Sein Freund und Tourmanager Ira Tucker Jr. saß an seinem Bett. Er sang ihm ins Ohr -- ``Higher Ground'', einen Song von Innervisions.
+
+Stevie bewegte seine Finger. Im Rhythmus des Songs.
+
+Er wachte auf. Er lebte. Er war derselbe -- nur verändert. Tiefer. Dankbarer.
+
+\zitat{I don't know why I'm still here. But I know I have work to do.}{Stevie Wonder, nach dem Unfall}
+
+\geschmark{%
+``Higher Ground'' wurde zu einer Prophezeiung. Der Song handelt von Reinkarnation, vom Weiterleben, von der Seele, die nicht stirbt. Stevie hatte ihn geschrieben, \textit{bevor} der Unfall passierte. Als wüsste er, was kommen würde.
+}
+
+\newpage
+
+% =============================================================================
+% TEIL III: DIE ENTSTEHUNG
+% =============================================================================
+\teil{III}{DIE ENTSTEHUNG}
+
+% -----------------------------------------------------------------------------
+\section{Die Technologie}
+% -----------------------------------------------------------------------------
+
+Innervisions klingt wie kein Album davor. Das liegt an Stevies Instrumenten -- und an seiner Blindheit.
+
+\subsection{Die Synthesizer}
+
+Stevie war einer der ersten Popmusiker, der Synthesizer nicht als Gimmick benutzte, sondern als vollwertiges Instrument.
+
+\textbf{Das Clavinet} -- Ein elektrisches Clavichord, das klingt wie eine funky Gitarre. Stevie machte es zu seinem Markenzeichen. ``Superstition'' war das Clavinet-Statement.
+
+\textbf{Der Moog} -- Robert Moogs Synthesizer konnte Klänge erzeugen, die es in der Natur nicht gab. Stevie benutzte ihn für Bässe, für Leads, für Texturen.
+
+\textbf{Der ARP} -- Ein weiterer Synthesizer, vielseitiger als der Moog. Stevie kombinierte sie alle.
+
+\textbf{Das Fender Rhodes} -- Das elektrische Klavier, das auch Chick Corea und Joe Zawinul spielten. Warm, weich, traumhaft.
+
+\geschmark{%
+Für einen Blinden sind Synthesizer perfekt: Du kontrollierst alles mit den Fingern. Du brauchst keine Notenblätter. Du hörst sofort, was du spielst. Stevie konnte allein im Studio sitzen und ganze Orchester erschaffen.
+}
+
+\subsection{Das Overdubbing}
+
+Wie Marvin Gaye verwendete Stevie extensives Overdubbing -- er spielte ein Instrument, nahm es auf, dann das nächste, dann das nächste. Am Ende klang es wie eine Band, aber es war ein Mann.
+
+Auf Innervisions spielte Stevie: Keyboards (Clavinet, Moog, ARP, Rhodes), Drums, Bass, Mundharmonika, Percussion, und er sang alle Lead- und Backing-Vocals.
+
+Andere Musiker halfen -- aber das Fundament war Stevie allein.
+
+\newpage
+
+% -----------------------------------------------------------------------------
+\section{Die unsichtbaren Helden}
+% -----------------------------------------------------------------------------
+
+Stevie spielte fast alles selbst --- aber er hatte Verbündete, ohne die dieses Album nicht existieren würde.
+
+\subsection{Malcolm Cecil und Robert Margouleff: TONTO's Expanding Head Band}
+
+Diese beiden Männer veränderten Stevies Sound für immer.
+
+\textbf{Wer sie waren:}
+\begin{itemize}[leftmargin=2em]
+    \item \textbf{Malcolm Cecil} --- Britischer Bassist und Synthesizer-Pionier
+    \item \textbf{Robert Margouleff} --- Amerikanischer Toningenieur und Produzent
+    \item Zusammen bauten sie TONTO --- The Original New Timbral Orchestra --- den größten analogen Synthesizer der Welt
+\end{itemize}
+
+\textbf{Was sie für Stevie taten:}
+\begin{itemize}[leftmargin=2em]
+    \item Sie lehrten ihn, wie man Synthesizer benutzt
+    \item Sie programmierten Sounds für ihn
+    \item Sie bedienten die Maschinen, die ein Blinder nicht sehen konnte
+    \item Sie waren seine ``Augen'' im Studio
+\end{itemize}
+
+\geschmark{%
+Stevie konnte die Regler und Knöpfe nicht sehen. Also beschrieben Cecil und Margouleff ihm alles verbal. ``Der Moog hat jetzt diesen Klang...'' Stevie hörte und entschied. Es war eine perfekte Symbiose: Ihre Augen, seine Ohren.
+}
+
+\subsection{Die Studios}
+
+\textbf{Record Plant, Los Angeles:}
+
+Eines der modernsten Studios der Welt. Hier hatten John Lennon und Jimi Hendrix aufgenommen. Die Ausstattung war erstklassig --- und Stevie nutzte alles.
+
+\textbf{Electric Lady Studios, New York:}
+
+Jimi Hendrix' Studio, das er 1970 eröffnet hatte --- Wochen bevor er starb. Der Geist von Hendrix war noch da. Stevie fühlte ihn.
+
+\subsection{Die Ingenieure}
+
+\textbf{John Fischbach} --- Hauptingenieur bei vielen Sessions. Er half, Stevies Vision in technische Realität zu übersetzen.
+
+\textbf{Gary Olazabal} --- Mixing Engineer. Er half, die dutzenden Spuren zu einem kohärenten Ganzen zu mischen.
+
+\subsection{Die wenigen anderen Musiker}
+
+\textbf{Dean Parks} --- Gitarre auf einigen Tracks\\
+\textbf{David Sanborn} --- Saxophon (später ein Jazz-Star)\\
+\textbf{Trevor Lawrence} --- Flöte\\
+\textbf{Ralph Hammer} --- Percussion
+
+Aber der Kern --- 90\% des Albums --- ist Stevie allein.
+
+\achteauf{Das ist das Wunder: Ein blinder 23-Jähriger, der fast jedes Instrument selbst spielt, jede Stimme selbst singt, jede Entscheidung selbst trifft. Die ``unsichtbaren Helden'' halfen --- aber die Vision war seine.}
+
+\newpage
+
+% -----------------------------------------------------------------------------
+\section{Die Sessions}
+% -----------------------------------------------------------------------------
+
+Innervisions wurde hauptsächlich in zwei Studios aufgenommen:
+
+\textbf{Record Plant, Los Angeles} -- Eines der modernsten Studios der Welt. Hier hatte John Lennon ``Imagine'' aufgenommen.
+
+\textbf{Electric Lady Studios, New York} -- Jimi Hendrix' Studio. Er hatte es 1970 eröffnet und war Wochen später gestorben. Der Geist von Hendrix war noch da.
+
+\subsection{Der Prozess}
+
+Stevie arbeitete oft nachts. Er hatte keine Vorstellung von Tag und Nacht (er konnte keinen Unterschied sehen). Er arbeitete, bis er fertig war.
+
+Er kam mit Ideen -- manchmal nur einem Riff, manchmal einem ganzen Song. Er setzte sich ans Clavinet oder an den Synthesizer und spielte. Die Ingenieure nahmen auf.
+
+Dann schichtete er: Bass, Drums, Keyboards, Stimmen. Stunde um Stunde. Der Song wuchs.
+
+\geschmark{%
+Malcolm Cecil und Robert Margouleff, die mit Stevie an den Synthesizern arbeiteten, erinnerten sich: ``Er sah das Mischpult nicht. Er konnte die Regler nicht sehen. Aber er \textit{hörte} alles. Er sagte: `Kanal 4 ist zu laut.' Und er hatte recht. Immer.''
+}
+
+\newpage
+
+% =============================================================================
+% TEIL IV: DIE MUSIK
+% =============================================================================
+\teil{IV}{DIE MUSIK}
+
+Neun Songs. 44 Minuten. Eine Vision.
+
+\begin{center}
+\begin{tabular}{clc}
+\toprule
+\textbf{Nr.} & \textbf{Titel} & \textbf{Dauer} \\
+\midrule
+1 & Too High & 4:36 \\
+2 & Visions & 5:23 \\
+3 & Living for the City & 7:23 \\
+4 & Golden Lady & 4:58 \\
+5 & Higher Ground & 3:42 \\
+6 & Jesus Children of America & 4:10 \\
+7 & All in Love Is Fair & 3:42 \\
+8 & Don't You Worry 'bout a Thing & 4:44 \\
+9 & He's Misstra Know-It-All & 5:35 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Gesamtlänge: 44 Minuten}
+
+\newpage
+
+% -----------------------------------------------------------------------------
+\section{Too High}
+% -----------------------------------------------------------------------------
+
+{\color{mediumgray}\textit{Track 1~·~4:36}}
+
+Der Opener. Eine Warnung vor Drogen -- verkleidet als funky Groove.
+
+\timecode{0:00}
+\note{Sofort: das Clavinet. Der Groove packt dich. Du willst tanzen.}
+
+\timecode{0:20}
+\note{Stevies Stimme: ``She's too high... she's just too high.'' Aber wer ist ``sie''? Eine Frau? Eine Stadt? Eine ganze Gesellschaft?}
+
+\achteauf{Die Doppeldeutigkeit. ``High'' bedeutet berauscht. Aber auch: abgehoben, arrogant, unerreichbar.}
+
+\timecode{2:30}
+\note{Das Clavinet-Solo. Stevies Finger fliegen. Es klingt wie eine E-Gitarre, aber organischer, menschlicher.}
+
+\timecode{4:00}
+\note{Der Song fadet aus. Die Warnung bleibt: Zu hoch zu fliegen bedeutet tief zu fallen.}
+
+\newpage
+
+% -----------------------------------------------------------------------------
+\section{Visions}
+% -----------------------------------------------------------------------------
+
+{\color{mediumgray}\textit{Track 2~·~5:23}}
+
+Der Titelsong -- und der Schlüssel zum Album.
+
+\timecode{0:00}
+\note{Sanft. Akustische Gitarre. Stevies Stimme, fast geflüstert.}
+
+\timecode{0:30}
+\note{``People hand in hand, have I lived to see the milk and honey land?'' Eine Vision von Frieden. Ein Traum.}
+
+\achteauf{Die Traurigkeit unter der Hoffnung. Stevie sieht die bessere Welt -- aber er fragt sich, ob er sie je erreichen wird.}
+
+\timecode{2:30}
+\note{Die Streicher kommen dazu. Üppig, schwebend. Der Song hebt ab.}
+
+\timecode{4:00}
+\note{``So let's leave all the fighting to yesterday...'' Der Appell. Aber ist er naiv -- oder notwendig?}
+
+\geschmark{%
+``Visions'' ist Stevies Version von Martin Luther Kings ``I Have a Dream''. Beide sehen eine Welt ohne Hass. Beide fragen sich, ob sie zu Lebzeiten kommen wird. King wurde ermordet. Stevie sang weiter.
+}
+
+\newpage
+
+% -----------------------------------------------------------------------------
+\section{Living for the City}
+% -----------------------------------------------------------------------------
+
+{\color{mediumgray}\textit{Track 3~·~7:23}}
+
+Das Meisterwerk. Sieben Minuten Geschichte eines schwarzen Lebens.
+
+\subsection*{Teil 1: Die Kindheit (0:00 -- 2:00)}
+
+\timecode{0:00}
+\note{Ein Synth-Bass, tief und drohend. Dann das Clavinet. Der Groove ist schwer, urban, unerbittlich.}
+
+\timecode{0:30}
+\note{``A boy is born in hard time Mississippi...'' Stevie erzählt eine Geschichte. Ein Junge im ländlichen Süden.}
+
+\timecode{1:00}
+\note{``His father works some days for fourteen hours...'' Armut, Arbeit, keine Hoffnung auf Besserung.}
+
+\achteauf{Die Details. Die Mutter näht die Kleider. Die Schwester hasst ihre Lage. Der Junge muss zur Schule gehen, obwohl er arbeiten sollte. Das ist Realität, keine Abstraktion.}
+
+\subsection*{Teil 2: Die Reise (2:00 -- 3:30)}
+
+\timecode{2:00}
+\note{Der Junge kommt nach New York City. ``Skyscrapers and everything...'' Staunen. Hoffnung.}
+
+\achteauf{Den Wechsel in der Musik. Die Gitarre wird heller. Der Groove lebendiger. New York glitzert.}
+
+\subsection*{Teil 3: Der Fall (3:30 -- 5:00)}
+
+\timecode{3:30}
+\note{Die Musik stoppt. Straßengeräusche. Menschen reden. Ein Mann bietet dem Jungen an, ein Paket zu transportieren.}
+
+\timecode{4:00}
+\note{Polizeisirenen. ``Get in that cell, nigger!'' Der Junge wird verhaftet. Es waren Drogen im Paket. Er wusste es nicht.}
+
+\achteauf{Das Schauspiel. Stevie nahm Soundeffekte auf, Stimmen, eine kleine Szene inmitten des Songs. Das gab es vorher nicht im Soul. Das war Kino.}
+
+\timecode{4:30}
+\note{Ein Richter: ``Ten years!'' Zehn Jahre Gefängnis. Für ein Verbrechen, das er nicht beging.}
+
+\subsection*{Teil 4: Danach (5:00 -- 7:23)}
+
+\timecode{5:00}
+\note{Die Musik kehrt zurück. Aber härter, wütender. ``Living just enough for the city...''}
+
+\timecode{6:00}
+\note{Stevie schreit fast. ``This place is cruel, nowhere could be much colder...'' Die Stadt, die Hoffnung versprach, hat ihn zerstört.}
+
+\timecode{7:00}
+\note{Der Song endet. Kein Happy End. Nur Wahrheit.}
+
+\geschmark{%
+``Living for the City'' gewann den Grammy für Best Rhythm and Blues Song. Es ist eine der größten Songs der Musikgeschichte -- ein Roman in sieben Minuten.
+}
+
+\newpage
+
+% -----------------------------------------------------------------------------
+\section{Golden Lady / Higher Ground}
+% -----------------------------------------------------------------------------
+
+{\color{mediumgray}\textit{Tracks 4--5~·~4:58 + 3:42}}
+
+Nach der Dunkelheit von ``Living for the City'' kommt Licht.
+
+\subsection*{Golden Lady}
+
+\timecode{0:00}
+\note{Sanfte Akkorde. Eine Liebeserklärung. ``Looking in your eyes, kind of heaven eyes...''}
+
+\achteauf{Den Kontrast. Nach dem Alptraum der Stadt: eine Frau, die alles gut macht. Liebe als Rettung.}
+
+\subsection*{Higher Ground}
+
+\timecode{0:00}
+\note{Das berühmteste Clavinet-Riff der Geschichte. Sofort erkennbar. Sofort tanzbar.}
+
+\timecode{0:20}
+\note{``People keep on learnin', soldiers keep on warrin'...'' Die Welt ändert sich nicht. Aber Stevie sucht ``higher ground'' -- höheres Terrain.}
+
+\achteauf{Die Spiritualität. Der Song handelt von Reinkarnation, von der Seele, die weiterlebt. ``I'm so glad that he let me try it again...''}
+
+\timecode{2:30}
+\note{Das Clavinet-Solo. Ekstatisch, heilig, funky. Nur Stevie kann das.}
+
+\geschmark{%
+Das ist der Song, den sein Freund ihm im Koma vorsang. Der Song, der ihn zurückholte. ``Higher Ground'' wurde zur Prophezeiung.
+}
+
+\newpage
+
+% -----------------------------------------------------------------------------
+\section{Jesus Children of America / All in Love Is Fair}
+% -----------------------------------------------------------------------------
+
+{\color{mediumgray}\textit{Tracks 6--7~·~4:10 + 3:42}}
+
+Spiritualität und Herzschmerz.
+
+\subsection*{Jesus Children of America}
+
+\timecode{0:00}
+\note{Gospel-Feeling. Stevie predigt: ``Holy Jesus... people we have got to learn to face our problems.''}
+
+\timecode{2:00}
+\note{``Transcendental meditation speaks of inner preservation...'' Stevie mischt Christentum mit östlicher Spiritualität. Das war mutig für 1973.}
+
+\achteauf{Die Warnung vor Drogen. Wieder. ``Nod your head to the breaking bed, junkie.'' Stevie sah die Heroin-Epidemie.}
+
+\subsection*{All in Love Is Fair}
+
+\timecode{0:00}
+\note{Nur Klavier und Stimme. Eine Ballade über verlorene Liebe.}
+
+\timecode{1:00}
+\note{``All is fair in love, love said, and every word was true...'' Schmerz, Akzeptanz, Weisheit.}
+
+\geschmark{%
+Barbra Streisand coverte diesen Song. Er wurde ein Standard. Aber niemand singt ihn wie Stevie -- mit der Verletzlichkeit eines Mannes, der blind ist und trotzdem sieht.
+}
+
+\newpage
+
+% -----------------------------------------------------------------------------
+\section{Don't You Worry 'bout a Thing / He's Misstra Know-It-All}
+% -----------------------------------------------------------------------------
+
+{\color{mediumgray}\textit{Tracks 8--9~·~4:44 + 5:35}}
+
+Das Album endet mit Trost -- und mit Warnung.
+
+\subsection*{Don't You Worry 'bout a Thing}
+
+\timecode{0:00}
+\note{Lateinamerikanische Rhythmen. Congas, Bongos. Stevie singt auf Spanisch: ``Todo 'sta bien, chévere...''}
+
+\timecode{1:00}
+\note{``Don't you worry 'bout a thing, mama...'' Trost für alle, die leiden.}
+
+\achteauf{Die Leichtigkeit. Nach all der Schwere: ein Song, der sagt, es wird gut. Glaub daran.}
+
+\subsection*{He's Misstra Know-It-All}
+
+\timecode{0:00}
+\note{Ein schleichender Groove. Etwas Bedrohliches lauert.}
+
+\timecode{0:30}
+\note{``He's a man with a plan, got a counterfeit dollar in his hand...'' Ein Betrüger, ein Lügner, ein Trickser.}
+
+\achteauf{Die Aktualität. Viele hörten Nixon in diesem Song. Stevie bestritt es nie -- und bestätigte es nie.}
+
+\timecode{4:00}
+\note{``So take my advice, and leave this miser... misstra know-it-all.'' Die Warnung: Lass dich nicht täuschen.}
+
+\timecode{5:35}
+\note{Das Album endet. Aber die Fragen bleiben.}
+
+\newpage
+
+% =============================================================================
+% TEIL V: DANACH
+% =============================================================================
+\teil{V}{DANACH}
+
+% -----------------------------------------------------------------------------
+\section{Was Innervisions veränderte}
+% -----------------------------------------------------------------------------
+
+\subsection{Für Stevie}
+
+Innervisions gewann drei Grammys: Album des Jahres, Best Pop Vocal Performance (Male), Best Rhythm and Blues Song (``Living for the City'').
+
+Es war der Beweis: Stevie war nicht mehr ``Little Stevie Wonder''. Er war ein Künstler, ein Visionär, ein Genie.
+
+Dann kamen:
+\begin{itemize}[leftmargin=2em]
+\item \textbf{Fulfillingness' First Finale} (1974) -- Wieder Album des Jahres.
+\item \textbf{Songs in the Key of Life} (1976) -- Sein Magnum Opus. Wieder Album des Jahres.
+\end{itemize}
+
+Drei Alben in Folge gewannen den höchsten Grammy. Das hatte niemand vorher geschafft.
+
+\subsection{Für die Musikindustrie}
+
+Stevie bewies: Ein schwarzer Künstler konnte völlige kreative Kontrolle haben -- und kommerziell erfolgreich sein. Er öffnete Türen für Prince, für Michael Jackson, für alle, die nach ihm kamen.
+
+\subsection{Für die Technologie}
+
+Stevies Verwendung von Synthesizern zeigte der Welt, was möglich war. Er war ein Pionier -- und inspirierte eine Generation von elektronischen Musikern.
+
+\newpage
+
+% -----------------------------------------------------------------------------
+\section{Die Soul-Trilogie: Zwei von drei}
+% -----------------------------------------------------------------------------
+
+Du hast jetzt gehört:
+
+\textbf{What's Going On (1971)} -- Marvin Gaye fragte: Was passiert mit dieser Welt?
+
+\textbf{Innervisions (1973)} -- Stevie Wonder antwortete: Ich sehe Dunkelheit -- aber auch Licht.
+
+Das dritte Buch wird zeigen, wie ein anderer Künstler diese Fäden aufnahm:
+
+\textbf{Sign o' the Times (1987)} -- Prince. Das Ende einer Ära. Er nahm alles -- Funk, Rock, Soul, Schmerz, Ekstase -- und destillierte es in ein Doppelalbum.
+
+\marvin{%
+Was verbindet diese Alben?
+
+\textbf{Kontrolle.} Alle drei Künstler kämpften gegen ihre Labels. Marvin gegen Berry Gordy. Stevie gegen Motown. Prince gegen Warner.
+
+\textbf{Vision.} Alle drei sahen mehr, als andere sahen. Sie hörten die Zukunft.
+
+\textbf{Hoffnung.} Trotz aller Dunkelheit: Sie glaubten an eine bessere Welt.
+}
+
+\newpage
+
+% -----------------------------------------------------------------------------
+\section{Empfohlene Versionen}
+% -----------------------------------------------------------------------------
+
+Welche Version sollst du hören?
+
+\subsection{Die beste Version}
+
+\textbf{2000 Remaster (Motown/Universal):}
+\begin{itemize}[leftmargin=2em]
+    \item Remastered von den Originalbändern
+    \item Bessere Dynamik und Klarheit als frühere CDs
+    \item Auf allen Streaming-Plattformen verfügbar
+\end{itemize}
+
+\subsection{Für Sammler}
+
+\textbf{Original-Vinyl von 1973:}
+\begin{itemize}[leftmargin=2em]
+    \item Das Gatefold-Cover ist ein Kunstwerk
+    \item Der warme analoge Klang
+    \item Teuer, aber ein Stück Geschichte
+\end{itemize}
+
+\textbf{2017 Vinyl-Reissue:}
+\begin{itemize}[leftmargin=2em]
+    \item 180g Vinyl, hochwertig gepresst
+    \item Gute Alternative zum teuren Original
+\end{itemize}
+
+\subsection{Streaming}
+
+Spotify, Apple Music, Tidal --- alle haben den Remaster. Die Qualität ist gut.
+
+\textbf{Tipp:} Höre mit Kopfhörern. Stevies Synthesizer-Texturen und die räumliche Tiefe verdienen deine volle Aufmerksamkeit.
+
+\subsection{Was du vermeiden solltest}
+
+\begin{itemize}[leftmargin=2em]
+    \item Frühe CD-Versionen (1980er) --- oft zu hell und scharf gemastert
+    \item ``Greatest Hits''-Compilations --- das Album ist als GANZES konzipiert
+    \item Mono-Versionen (falls es sie gibt) --- Stevie produzierte für Stereo
+\end{itemize}
+
+\subsection{Bonus: Die ``klassische Periode''}
+
+Wenn dir \textit{Innervisions} gefällt, höre die Schwesternalben:
+
+\begin{itemize}[leftmargin=2em]
+    \item \textbf{Music of My Mind} (1972) --- Der Beginn
+    \item \textbf{Talking Book} (1972) --- ``Superstition'', ``You Are the Sunshine of My Life''
+    \item \textbf{Fulfillingness' First Finale} (1974) --- Nach dem Unfall
+    \item \textbf{Songs in the Key of Life} (1976) --- Das Meisterwerk
+\end{itemize}
+
+Diese fünf Alben (1972--1976) sind Stevies kreative Explosion. Nichts davor oder danach erreicht diese Höhe.
+
+\geschmark{%
+Stevie gewann drei Jahre hintereinander den Grammy für ``Album des Jahres'' --- mit Innervisions (1973), Fulfillingness' First Finale (1974), und Songs in the Key of Life (1976). Das hat niemand sonst geschafft.
+}
+
+\newpage
+
+% =============================================================================
+% ANHANG
+% =============================================================================
+\appendix
+
+\section{Glossar}
+
+\textbf{Clavinet} -- Elektrisches Clavichord von Hohner. Stevies Hauptinstrument auf Innervisions. Klingt funky und perkussiv.
+
+\textbf{Moog} -- Synthesizer von Robert Moog. Einer der ersten kommerziell erfolgreichen Synthesizer.
+
+\textbf{ARP} -- Synthesizer-Firma, Konkurrent von Moog. Stevie benutzte beide.
+
+\textbf{Overdubbing} -- Mehrere Spuren übereinander aufnehmen. Erlaubt einem Musiker, wie eine Band zu klingen.
+
+\textbf{Watergate} -- Politischer Skandal 1972-74, der zu Nixons Rücktritt führte.
+
+\newpage
+
+\section{Zeitleiste: 1973}
+
+\begin{tabular}{p{2.5cm}p{11cm}}
+\toprule
+\textbf{Datum} & \textbf{Ereignis} \\
+\midrule
+27. Januar & Pariser Friedensabkommen. Der Vietnamkrieg ist ``offiziell'' vorbei. \\
+Frühjahr 1973 & Stevie nimmt Innervisions auf. \\
+17. Mai & Watergate-Anhörungen im Senat beginnen. \\
+\textbf{3. August} & \textbf{INNERVISIONS erscheint.} \\
+\textbf{6. August} & \textbf{Stevie hat einen schweren Autounfall. Vier Tage im Koma.} \\
+6. Oktober & Jom-Kippur-Krieg beginnt. \\
+17. Oktober & Ölembargo der OPEC. Ölkrise beginnt. \\
+\bottomrule
+\end{tabular}
+
+\newpage
+
+\section{Hörvorschläge}
+
+Wenn dir \textit{Innervisions} gefallen hat:
+
+\textbf{Mehr von Stevie Wonder:}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Talking Book (1972)} --- Das Album davor. ``Superstition'', ``You Are the Sunshine of My Life''.
+    \item \textbf{Fulfillingness' First Finale (1974)} --- Das Album danach. Noch introspektiver.
+    \item \textbf{Songs in the Key of Life (1976)} --- Das Meisterwerk. Doppelalbum mit EP.
+    \item \textbf{Music of My Mind (1972)} --- Stevies erste komplett selbstproduzierte Platte.
+\end{itemize}
+
+\textbf{Aus derselben Ära:}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Marvin Gaye: What's Going On (1971)} --- Das erste Buch dieser Trilogie.
+    \item \textbf{Curtis Mayfield: Superfly (1972)} --- Soundtrack zum Blaxploitation-Film.
+    \item \textbf{Herbie Hancock: Head Hunters (1973)} --- Jazz-Funk Revolution.
+    \item \textbf{Earth, Wind \& Fire: Head to the Sky (1973)} --- Spiritueller Funk.
+    \item \textbf{The Isley Brothers: 3+3 (1973)} --- Soul trifft Rock.
+\end{itemize}
+
+\newpage
+
+\section{Quellen und Literatur}
+
+\textbf{Bücher:}
+\begin{itemize}[leftmargin=*]
+    \item Mark Ribowsky: \textit{Signed, Sealed, and Delivered: The Soulful Journey of Stevie Wonder}. Wiley, 2010.
+    \item Craig Werner: \textit{Higher Ground: Stevie Wonder, Aretha Franklin, Curtis Mayfield}. Crown, 2004.
+    \item Ted Fox: \textit{In the Groove: The People Behind the Music}. St. Martin's Press, 1986.
+\end{itemize}
+
+\textbf{Dokumentarfilme:}
+\begin{itemize}[leftmargin=*]
+    \item \textit{Stevie Wonder: A Musical History} (2005) --- Umfassende Dokumentation.
+    \item \textit{Classic Albums: Innervisions} (geplant) --- Teil der Classic Albums-Serie.
+\end{itemize}
+
+\newpage
+
+\section{Bildnachweis}
+
+Alle verwendeten Materialien stammen aus den Sammlungen der Library of Congress:
+
+\textbf{Prints \& Photographs Division:}
+\begin{itemize}[leftmargin=2em]
+\item Watergate-Anhörungen, Zeichnung von Joseph Papin, 1973 (LC-DIG-ppmsca-53340)
+\item Nixon und Breschnew im Weißen Haus, Foto von Warren K. Leffler, Juni 1973 (LC-DIG-ds-04421)
+\end{itemize}
+
+\vfill
+
+\begin{center}
+{\color{visiongold}\rule{0.4\textwidth}{1pt}}
+
+\vspace{1em}
+
+Für meine Kinder mit {\color{visiongold}\heartsuit}
+
+\vspace{0.5cm}
+
+{\small Dieses Buch ist ein Geschenk\\
+und darf und soll weitergereicht werden.}
+
+\vspace{1em}
+
+\textit{``People hand in hand, have I lived to see the milk and honey land?''}\\[0.3em]
+{\small--- Stevie Wonder, 1973}
+
+\vspace{2em}
+
+\textbf{\color{visiongreen}Soul-Trilogie: Buch 2 von 3}
+
+\vspace{0.5em}
+
+{\small Weiter mit Sign o' the Times (1987)}
+\end{center}
+
+\end{document}

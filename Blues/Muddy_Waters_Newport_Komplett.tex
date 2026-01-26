@@ -1,0 +1,1234 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[ngerman]{babel}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{hyperref}
+\usepackage{booktabs}
+\usepackage{tcolorbox}
+\usepackage{fontspec}
+\usepackage{setspace}
+
+% === SCHRIFTEN (Blues: rau, authentisch) ===
+\setmainfont{American Typewriter}
+\setsansfont{Helvetica Neue}
+
+% Farben für Muddy Waters - Chicago Blues, elektrisch, urban
+\definecolor{chicagoblau}{RGB}{0,51,102}
+\definecolor{chicagodunkel}{RGB}{25,25,50}
+\definecolor{chicagosilber}{RGB}{192,192,192}
+\definecolor{chicagorot}{RGB}{178,34,34}
+\definecolor{chicagogold}{RGB}{212,175,55}
+
+\geometry{margin=2.5cm}
+
+% Bildpfad
+\graphicspath{{blues_images/}}
+
+% Überschriften-Styling
+\titleformat{\section}
+  {\normalfont\Large\bfseries\color{chicagodunkel}}
+  {\thesection}{1em}{}
+\titleformat{\subsection}
+  {\normalfont\large\bfseries\color{chicagoblau}}
+  {\thesubsection}{1em}{}
+
+% Header/Footer
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\textcolor{chicagoblau}{Muddy Waters – At Newport 1960}}
+\fancyhead[R]{\textcolor{chicagoblau}{Hören Lernen}}
+\fancyfoot[C]{\thepage}
+
+% Custom Boxes
+\newtcolorbox{geschichtebox}{
+  colback=chicagosilber!20,
+  colframe=chicagoblau,
+  fonttitle=\bfseries,
+  title=Historischer Kontext
+}
+
+\newtcolorbox{erinnerungbox}{
+  colback=chicagogold!15,
+  colframe=chicagodunkel,
+  fonttitle=\bfseries,
+  title=Erinnerst du dich an Robert Johnson?
+}
+
+\newtcolorbox{achteaufbox}{
+  colback=chicagorot!10,
+  colframe=chicagorot,
+  fonttitle=\bfseries,
+  title=ACHTE AUF
+}
+
+\newtcolorbox{stelldirvor}{
+  colback=chicagoblau!10,
+  colframe=chicagoblau,
+  fonttitle=\bfseries,
+  title=Stell dir vor
+}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=chicagoblau,
+  urlcolor=chicagodunkel
+}
+
+\begin{document}
+
+\begin{titlepage}
+\centering
+\vspace*{2cm}
+
+{\small HÖREN LERNEN -- BLUES \#2}
+
+\vspace{0.5cm}
+
+{\small Nach Robert Johnson: Die Elektrifizierung}
+
+\vspace{2cm}
+
+{\Large MUDDY WATERS}
+
+\vspace{0.5cm}
+
+{\Huge\bfseries\color{chicagodunkel} AT NEWPORT 1960}
+
+\vspace{1cm}
+
+\rule{0.5\textwidth}{0.4pt}
+
+\vspace{1cm}
+
+{\large\color{chicagorot} Der Blues verlässt den Süden. Der Blues wird laut.}
+
+\vspace{1cm}
+
+Für Menschen, die verstehen wollen, wie Musik Grenzen überwindet\\
+Und für Menschen, die wissen wollen, woher Rock'n'Roll kommt
+
+\vfill
+
+\end{titlepage}
+
+\newpage
+
+% Foto-Seite
+\thispagestyle{empty}
+
+\vspace*{2cm}
+
+\begin{center}
+\includegraphics[width=0.75\textwidth]{chicago_southside.jpg}
+
+\vspace{0.3cm}
+\textit{Chicago South Side -- Die Heimat des elektrischen Blues}\\
+\textit{Foto: Library of Congress, FSA/OWI Collection, gemeinfrei}
+\end{center}
+
+\vspace{1cm}
+
+\begin{center}
+Chess Records $\cdot$ 1960
+
+\vspace{0.3cm}
+
+Aufgenommen: Newport Folk Festival, Rhode Island\\
+1. Juli 1960
+
+\vspace{1cm}
+
+\textit{``The blues had a baby and they named it rock and roll.''}
+
+-- Muddy Waters
+\end{center}
+
+\newpage
+
+\tableofcontents
+
+\newpage
+
+% ============================================
+% BEVOR DU BEGINNST
+% ============================================
+
+\section*{Bevor du beginnst}
+\addcontentsline{toc}{section}{Bevor du beginnst}
+
+\begin{erinnerungbox}
+Du hast Robert Johnson gehört. Ein Mann, eine Gitarre, 1936. Delta Blues -- roh, akustisch, einsam.
+
+Jetzt ist es 1960. 24 Jahre später. Robert Johnson ist seit 22 Jahren tot.
+
+Aber sein Blues lebt. Er ist nach Norden gewandert. Er ist laut geworden. Er hat eine Band bekommen.
+
+Muddy Waters hat ihn mitgenommen.
+\end{erinnerungbox}
+
+\textbf{Was dieses Album ist:}
+
+``At Newport 1960'' ist eine Live-Aufnahme vom Newport Folk Festival. 37 Minuten elektrischer Chicago Blues vor einem überwiegend weißen, jungen Publikum.
+
+Es ist der Moment, in dem zwei Welten kollidierten: der schwarze Blues aus den Clubs von Chicago und die weiße Folk-Szene aus den Colleges von New England.
+
+Das Publikum erwartete Akustikgitarren und sanfte Balladen. Muddy Waters gab ihnen elektrische Gitarren und rohen Blues.
+
+Sie liebten es.
+
+\subsection*{Wie du dieses Album hören solltest}
+
+\textbf{Erstes Hören:} Lies Teil I (Die Welt von 1960). Dann höre das Album komplett. Achte auf die Energie -- das ist live, das ist echt, das Publikum ist da.
+
+\textbf{Zweites Hören:} Lies Teil II (Muddy Waters' Geschichte). Verstehe, wie dieser Mann von Mississippi nach Chicago kam. Dann höre erneut.
+
+\textbf{Drittes Hören:} Lies Teil IV mit den Track-Beschreibungen. Folge den Timecodes. Hör die Details -- die Gitarre von Pat Hare, die Mundharmonika von James Cotton.
+
+\textbf{Viertes Hören:} Stell dir vor, du bist dort. 1960. In der Menge. Der Blues trifft dich zum ersten Mal.
+
+\newpage
+
+% ============================================
+% TEIL I: DIE WELT
+% ============================================
+
+\part*{TEIL I\\DIE WELT VON 1960}
+\addcontentsline{toc}{part}{Teil I: Die Welt von 1960}
+
+\newpage
+
+\section{Amerika 1960}
+
+Eine neue Dekade. Ein neuer Präsident (bald). Eine neue Generation.
+
+John F. Kennedy kandidiert für das Präsidentenamt. Er ist jung, katholisch, charismatisch. Er verspricht Veränderung.
+
+Die Sowjetunion schießt Satelliten ins All. Amerika hat Angst -- und Hoffnung.
+
+\subsection{Die Bürgerrechtsbewegung}
+
+Am 1. Februar 1960 -- fünf Monate vor dem Newport Festival -- setzten sich vier schwarze Studenten an eine ``Whites Only''-Theke in einem Woolworth's in Greensboro, North Carolina. Sie bestellten Kaffee. Sie wurden nicht bedient. Sie blieben sitzen.
+
+Die Sit-In-Bewegung war geboren.
+
+\begin{geschichtebox}
+\textbf{1960: Das Jahr des Wandels}
+
+\textbf{1. Februar:} Greensboro Sit-Ins beginnen
+
+\textbf{17. April:} Studenten gründen SNCC (Student Nonviolent Coordinating Committee)
+
+\textbf{Mai:} Freedom Riders testen die Aufhebung der Segregation in Bussen
+
+\textbf{8. November:} Kennedy wird Präsident
+
+Die Bürgerrechtsbewegung war in vollem Gang. Schwarze Amerikaner forderten ihre Rechte ein -- friedlich, aber bestimmt.
+\end{geschichtebox}
+
+Muddy Waters spielte in Newport, während Amerika sich veränderte. Der Blues -- schwarze Musik, entstanden aus Sklaverei und Unterdrückung -- erreichte ein weißes Publikum. Das war auch Politik.
+
+\newpage
+
+\section{Das Folk Revival}
+
+In den späten 1950ern entdeckten weiße College-Studenten die Folk-Musik. Pete Seeger, The Weavers, später Joan Baez und Bob Dylan. Akustische Gitarren, politische Texte, Authentizität.
+
+Sie suchten nach ``echter'' Musik. Musik ohne Kommerz, ohne Plastik, ohne Lügen.
+
+Sie fanden den Blues.
+
+\subsection{Newport Folk Festival}
+
+Das Newport Folk Festival begann 1959. Es war das Woodstock der Folk-Szene -- bevor es Woodstock gab.
+
+Weißes Publikum, meist jung, meist gebildet, meist aus dem Norden. Sie kamen, um Authentizität zu hören. Sie kamen, um zu lernen.
+
+1960 luden die Veranstalter Muddy Waters ein.
+
+\begin{stelldirvor}
+Du bist ein 20-jähriger College-Student aus Boston. Du hörst Pete Seeger, du liest Kerouac, du glaubst an Veränderung.
+
+Du sitzt auf einer Wiese in Newport. Ein schwarzer Mann betritt die Bühne. Er hat eine elektrische Gitarre. Hinter ihm: eine Band mit Verstärkern.
+
+Das ist nicht das, was du erwartet hast. Folk ist akustisch. Folk ist leise.
+
+Dann spielt er den ersten Akkord.
+
+Und alles, was du zu wissen glaubtest, explodiert.
+\end{stelldirvor}
+
+\newpage
+
+\section{Wie man 1960 Musik hörte}
+
+Vergiss Spotify. Vergiss YouTube. 1960 war eine andere Welt.
+
+\subsection{Das Radio}
+
+Radio war König. Jeder hatte eins -- im Wohnzimmer, in der Küche, im Auto.
+
+\textbf{AM-Radio} dominierte. Top-40-Sender spielten die Hits, wieder und wieder. Aber es gab ein Problem: Die Sender waren getrennt. Weiße Sender spielten weiße Musik. Schwarze Sender spielten ``R\&B'' -- Rhythm and Blues.
+
+Muddy Waters lief auf WVON in Chicago, auf WDIA in Memphis. Nicht auf den großen weißen Sendern. Noch nicht.
+
+\begin{geschichtebox}
+\textbf{Segregation im Radio}
+
+Die Trennung der Musikwelten war fast total. Ein weißer Teenager in Boston hörte andere Musik als ein schwarzer Teenager in Chicago -- obwohl beide das gleiche Radio besaßen.
+
+Das Folk Revival begann, diese Mauer einzureißen. Weiße College-Studenten suchten aktiv nach schwarzer Musik. Newport 1960 war Teil dieser Bewegung.
+\end{geschichtebox}
+
+\subsection{Schallplatten}
+
+\textbf{Singles (45 RPM):} Das wichtigste Format. Zwei Songs, günstig (unter einem Dollar), perfekt für Jukeboxen.
+
+\textbf{LPs (33 RPM):} Alben wurden wichtiger, aber Singles dominierten noch. Ein Album kostete \$3-4 -- das war viel Geld.
+
+\textbf{Die Jukebox:} In jeder Bar, jedem Diner stand eine Jukebox. 10 Cent pro Song. Die Jukebox war der Algorithmus der 1960er -- sie spielte, was die Leute hören wollten.
+
+\begin{stelldirvor}
+Du bist in einer Bar auf der South Side von Chicago. Die Jukebox steht in der Ecke, bunt leuchtend. Du wirfst einen Dime ein, drückst B-7: Muddy Waters, ``Got My Mojo Working''.
+
+Der ganze Raum hört zu. Manche tanzen. Das war Musik teilen -- mit echten Menschen, im echten Raum.
+\end{stelldirvor}
+
+\subsection{Das Folk Revival und Newport}
+
+Das Newport Folk Festival war anders. Hier ging es nicht um Hits -- hier ging es um ``authentische'' Musik.
+
+Das Publikum war jung, gebildet, meist weiß. Sie hatten von Muddy Waters gelesen, Platten bestellt, sich vorbereitet. Sie wollten den echten Blues hören -- nicht die weichgespülte Version fürs weiße Radio.
+
+\textbf{Was das bedeutete:}
+\begin{itemize}[leftmargin=2em]
+\item Das Publikum war aufgeschlossen, neugierig
+\item Sie akzeptierten elektrische Instrumente (anders als manche Folk-Puristen)
+\item Sie waren bereit, sich überraschen zu lassen
+\end{itemize}
+
+Newport 1960 war ein Kulturschock -- aber ein gewollter. Das Publikum suchte nach etwas Neuem. Muddy Waters gab es ihnen.
+
+\subsection{Live-Musik}
+
+Konzerte waren wichtiger als heute. Keine Konzertvideos, keine Live-Streams. Wenn du einen Musiker erleben wolltest, musstest du hingehen.
+
+Für schwarze Künstler bedeutete das: endlose Tourneen auf dem ``Chitlin' Circuit'' -- dem Netzwerk von Clubs und Theatern, die schwarze Musik buchten.
+
+Newport war anders. Ein großes Festival, ein gemischtes Publikum, nationale Aufmerksamkeit. Für Muddy Waters war es der Durchbruch in eine neue Welt.
+
+\newpage
+
+\section{Chicago: Die Stadt des Blues}
+
+\begin{center}
+\includegraphics[width=0.7\textwidth]{greyhound_segregation.jpg}
+
+\textit{Segregation im Greyhound Bus Terminal, 1943}\\
+\textit{Foto: Esther Bubley, Library of Congress, gemeinfrei}
+\end{center}
+
+\vspace{0.3cm}
+
+\subsection{Die Große Migration}
+
+Zwischen 1910 und 1970 verließen sechs Millionen Schwarze den Süden. Sie flohen vor Jim Crow, vor Lynchmorden, vor der Armut der Baumwollfelder.
+
+Sie gingen nach Norden: Chicago, Detroit, New York, Philadelphia.
+
+Sie nahmen ihre Musik mit.
+
+\begin{geschichtebox}
+\textbf{Warum Chicago?}
+
+\begin{itemize}
+\item Die Eisenbahn: Die Illinois Central Railroad fuhr direkt von Mississippi nach Chicago
+\item Die Industrie: Schlachthöfe, Stahlwerke -- Jobs für ungelernte Arbeiter
+\item Die Freiheit: Keine Jim-Crow-Gesetze (offiziell)
+\item Die Community: Schon in den 1920ern gab es eine große schwarze Bevölkerung
+\end{itemize}
+
+Chicago wurde zur ``Black Metropolis''. Und zur Hauptstadt des elektrischen Blues.
+\end{geschichtebox}
+
+\subsection{Der Sound von Chicago}
+
+Der Delta Blues war akustisch. Ein Mann, eine Gitarre.
+
+In Chicago war es laut. Fabriken, Autos, Menschen. Eine akustische Gitarre ging unter.
+
+Also wurde der Blues elektrisch.
+
+\textbf{Die elektrische Gitarre} -- lauter, durchdringender, aggressiver.
+
+\textbf{Die Mundharmonika mit Mikrofon} -- verstärkt, verzerrt, schreiend.
+
+\textbf{Bass und Schlagzeug} -- Rhythmus für die Tanzfläche.
+
+\textbf{Piano} -- für die Clubs, die ein Klavier hatten.
+
+Das war Chicago Blues. Das war die Zukunft.
+
+\newpage
+
+\section{Chess Records}
+
+Leonard und Phil Chess waren polnische Juden, die 1928 nach Chicago kamen. Sie eröffneten Bars. In den Bars spielten Blues-Musiker. 1947 gründeten sie ein Plattenlabel.
+
+Chess Records wurde zum wichtigsten Blues-Label der Geschichte.
+
+\subsection{Der Chess-Sound}
+
+Das Studio war klein -- ein umgebautes Ladenlokal in der South Michigan Avenue. Die Aufnahmen waren roh, direkt, ungefiltert.
+
+\begin{achteaufbox}
+Wenn du Chess-Aufnahmen hörst, hörst du den Raum. Kleine Räume haben einen eigenen Sound -- eng, komprimiert, intim. Das ist anders als moderne Studios, die ``tot'' klingen (keine Reflexionen).
+
+Der Chess-Sound ist der Sound von Chicago Blues.
+\end{achteaufbox}
+
+\subsection{Die Chess-Künstler}
+
+\textbf{Muddy Waters} -- der König
+
+\textbf{Howlin' Wolf} -- der Rivale
+
+\textbf{Little Walter} -- der beste Mundharmonika-Spieler aller Zeiten
+
+\textbf{Chuck Berry} -- der Rock'n'Roll
+
+\textbf{Bo Diddley} -- der Beat
+
+\textbf{Etta James} -- die Stimme
+
+Alle auf einem Label. Alle in einem Studio. Alle in Chicago.
+
+\newpage
+
+% ============================================
+% TEIL II: DIE MENSCHEN
+% ============================================
+
+\part*{TEIL II\\DER MENSCH}
+\addcontentsline{toc}{part}{Teil II: Der Mensch}
+
+\newpage
+
+\section{Muddy Waters: Von Mississippi nach Chicago}
+
+Er wurde am 4. April 1913 als McKinley Morganfield geboren. In Rolling Fork, Mississippi. Im Herzen des Deltas.
+
+Seine Mutter starb, als er drei war. Seine Großmutter zog ihn auf. Sie nannte ihn ``Muddy'' -- weil er als Kind im Schlamm spielte.
+
+\subsection{Der junge Muddy}
+
+Er wuchs auf der Stovall Plantation auf. Baumwolle pflücken, Armut, Segregation. Das übliche Leben im Delta.
+
+Aber er hatte Musik.
+
+Mit sieben spielte er Mundharmonika. Mit siebzehn Gitarre. Er hörte die alten Bluesmen -- Son House, Charley Patton. Und Robert Johnson.
+
+\begin{erinnerungbox}
+Muddy Waters kannte Robert Johnson persönlich. Er sah ihn spielen in den Juke Joints von Mississippi. Er lernte von ihm.
+
+Als Robert Johnson 1938 starb, war Muddy 25. Er hatte gesehen, was möglich war. Jetzt musste er seinen eigenen Weg finden.
+\end{erinnerungbox}
+
+\subsection{Die Lomax-Aufnahmen}
+
+1941 kam Alan Lomax nach Mississippi. Er arbeitete für die Library of Congress und sammelte Folk-Musik.
+
+Er fand Muddy Waters.
+
+Die Aufnahmen, die Lomax machte, sind akustisch, roh, Delta Blues. Sie klingen wie Robert Johnson -- fast. Muddy war gut. Aber er war noch nicht Muddy Waters.
+
+Als Lomax ihm die Aufnahmen vorspielte, sagte Muddy: ``Ich kann es schaffen.''
+
+1943 nahm er den Zug nach Chicago.
+
+\newpage
+
+\section{Chicago: Die Transformation}
+
+Muddy kam mit einer Gitarre und \$13 in der Tasche. Er arbeitete in einer Papierfabrik. Nachts spielte er in Clubs.
+
+Aber sein akustischer Delta Blues ging unter. Chicago war zu laut.
+
+\subsection{Die elektrische Gitarre}
+
+1944 kaufte Muddy seine erste elektrische Gitarre. Ein billiges Modell. Aber laut.
+
+Er lernte, den Verstärker zu nutzen. Nicht nur lauter -- anders. Die elektrische Gitarre konnte Dinge, die die akustische nicht konnte. Sustain, Verzerrung, Feedback.
+
+Der Delta Blues wurde zum Chicago Blues.
+
+\begin{stelldirvor}
+Du spielst seit Jahren akustische Gitarre. Du kennst jeden Trick, jeden Ton.
+
+Dann bekommst du eine elektrische Gitarre. Plötzlich reagiert das Instrument anders. Du drückst eine Saite -- der Ton klingt weiter, länger. Du spielst laut -- der Ton verzerrt, wird aggressiv.
+
+Du musst alles neu lernen. Aber du kannst auch alles neu erfinden.
+
+Das war Muddy in Chicago.
+\end{stelldirvor}
+
+\subsection{Die Band}
+
+Delta Blues war Solokunst. Chicago Blues war Bandmusik.
+
+Muddy stellte eine Band zusammen:
+
+\textbf{Little Walter} -- Mundharmonika. Das Genie. Er verstärkte seine Harp durch ein Mikrofon und schuf einen völlig neuen Sound.
+
+\textbf{Jimmy Rogers} -- zweite Gitarre. Rhythmus und Harmonie.
+
+\textbf{Otis Spann} -- Piano. Der elegante Kontrapunkt zur rauen Gitarre.
+
+\textbf{Willie Dixon} -- Bass und Songwriter. Er schrieb die Hits.
+
+Diese Band definierte Chicago Blues.
+
+\newpage
+
+\section{Die Hits}
+
+1948 nahm Muddy bei Chess auf. Die Singles wurden Hits -- in der schwarzen Community.
+
+\textbf{``I Can't Be Satisfied''} (1948) -- sein erster Hit. Verkaufte sich sofort aus.
+
+\textbf{``Rollin' Stone''} (1950) -- der Song, nach dem sich eine Band benennen würde.
+
+\textbf{``Hoochie Coochie Man''} (1954) -- geschrieben von Willie Dixon. Der Groove, der Rock'n'Roll beeinflusste.
+
+\textbf{``Got My Mojo Working''} (1957) -- sein Signature Song. Der Song, den er in Newport spielte.
+
+\begin{geschichtebox}
+\textbf{Race Records vs. Pop Charts}
+
+Muddy Waters war ein Star -- aber nur in der schwarzen Welt. Seine Platten erschienen als ``Race Records'' (später: ``R\&B''). Sie liefen in schwarzen Radiosendern, wurden in schwarzen Läden verkauft.
+
+Weiße Amerikaner kannten ihn nicht. Bis Newport.
+\end{geschichtebox}
+
+\subsection{Der King of Chicago Blues}
+
+In den 1950ern war Muddy Waters der König. Jeder schwarze Blues-Club in Amerika spielte seine Musik. Jeder junge Blues-Musiker wollte sein wie er.
+
+Aber die Zeiten änderten sich. Rock'n'Roll kam. Jüngere Musik für jüngere Leute. Der Blues wurde ``altmodisch''.
+
+1960 brauchte Muddy ein neues Publikum.
+
+Newport gab es ihm.
+
+\newpage
+
+\section{Die Band in Newport}
+
+In Newport spielte Muddy nicht mit seiner Studio-Band. Er hatte eine Tour-Band zusammengestellt:
+
+\textbf{Otis Spann} -- Piano. Der Einzige aus der klassischen Besetzung. Elegant, bluesig, unverzichtbar.
+
+\textbf{Pat Hare} -- Gitarre. Ein wilder Spieler. Aggressiv, laut, gefährlich. (Er starb später im Gefängnis -- er hatte seine Freundin und einen Polizisten erschossen.)
+
+\textbf{James Cotton} -- Mundharmonika. Noch jung, aber schon brillant. Er würde später einer der größten Harp-Spieler werden.
+
+\textbf{Andrew Stephenson} -- Bass.
+
+\textbf{Francis Clay} -- Schlagzeug.
+
+\begin{achteaufbox}
+Achte auf Pat Hare. Seine Gitarre ist laut, fast brutal. Das ist nicht der elegante Blues von B.B. King -- das ist Aggression. Rock'n'Roll bevor es Rock'n'Roll hieß.
+
+Manche sagen, Pat Hare erfand den ``heavy'' Gitarrensound. Hör genau hin.
+\end{achteaufbox}
+
+\newpage
+
+% ============================================
+% TEIL III: DIE ENTSTEHUNG
+% ============================================
+
+\part*{TEIL III\\DIE ENTSTEHUNG}
+\addcontentsline{toc}{part}{Teil III: Die Entstehung}
+
+\newpage
+
+\section{Das Newport Folk Festival 1960}
+
+Das zweite Newport Folk Festival. Die Veranstalter wollten Authentizität, Vielfalt, Tradition.
+
+Sie luden Muddy Waters ein. Elektrischen Chicago Blues auf einem Folk-Festival.
+
+Das war ein Risiko.
+
+\subsection{Der 1. Juli 1960}
+
+Es war ein Freitagabend. Das Publikum saß auf Klappstühlen und Decken. Tausende Menschen -- meist weiß, meist jung, meist ahnungslos.
+
+Sie hatten Pete Seeger gehört. Sie hatten John Lee Hooker gehört (solo, akustisch). Sie hatten Balladen gehört.
+
+Dann kam Muddy Waters. Mit einer Band. Mit Verstärkern.
+
+\begin{stelldirvor}
+Stell dir vor, du gehst zu einem Konzert für Singer-Songwriter. Leise Musik, nachdenkliche Texte. Du erwartest Ed Sheeran oder Taylor Swift Unplugged.
+
+Dann kommt jemand mit einer E-Gitarre und einer Rockband. Die Verstärker sind aufgedreht. Der Beat hämmert.
+
+So ähnlich war Newport 1960. Ein Kulturschock. Aber ein guter.
+\end{stelldirvor}
+
+\newpage
+
+\section{Die Aufnahme}
+
+Chess Records zeichnete den Auftritt auf. Nicht aufwändig -- ein paar Mikrofone, ein mobiles Aufnahmegerät. Live-Mitschnitt, keine Nachbearbeitung.
+
+\subsection{Was wir hören}
+
+Die Aufnahme ist rau. Du hörst die Band, du hörst das Publikum, du hörst den Moment.
+
+Es ist nicht perfekt. Es ist besser als perfekt. Es ist echt.
+
+\begin{achteaufbox}
+Die Qualität ist nicht mit modernen Live-Alben vergleichbar. Rauschen, Verzerrung, ungleiche Lautstärken. Aber genau das macht es lebendig.
+
+Du hörst nicht ein Produkt. Du hörst einen Abend.
+\end{achteaufbox}
+
+\subsection{Die Reaktion}
+
+Das Publikum war zuerst unsicher. Das war nicht das, was sie erwartet hatten.
+
+Dann begann Muddy zu spielen. Die Energie stieg. Die Leute klatschten, riefen, tanzten.
+
+Am Ende des Konzerts war Muddy Waters ein Star -- auch für weiße Amerika.
+
+\begin{geschichtebox}
+\textbf{Die Bedeutung}
+
+Newport 1960 war der Moment, in dem Chicago Blues die weiße Welt erreichte.
+
+Die jungen Leute im Publikum gingen nach Hause und erzählten ihren Freunden. Sie kauften Platten. Sie lernten Gitarre.
+
+Fünf Jahre später gründeten englische Teenager, die Muddy Waters gehört hatten, Bands: The Rolling Stones, The Yardbirds, Fleetwood Mac.
+
+Der Blues wurde Rock. Und alles begann in Newport.
+\end{geschichtebox}
+
+\newpage
+
+% ============================================
+% TEIL IV: DIE MUSIK
+% ============================================
+
+\part*{TEIL IV\\DIE MUSIK}
+\addcontentsline{toc}{part}{Teil IV: Die Musik}
+
+\newpage
+
+Das Album enthält sieben Tracks:
+
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+\textbf{Nr.} & \textbf{Titel} & \textbf{Dauer} \\
+\midrule
+1 & I Got My Brand on You & 2:45 \\
+2 & I'm Your Hoochie Coochie Man & 3:19 \\
+3 & Baby, Please Don't Go & 2:59 \\
+4 & Soon Forgotten & 3:58 \\
+5 & Tiger in Your Tank & 3:27 \\
+6 & I Feel So Good & 3:11 \\
+7 & Got My Mojo Working & 5:14 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Gesamtlänge: ca. 25 Minuten} (Original-LP)
+
+\textit{Spätere Neuauflagen enthalten zusätzliche Tracks.}
+
+\newpage
+
+\section{I Got My Brand on You}
+
+\textit{Dauer: 2:45 $\cdot$ Track 1}
+
+Der Opener. Muddy markiert sein Territorium.
+
+\subsection{Der Beginn (0:00 -- 0:30)}
+
+\textbf{0:00} Gitarre und Band fallen sofort ein. Kein langsames Aufwärmen. Das ist ein Statement.
+
+\textbf{0:08} Muddys Stimme. Tief, rau, selbstbewusst. ``I got my brand on you.''
+
+\begin{achteaufbox}
+Hör auf den Sound der Gitarre. Das ist nicht der saubere Ton, den du von modernen Blues-Gitarristen kennst. Das ist roh, fast dreckig. Der Verstärker ist am Limit.
+\end{achteaufbox}
+
+\subsection{Der Groove (0:30 -- 2:00)}
+
+\textbf{0:45} Das Zusammenspiel von Gitarre und Piano. Otis Spann füllt die Lücken, die Muddy lässt.
+
+\textbf{1:15} Ein kurzes Gitarrensolo. Nicht lang, nicht technisch -- aber effektiv.
+
+\textbf{1:45} Die Mundharmonika von James Cotton. Sie schreit.
+
+\begin{erinnerungbox}
+Bei Robert Johnson war die Gitarre alles -- Melodie, Bass, Rhythmus. Ein Mann.
+
+Bei Muddy verteilt sich die Musik. Jeder spielt seine Rolle. Aber Muddys Stimme ist das Zentrum. Die Band trägt ihn.
+\end{erinnerungbox}
+
+\subsection{Das Ende (2:00 -- 2:45)}
+
+\textbf{2:30} Der Song endet abrupt. Keine Ausklingphase. Volle Energie bis zum Schluss.
+
+\newpage
+
+\section{I'm Your Hoochie Coochie Man}
+
+\textit{Dauer: 3:19 $\cdot$ Track 2}
+
+Der Klassiker. Geschrieben von Willie Dixon. Der Song, der den ``Stop-Time''-Rhythmus definierte.
+
+\subsection{Der Beginn (0:00 -- 0:45)}
+
+\textbf{0:00} Stop-Time. Die Band spielt -- Pause -- spielt -- Pause. Wie ein Herzschlag mit Unterbrechungen.
+
+\textbf{0:15} Muddy spricht mehr als er singt. ``The gypsy woman told my mother, before I was born...''
+
+\begin{achteaufbox}
+Der Stop-Time-Rhythmus. Das ist das Wichtigste an diesem Song. Die Musik stoppt, Muddy singt, die Musik setzt wieder ein.
+
+Dieser Rhythmus wurde tausendfach kopiert. Du hörst ihn in ``I'm a Man'', in ``Mannish Boy'', in hundert Rock-Songs.
+\end{achteaufbox}
+
+\subsection{Der Refrain (0:45 -- 1:30)}
+
+\textbf{0:50} ``I'm your Hoochie Coochie Man!'' Die Band explodiert. Der Groove setzt ein.
+
+\textbf{1:00} Alle spielen. Gitarre, Bass, Piano, Drums, Harp. Aber es klingt nicht voll -- es klingt fokussiert.
+
+\textbf{1:20} Zurück zum Stop-Time. Die Spannung baut sich wieder auf.
+
+\subsection{Die Live-Energie (1:30 -- 3:19)}
+
+\textbf{2:00} Du hörst das Publikum. Sie klatschen, sie rufen. Sie verstehen.
+
+\textbf{2:45} Muddy dehnt den Song. Live kann er das tun. Er spielt mit dem Publikum.
+
+\textbf{3:10} Das Ende. Applaus.
+
+\begin{geschichtebox}
+\textbf{Hoochie Coochie Man}
+
+``Hoochie Coochie'' war ein Begriff für einen Zauberer oder Hexer. Jemand mit magischen Kräften. Jemand, den man fürchten sollte.
+
+Muddy singt: Ich bin der Mann mit der Macht. Ich bekomme, was ich will. Die Frauen können nicht widerstehen.
+
+Das ist Prahlerei. Das ist Selbstbewusstsein. Das ist Blues.
+\end{geschichtebox}
+
+\newpage
+
+\section{Baby, Please Don't Go}
+
+\textit{Dauer: 2:59 $\cdot$ Track 3}
+
+Ein Blues-Standard. Aber Muddy macht ihn zu seinem.
+
+\subsection{Der Beginn (0:00 -- 0:30)}
+
+\textbf{0:00} Ein treibender Rhythmus. Schneller als die vorherigen Songs. Die Band groovt.
+
+\textbf{0:12} ``Baby, please don't go!'' Die Stimme ist dringend, fast verzweifelt.
+
+\begin{erinnerungbox}
+Robert Johnson sang von Einsamkeit und Verlust. Still, innerlich.
+
+Muddy schreit. Er fleht. Die Emotion ist nach außen gerichtet. Das ist der Unterschied zwischen Delta und Chicago.
+\end{erinnerungbox}
+
+\subsection{Der Drive (0:30 -- 2:30)}
+
+\textbf{0:45} Pat Hares Gitarre. Laut, aggressiv. Fast Rock'n'Roll.
+
+\textbf{1:15} Die Mundharmonika übernimmt. James Cotton bläst, als ginge es um sein Leben.
+
+\textbf{2:00} Muddy ruft. Das Publikum antwortet. Call and Response, live.
+
+\begin{achteaufbox}
+Das Tempo. Dieser Song ist schnell für Blues. Hier hörst du, warum Chuck Berry, Little Richard und Elvis den Blues nahmen und Rock'n'Roll daraus machten. Die Energie war schon da.
+\end{achteaufbox}
+
+\newpage
+
+\section{Got My Mojo Working}
+
+\textit{Dauer: 5:14 $\cdot$ Track 7}
+
+Der Closer. Der Signature Song. Fünf Minuten pure Energie.
+
+\subsection{Der Beginn (0:00 -- 0:45)}
+
+\textbf{0:00} Sofort erkennbar. Das Riff. Der Beat. ``Got my mojo workin'...''
+
+\textbf{0:15} ``...but it just won't work on you!'' Das Paradox: Er hat die Macht, aber sie funktioniert nicht bei der einen Person, die er will.
+
+\textbf{0:30} Die Band fällt ein. Der Groove ist unaufhaltsam.
+
+\begin{achteaufbox}
+``Mojo'' -- ein Zauber-Amulett in der Hoodoo-Tradition. Ein kleiner Beutel mit magischen Gegenständen. Sollte Glück bringen, besonders bei Frauen.
+
+Muddy singt: Ich habe den Mojo. Aber sie interessiert das nicht.
+\end{achteaufbox}
+
+\subsection{Die Steigerung (0:45 -- 3:00)}
+
+\textbf{1:00} Der Song ist simpel -- zwei Akkorde, ein Riff. Aber die Energie steigt.
+
+\textbf{1:30} Muddy improvisiert. Er redet, er ruft, er spielt mit den Worten.
+
+\textbf{2:00} Das Publikum klatscht mit. Du hörst es auf der Aufnahme. Sie sind dabei.
+
+\textbf{2:30} Solo-Sektion. Gitarre, dann Mundharmonika. Die Band jammert.
+
+\begin{stelldirvor}
+Du bist im Publikum. Der Song geht weiter und weiter. Du klatschst, du bewegst dich, du kannst nicht stillstehen.
+
+Muddy schaut ins Publikum. Er lächelt. Er weiß, dass er sie hat.
+
+Das ist Live-Musik. Das ist Blues. Das ist der Moment.
+\end{stelldirvor}
+
+\subsection{Das Finale (3:00 -- 5:14)}
+
+\textbf{3:30} Muddy treibt die Band. Schneller. Lauter.
+
+\textbf{4:00} Die Menge tobt. Du hörst es. Das ist keine höfliche Applaus -- das ist Ekstase.
+
+\textbf{4:30} Muddy zählt die Band aus. ``One more time!'' Sie spielen den Refrain noch einmal.
+
+\textbf{5:00} Schluss. Applaus. Das Konzert ist vorbei.
+
+\begin{geschichtebox}
+``Got My Mojo Working'' wurde Muddys Erkennungsmelodie. Er spielte den Song bei jedem Konzert bis zu seinem Tod 1983.
+
+Wenn du einen Muddy-Waters-Auftritt in einem Satz zusammenfassen müsstest, wäre es dieser Song.
+\end{geschichtebox}
+
+\newpage
+
+% ============================================
+% TEIL V: DANACH
+% ============================================
+
+\part*{TEIL V\\DANACH}
+\addcontentsline{toc}{part}{Teil V: Danach}
+
+\newpage
+
+\section{Was Newport veränderte}
+
+\subsection{Für Muddy Waters}
+
+Vor Newport war Muddy ein Star in der schwarzen Welt. Nach Newport war er ein Star für alle.
+
+Er spielte in weißen Clubs, auf weißen Festivals, für weiße Plattenkäufer. Seine Karriere hatte ein zweites Leben.
+
+1977 spielte er im Weißen Haus -- für Präsident Jimmy Carter. Der Junge aus Mississippi, der Baumwolle gepflückt hatte, spielte für den Präsidenten.
+
+\subsection{Für den Blues}
+
+Newport zeigte: Blues konnte ein weißes Publikum erreichen. Die Folk-Bewegung adoptierte den Blues. Weiße Musiker lernten von schwarzen Meistern.
+
+Das war gut -- und kompliziert. Es brachte dem Blues neue Hörer, neues Geld, neues Leben. Es brachte auch Fragen über Aneignung, über Ausbeutung, über wer die Musik ``besitzt''.
+
+\subsection{Für Rock'n'Roll}
+
+Die Rolling Stones benannten sich nach Muddys Song ``Rollin' Stone''. Sie coverten ``I Just Want to Make Love to You''. Mick Jagger studierte Muddys Bühnenpräsenz.
+
+Led Zeppelin, Eric Clapton, The Allman Brothers -- alle führen ihre Musik auf den Chicago Blues zurück. Und Muddy war der König des Chicago Blues.
+
+\begin{erinnerungbox}
+Robert Johnson beeinflusste Muddy Waters.
+
+Muddy Waters beeinflusste die Rolling Stones.
+
+Die Rolling Stones beeinflussten... alle.
+
+Das ist die Linie. Vom Mississippi-Delta 1936 zur britischen Invasion 1964. 28 Jahre. Eine direkte Verbindung.
+\end{erinnerungbox}
+
+\newpage
+
+\section{Die letzten Jahre}
+
+Muddy Waters starb am 30. April 1983. Er war 70 Jahre alt.
+
+Er hatte alles gesehen: die Baumwollfelder von Mississippi, die Clubs von Chicago, die Festivals von Newport und Woodstock, das Weiße Haus.
+
+Er hatte den Blues vom Delta nach Chicago gebracht, von schwarz nach weiß, von akustisch zu elektrisch, von den Juke Joints auf die Weltbühne.
+
+Er war der Verbindungsmann. Ohne ihn wäre die Geschichte der populären Musik eine andere.
+
+\begin{geschichtebox}
+\textbf{Muddy Waters' Vermächtnis}
+
+\begin{itemize}
+\item 6 Grammy Awards (3 davon posthum)
+\item Rock and Roll Hall of Fame (1987)
+\item Blues Hall of Fame (1980)
+\item Ein Asteroid trägt seinen Namen (6698 Muddy Waters)
+\item Rolling Stone Magazine: Nr. 17 der ``100 Greatest Artists''
+\end{itemize}
+\end{geschichtebox}
+
+\newpage
+
+\section{Was du als Nächstes hören solltest}
+
+\textbf{Muddy Waters: ``The Best of Muddy Waters''} (1958) -- Die Studio-Aufnahmen. Perfekter Chicago Blues.
+
+\textbf{Muddy Waters: ``Folk Singer''} (1964) -- Muddy kehrt zu akustischem Blues zurück. Intim, ruhig, wunderschön.
+
+\textbf{Howlin' Wolf: ``Moanin' in the Moonlight''} (1959) -- Der andere große Chicago Bluesman. Rauer, wilder als Muddy.
+
+\textbf{B.B. King: ``Live at the Regal''} (1965) -- Das nächste Buch dieser Reihe. Was passiert, wenn der Blues auf die große Bühne geht.
+
+\begin{erinnerungbox}
+\textbf{Die Blues-Trilogie:}
+
+\textbf{Robert Johnson} (1936-37) -- Der Ursprung. Akustisch. Der Mythos.
+
+\textbf{Muddy Waters} (1960) -- Die Transformation. Elektrisch. Chicago.
+
+$\rightarrow$ Du bist hier.
+
+\textbf{B.B. King} (1965) -- Die Krönung. Live. Die perfekte Performance.
+\end{erinnerungbox}
+
+\newpage
+
+% ============================================
+% FÜR JEMANDEN AUS DER ZUKUNFT
+% ============================================
+
+\section*{Für jemanden aus der Zukunft}
+\addcontentsline{toc}{section}{Für jemanden aus der Zukunft}
+
+Du hörst dieses Album mehr als 60 Jahre nachdem es aufgenommen wurde. Muddy Waters ist seit über 40 Jahren tot. Aber was er in Newport begann, lebt weiter.
+
+\subsection*{Die Brücke}
+
+Muddy Waters war eine Brücke. Er verband zwei Welten: den akustischen Delta Blues von Robert Johnson mit dem elektrischen Rock'n'Roll der Zukunft.
+
+Ohne diese Brücke hätte die Musikgeschichte anders ausgesehen. Die Rolling Stones hätten ihren Namen woanders gefunden -- oder nie gegründet. Eric Clapton hätte vielleicht Jazz gespielt. Led Zeppelin wäre undenkbar.
+
+\subsection*{Die British Invasion -- ironische Rückkehr}
+
+Etwas Seltsames passierte in den 1960ern: Weiße englische Teenager entdeckten den amerikanischen Blues. Sie hörten Muddy Waters, Howlin' Wolf, B.B. King. Sie gründeten Bands.
+
+\textbf{The Rolling Stones} benannten sich nach Muddys Song ``Rollin' Stone''. Sie spielten seine Songs, kopierten seinen Stil, verehrten ihn.
+
+\textbf{The Yardbirds} -- mit Eric Clapton, Jeff Beck, Jimmy Page -- spielten Chicago Blues in Londoner Clubs.
+
+\textbf{Fleetwood Mac} (die frühe Version, mit Peter Green) war eine Blues-Band.
+
+Diese englischen Bands brachten den Blues zurück nach Amerika. Weiße amerikanische Teenager, die den schwarzen Blues ihrer eigenen Heimat ignoriert hatten, entdeckten ihn durch britische Interpreten.
+
+\begin{stelldirvor}
+Stell dir vor: Du erfindest etwas. Niemand in deiner Heimat interessiert sich dafür. Dann kommen Fremde aus einem anderen Land, kopieren deine Erfindung, werden damit berühmt -- und plötzlich interessieren sich die Leute zu Hause auch.
+
+So ging es dem Blues. Muddy Waters musste nach England fahren, um in Amerika wiederentdeckt zu werden.
+\end{stelldirvor}
+
+\subsection*{Der Einfluss auf moderne Musik}
+
+Wenn du heute Rockmusik hörst -- von den Arctic Monkeys bis zu Jack White -- hörst du den Geist von Muddy Waters.
+
+Der elektrische Gitarrensound? Muddy hat ihn miterfunden.
+
+Der Groove, der zum Tanzen einlädt? Chicago Blues.
+
+Die Energie einer Live-Band? Newport 1960 war ein Vorbild.
+
+\subsection*{Was bleibt}
+
+In 50 Jahren wird man Muddy Waters noch hören. Nicht als Museumsstück -- als lebendige Musik. Weil guter Blues nicht altert. Er wartet nur auf neue Ohren, neue Herzen, neue Tanzbeine.
+
+\newpage
+
+% ============================================
+% DIE UNSICHTBAREN HELDEN
+% ============================================
+
+\section*{Die unsichtbaren Helden}
+\addcontentsline{toc}{section}{Die unsichtbaren Helden}
+
+Muddy Waters war der Star. Aber hinter ihm standen Menschen, ohne die der Chicago Blues nie geworden wäre, was er war.
+
+\subsection*{Leonard und Phil Chess -- Die Label-Gründer}
+
+Zwei polnische jüdische Einwanderer, die in den 1920ern nach Chicago kamen. Sie eröffneten Bars, hörten den Blues, verstanden sein Potenzial.
+
+1947 gründeten sie Chess Records. Es wurde das wichtigste Blues-Label der Geschichte.
+
+Die Chess-Brüder waren keine Musiker. Aber sie hatten Ohren. Sie erkannten Talent, als sie es hörten. Muddy Waters, Howlin' Wolf, Chuck Berry, Etta James -- sie alle fanden bei Chess ein Zuhause.
+
+\begin{achteaufbox}
+Leonard Chess saß oft bei den Aufnahmen. Er hörte zu, gab Feedback, trieb die Musiker an. ``Noch einmal'', sagte er. ``Diesmal mit mehr Feuer.''
+
+Er war kein Musiker. Aber er wusste, wann eine Aufnahme fertig war.
+\end{achteaufbox}
+
+\subsection*{Willie Dixon -- Der Songwriter}
+
+Willie Dixon war Bassist, Produzent und vor allem: Songwriter. Er schrieb viele der größten Blues-Hits, darunter ``Hoochie Coochie Man'', ``I Just Want to Make Love to You'', ``Spoonful''.
+
+Muddy spielte die Songs. Willie schrieb sie. Zusammen schufen sie den Sound von Chicago Blues.
+
+Dixon war auch das organisatorische Genie hinter Chess. Er buchte Studios, koordinierte Sessions, hielt den Laden zusammen.
+
+\subsection*{Little Walter -- Das Mundharmonika-Genie}
+
+Little Walter Jacobs revolutionierte die Mundharmonika. Er spielte sie durch ein Mikrofon, verstärkt, verzerrt. Der Klang war neu, aggressiv, modern.
+
+Er spielte auf Muddys frühen Hits. Später hatte er eine eigene Karriere. Aber sein Sound -- diese heulende, schreiende Harp -- wurde zum Markenzeichen des Chicago Blues.
+
+\subsection*{Die Newport-Organisatoren}
+
+George Wein gründete das Newport Folk Festival. Er lud Muddy Waters ein -- ein Risiko für ein Folk-Festival.
+
+Diese Einladung veränderte alles. Sie brachte den elektrischen Blues zu einem weißen Publikum. Sie öffnete Türen, die jahrelang verschlossen gewesen waren.
+
+\begin{erinnerung}
+\textbf{Die Kette:} Die Chess-Brüder gaben Muddy eine Plattform. Willie Dixon gab ihm Songs. Little Walter gab ihm einen Sound. George Wein gab ihm ein Publikum.
+
+Ohne jeden dieser Menschen wäre Muddy Waters nicht geworden, was er wurde. Genie braucht Unterstützung.
+\end{erinnerung}
+
+\newpage
+
+% ============================================
+% EMPFOHLENE VERSIONEN
+% ============================================
+
+\section*{Empfohlene Versionen}
+\addcontentsline{toc}{section}{Empfohlene Versionen}
+
+Es gibt verschiedene Ausgaben dieses Albums. Welche sollst du hören?
+
+\subsection*{Die Original-LP (1960)}
+
+\textbf{Titel:} Muddy Waters at Newport 1960\\
+\textbf{Label:} Chess Records\\
+\textbf{Tracks:} 7 Songs, ca. 25 Minuten
+
+Die ursprüngliche Veröffentlichung. Kurz, kompakt, kraftvoll. Das ist die Version, die Geschichte schrieb.
+
+\textbf{Vorteil:} Historisch korrekt. So hörten es die Menschen 1960.\\
+\textbf{Nachteil:} Kurz. Es gibt mehr Material von diesem Abend.
+
+\subsection*{Die erweiterte CD (1990er)}
+
+Spätere CD-Veröffentlichungen enthalten zusätzliche Tracks vom selben Konzert. Mehr Musik, mehr Einblick in den kompletten Abend.
+
+\textbf{Vorteil:} Mehr Muddy.\\
+\textbf{Nachteil:} Die Auswahl der Original-LP hatte Gründe. Manchmal ist weniger mehr.
+
+\subsection*{Empfehlung}
+
+\begin{stelldirvor}
+\textbf{Für das erste Hören:} Die Original-Tracklist (7 Songs). Hör sie als Einheit, von Anfang bis Ende.
+
+\textbf{Für spätere Hörsessions:} Die erweiterte Version. Entdecke die Bonus-Tracks.
+
+\textbf{Streaming:} Achte darauf, welche Version du streamst. Die meisten Streaming-Dienste bieten die erweiterte Version an -- aber oft ohne klare Kennzeichnung.
+\end{stelldirvor}
+
+\subsection*{Klangqualität}
+
+Die Aufnahme ist live, 1960, mit mobiler Technik. Erwarte keine audiophile Perfektion.
+
+Was du stattdessen bekommst: Echtheit. Du hörst den Raum, das Publikum, den Moment. Das ist wertvoller als kristallklarer Sound.
+
+\newpage
+
+\section*{Glossar}
+\addcontentsline{toc}{section}{Glossar}
+
+\textbf{Chicago Blues} -- Elektrische Form des Blues, entstanden in Chicago ab den 1940ern. Gekennzeichnet durch verstärkte Instrumente, Bandformat und urbanen Sound.
+
+\textbf{Chess Records} -- Legendäres Blues-Label in Chicago (1950-1975). Heimat von Muddy Waters, Howlin' Wolf, Chuck Berry u.a.
+
+\textbf{Folk Revival} -- Bewegung der späten 1950er/frühen 1960er. Junge, meist weiße Amerikaner entdeckten traditionelle Musik.
+
+\textbf{Große Migration} -- Wanderung von ca. 6 Millionen Schwarzen aus dem Süden in den Norden der USA (1910-1970).
+
+\textbf{Mojo} -- Zauber-Amulett in der Hoodoo-Tradition. Symbolisch für magische/sexuelle Kraft.
+
+\textbf{Stop-Time} -- Rhythmische Technik, bei der die Band pausiert, während der Sänger weitermacht.
+
+\textbf{Verstärkte Mundharmonika} -- Die Harp wird direkt ins Mikrofon gespielt, was einen verzerrten, durchdringenden Ton erzeugt.
+
+\newpage
+
+\section*{Zeitleiste}
+\addcontentsline{toc}{section}{Zeitleiste}
+
+\begin{tabular}{ll}
+\toprule
+\textbf{Datum} & \textbf{Ereignis} \\
+\midrule
+4. April 1913 & McKinley Morganfield (Muddy Waters) wird geboren \\
+1941 & Alan Lomax nimmt Muddy für Library of Congress auf \\
+1943 & Muddy zieht nach Chicago \\
+1944 & Erste elektrische Gitarre \\
+1948 & Erster Hit: ``I Can't Be Satisfied'' \\
+1950 & ``Rollin' Stone'' \\
+1954 & ``Hoochie Coochie Man'' \\
+1958 & ``Got My Mojo Working'' \\
+\textbf{1. Juli 1960} & \textbf{Newport Folk Festival -- dieses Album} \\
+1964 & ``Folk Singer'' -- akustisches Album \\
+1972 & London Sessions mit Rock-Musikern \\
+1977 & Spielt im Weißen Haus \\
+30. April 1983 & Stirbt in Westmont, Illinois \\
+\bottomrule
+\end{tabular}
+
+\newpage
+
+\section*{Hörvorschläge}
+\addcontentsline{toc}{section}{Hörvorschläge}
+
+Wenn dir \textit{At Newport 1960} gefallen hat:
+
+\textbf{Mehr von Muddy Waters:}
+\begin{itemize}
+    \item \textbf{The Best of Muddy Waters (1958)} --- Die Chess-Hits.
+    \item \textbf{Folk Singer (1964)} --- Akustisch, intim, zurück zu den Wurzeln.
+    \item \textbf{Hard Again (1977)} --- Comeback, produziert von Johnny Winter.
+    \item \textbf{Muddy ``Mississippi'' Waters Live (1979)} --- Späte Live-Aufnahme.
+\end{itemize}
+
+\textbf{Chicago Blues:}
+\begin{itemize}
+    \item \textbf{Howlin' Wolf: Moanin' in the Moonlight (1959)} --- Muddys großer Rivale.
+    \item \textbf{Little Walter: Best Of (1958)} --- Der beste Harp-Spieler aller Zeiten.
+    \item \textbf{Buddy Guy: A Man and the Blues (1968)} --- Die nächste Generation.
+    \item \textbf{Otis Rush: Mourning in the Morning (1969)} --- West Side Blues.
+\end{itemize}
+
+\textbf{Die Verbindung zum Rock:}
+\begin{itemize}
+    \item \textbf{The Rolling Stones: The Rolling Stones (1964)} --- Benannt nach Muddys Song.
+    \item \textbf{Eric Clapton: From the Cradle (1994)} --- Blues-Tribute.
+\end{itemize}
+
+\newpage
+
+% ============================================
+% QUELLEN UND LITERATUR
+% ============================================
+
+\section*{Quellen und Literatur}
+\addcontentsline{toc}{section}{Quellen und Literatur}
+
+\textbf{Bücher:}
+\begin{itemize}[leftmargin=2em]
+\item Robert Gordon: \textit{Can't Be Satisfied: The Life and Times of Muddy Waters}. Little, Brown, 2002.\\
+{\small Die definitive Biografie. Gordon verbrachte Jahre mit Recherche und Interviews. Unverzichtbar.}
+
+\item Sandra B. Tooze: \textit{Muddy Waters: The Mojo Man}. ECW Press, 1997.\\
+{\small Fokus auf die Musik und die Aufnahmen. Detaillierte Diskografie.}
+
+\item Francis Davis: \textit{The History of the Blues}. Hyperion, 1995.\\
+{\small Breiter Überblick über die Blues-Geschichte mit wichtigem Kapitel über Chicago Blues.}
+
+\item Mike Rowe: \textit{Chicago Blues: The City and the Music}. Da Capo Press, 1975.\\
+{\small Klassiker über die Chicago-Szene. Interviews mit vielen Zeitzeugen.}
+
+\item Nadine Cohodas: \textit{Spinning Blues into Gold: The Chess Brothers and the Legendary Chess Records}. St. Martin's Press, 2000.\\
+{\small Die Geschichte des Labels, das Muddy Waters groß machte.}
+\end{itemize}
+
+\textbf{Dokumentarfilme:}
+\begin{itemize}[leftmargin=2em]
+\item \textit{Muddy Waters: Can't Be Satisfied} (2003, Regie: Morgan Neville)\\
+{\small Umfassende Dokumentation für die ``American Masters''-Serie. Interviews, Archivmaterial, Konzertaufnahmen.}
+
+\item \textit{The Blues} (2003, Regie: Martin Scorsese u.a.)\\
+{\small Siebenteilige Dokumentarserie. Episode ``The Road to Memphis'' ist besonders relevant.}
+
+\item \textit{Festival!} (1967, Regie: Murray Lerner)\\
+{\small Dokumentation über das Newport Folk Festival 1963-1966. Zeigt die Atmosphäre, die Muddy 1960 erlebte.}
+\end{itemize}
+
+\textbf{Online-Ressourcen:}
+\begin{itemize}[leftmargin=2em]
+\item \textbf{Chess Records Legacy} -- Offizielle Seite des Labels mit Diskografie und Geschichte.
+
+\item \textbf{Chicago Blues Archive} (University of Chicago) -- Fotos, Dokumente, Oral-History-Interviews.
+
+\item \textbf{Alan Lomax Archive} (loc.gov) -- Die frühen Field Recordings von Muddy Waters, 1941.
+\end{itemize}
+
+\newpage
+
+\section*{Bildnachweis}
+\addcontentsline{toc}{section}{Bildnachweis}
+
+\textit{Dieses Buch verwendet Platzhalter für historische Fotografien. Für die endgültige Version werden gemeinfreie Bilder aus folgenden Quellen verwendet:}
+
+\textbf{Library of Congress:}
+\begin{itemize}
+\item Farm Security Administration Collection -- Chicago South Side, 1940er
+\item Alan Lomax Collection -- Mississippi Delta, frühe 1940er
+\end{itemize}
+
+\textbf{National Archives:}
+\begin{itemize}
+\item Bürgerrechtsbewegung, Sit-Ins, 1960
+\end{itemize}
+
+\textbf{Wikimedia Commons:}
+\begin{itemize}
+\item Newport Folk Festival, historische Aufnahmen
+\item Chess Records Studio
+\end{itemize}
+
+\vfill
+
+\begin{center}
+\rule{0.4\textwidth}{0.4pt}
+
+\vspace{1em}
+
+Für meine Kinder mit {\color{chicagoblue}\heartsuit}
+
+\vspace{0.5cm}
+
+{\small Dieses Buch ist ein Geschenk\\
+und darf und soll weitergereicht werden.}
+
+\vspace{1em}
+
+\textit{``The blues had a baby and they named it rock and roll.''}\\[0.3em]
+{\small--- Muddy Waters}
+
+\vspace{2em}
+
+\textbf{Blues-Trilogie: Buch 2 von 3}
+
+\vspace{0.5em}
+
+{\small Weiter mit B.B. King (1964)}
+\end{center}
+
+\end{document}

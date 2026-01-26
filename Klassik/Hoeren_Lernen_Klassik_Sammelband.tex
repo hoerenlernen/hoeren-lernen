@@ -1,0 +1,577 @@
+%!TEX program = xelatex
+\documentclass[11pt,a4paper,openany]{book}
+
+% =============================================================================
+% PAKETE
+% =============================================================================
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\usepackage{parskip}
+\usepackage{enumitem}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage{tabularx}
+\usepackage{booktabs}
+\usepackage{wrapfig}
+\usepackage{caption}
+\usepackage{float}
+\usepackage{tocloft}
+\usepackage{verse}
+
+% =============================================================================
+% SCHRIFTEN (Klassik: elegant, zeitlos)
+% =============================================================================
+\setmainfont{Palatino}
+\setsansfont{Optima}
+
+% =============================================================================
+% SEITENGEOMETRIE
+% =============================================================================
+\geometry{
+    a4paper,
+    left=2.5cm,
+    right=2.5cm,
+    top=2.5cm,
+    bottom=2.5cm
+}
+
+% =============================================================================
+% FARBEN
+% =============================================================================
+% Sammelband-Hauptfarben
+\definecolor{klassikblau}{HTML}{1B365D}
+\definecolor{klassikgold}{HTML}{B8860B}
+\definecolor{klassikrot}{HTML}{8B0000}
+\definecolor{hellblau}{HTML}{E8F1F8}
+\definecolor{hellgold}{HTML}{FFF8DC}
+\definecolor{darkgray}{HTML}{333333}
+\definecolor{mediumgray}{HTML}{666666}
+\definecolor{softgray}{HTML}{f5f5f5}
+
+% Bach-spezifische Farben
+\definecolor{bachgold}{HTML}{8B6914}
+\definecolor{bachbrown}{HTML}{5C4033}
+\definecolor{bachcream}{HTML}{F5F0E6}
+
+% Mozart/Haydn-spezifische Farben
+\definecolor{mozartblau}{HTML}{1E3A5F}
+\definecolor{haydngold}{HTML}{C9A227}
+\definecolor{wienrot}{HTML}{8B2942}
+
+% Beethoven-spezifische Farben
+\definecolor{beethovenrot}{HTML}{8B0000}
+\definecolor{beethovengold}{HTML}{DAA520}
+\definecolor{warmbraun}{HTML}{5D4037}
+
+% =============================================================================
+% TITEL-FORMATIERUNG
+% =============================================================================
+\titleformat{\part}[display]
+    {\centering\Huge\bfseries\sffamily\color{klassikblau}}
+    {\partname\ \thepart}{20pt}{\Huge}
+
+\titleformat{\chapter}[display]
+    {\Huge\bfseries\sffamily\color{klassikblau}}
+    {\chaptertitlename\ \thechapter}{20pt}{\Huge}
+
+\titleformat{\section}
+    {\Large\bfseries\sffamily\color{klassikblau}}
+    {\thesection}{1em}{}
+
+\titleformat{\subsection}
+    {\large\bfseries\sffamily\color{klassikgold}}
+    {\thesubsection}{1em}{}
+
+\titleformat{\subsubsection}
+    {\normalsize\bfseries\sffamily\color{klassikrot}}
+    {\thesubsubsection}{1em}{}
+
+% =============================================================================
+% HYPERLINKS
+% =============================================================================
+\hypersetup{
+    colorlinks=true,
+    linkcolor=klassikblau,
+    urlcolor=klassikgold
+}
+
+% =============================================================================
+% KOPF/FUSSZEILE
+% =============================================================================
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[LE,RO]{\small\sffamily\color{mediumgray}\thepage}
+\fancyhead[RE]{\small\sffamily\color{mediumgray}Hören Lernen -- Klassik}
+\fancyhead[LO]{\small\sffamily\color{mediumgray}\leftmark}
+\renewcommand{\headrulewidth}{0.4pt}
+
+% =============================================================================
+% INHALTSVERZEICHNIS
+% =============================================================================
+\renewcommand{\cftpartfont}{\bfseries\sffamily\color{klassikblau}}
+\renewcommand{\cftchapfont}{\sffamily\color{klassikblau}}
+\renewcommand{\cftsecfont}{\color{darkgray}}
+
+% =============================================================================
+% CUSTOM COMMANDS -- ALLGEMEIN
+% =============================================================================
+
+% Timecode für Hörhinweise
+\newcommand{\timecode}[1]{%
+    \vspace{0.5em}
+    {\sffamily\bfseries\color{klassikgold}#1}
+    \vspace{0.2em}
+}
+
+% Listening Note
+\newcommand{\note}[1]{%
+    \par\hspace{1em}{\small\color{mediumgray}#1}
+}
+
+% Achte auf
+\newcommand{\achteauf}[1]{%
+    \vspace{0.5em}
+    \noindent\fcolorbox{klassikrot}{softgray}{%
+        \parbox{0.93\textwidth}{%
+            \small\color{darkgray}
+            \textbf{ACHTE AUF:} #1
+        }%
+    }
+    \vspace{0.5em}
+}
+
+% Info-Box (allgemein)
+\newcommand{\geschmark}[1]{%
+    \vspace{0.5em}
+    \noindent\fcolorbox{klassikgold}{hellgold}{%
+        \parbox{0.93\textwidth}{%
+            \small\color{darkgray}
+            #1
+        }%
+    }
+    \vspace{0.5em}
+}
+
+% Stell dir vor (Analogien)
+\newcommand{\stelldirvor}[1]{%
+    \vspace{0.5em}
+    \noindent\fcolorbox{klassikblau}{softgray}{%
+        \parbox{0.93\textwidth}{%
+            \small\color{darkgray}
+            \textbf{Stell dir vor:} #1
+        }%
+    }
+    \vspace{0.5em}
+}
+
+% Instrument erklärt
+\newcommand{\instrument}[3]{%
+    \vspace{0.5em}
+    \par{\sffamily\bfseries\color{klassikblau}#1} {\small\color{mediumgray}-- #2}
+    \par\hspace{1em}{\small\color{darkgray}#3}
+    \vspace{0.3em}
+}
+
+% Person-Profil
+\newcommand{\person}[3]{%
+    \vspace{0.5em}
+    \par{\sffamily\bfseries\color{klassikblau}#1} {\small\color{mediumgray}-- #2}
+    \par\hspace{1em}{\small\color{darkgray}#3}
+    \vspace{0.3em}
+}
+
+% Zitat
+\newcommand{\zitat}[2]{%
+    \begin{center}
+    \textit{``#1''}\\[0.3em]
+    {\small-- #2}
+    \end{center}
+}
+
+% =============================================================================
+% CUSTOM COMMANDS -- BACH-SPEZIFISCH
+% =============================================================================
+
+% Variation (für Bach)
+\newcommand{\variation}[2]{%
+    \vspace{0.5em}
+    {\sffamily\bfseries\color{bachgold}Variation #1} {\small\color{mediumgray}| #2}
+    \vspace{0.2em}
+}
+
+% Kanon-Markierung (für Bach)
+\newcommand{\kanon}[1]{%
+    {\sffamily\small\color{bachbrown}[KANON #1]}
+}
+
+% Vergleich Gould (für Bach)
+\newcommand{\vergleich}[2]{%
+    \vspace{0.3em}
+    \par\hspace{1em}{\small\sffamily\color{bachgold}\textbf{Gould 1955:} #1}
+    \par\hspace{1em}{\small\sffamily\color{mediumgray}\textbf{Gould 1981:} #2}
+    \vspace{0.2em}
+}
+
+% Verbindung zu Bach/Goldberg (für spätere Teile)
+\newcommand{\bachbox}[1]{%
+    \vspace{0.5em}
+    \noindent\fcolorbox{bachgold}{bachcream}{%
+        \parbox{0.93\textwidth}{%
+            \small\color{bachbrown}
+            \textbf{Erinnerst du dich an die Goldberg-Variationen?} #1
+        }%
+    }
+    \vspace{0.5em}
+}
+
+% =============================================================================
+% CUSTOM COMMANDS -- MOZART/HAYDN-SPEZIFISCH
+% =============================================================================
+
+% Verbindung zu Wien (für Mozart/Haydn)
+\newcommand{\wienbox}[1]{%
+    \vspace{0.5em}
+    \noindent\fcolorbox{mozartblau}{softgray}{%
+        \parbox{0.93\textwidth}{%
+            \small\color{mozartblau}
+            \textbf{Wien, 1780er Jahre:} #1
+        }%
+    }
+    \vspace{0.5em}
+}
+
+% =============================================================================
+% CUSTOM COMMANDS -- BEETHOVEN-SPEZIFISCH
+% =============================================================================
+
+% Vergleichsbox für Dirigenten (Beethoven)
+\newcommand{\vergleichbox}[2]{%
+    \vspace{0.5em}
+    \noindent\fcolorbox{beethovenrot}{softgray}{%
+        \parbox{0.93\textwidth}{%
+            \small
+            \textbf{\color{beethovenrot}Furtwängler (1951):} #1\\[0.3em]
+            \textbf{\color{warmbraun}Karajan (1977):} #2
+        }%
+    }
+    \vspace{0.5em}
+}
+
+% Vorausblick auf Beethoven (für frühere Teile)
+\newcommand{\beethovenbox}[1]{%
+    \vspace{0.5em}
+    \noindent\fcolorbox{beethovenrot}{softgray}{%
+        \parbox{0.93\textwidth}{%
+            \small\color{beethovenrot}
+            \textbf{Vorausblick auf Beethovens Neunte:} #1
+        }%
+    }
+    \vspace{0.5em}
+}
+
+% =============================================================================
+% CUSTOM COMMANDS -- BILDER
+% =============================================================================
+
+% Bild-Platzhalter
+\newcommand{\bildplatzhalter}[3]{%
+    \vspace{0.5em}
+    \begin{center}
+    \fbox{\parbox{0.8\textwidth}{%
+        \centering\small\color{mediumgray}
+        \vspace{2em}
+        [BILD: #2]\\[0.5em]
+        {\footnotesize #3}
+        \vspace{2em}
+    }}
+    \end{center}
+    \vspace{0.5em}
+}
+
+% Echtes Bild
+\newcommand{\bild}[3]{%
+    \vspace{0.5em}
+    \begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{#1}
+    \caption*{\small #2\\{\footnotesize #3}}
+    \end{figure}
+    \vspace{0.5em}
+}
+
+% Graphicspath für Bilder
+\graphicspath{{/Users/gr/tmp/images/}}
+
+% =============================================================================
+% CUSTOM COMMANDS -- TEIL-ÜBERSCHRIFTEN
+% =============================================================================
+
+% Teil-Überschrift (für Einzelbuch-Stil)
+\newcommand{\teil}[2]{%
+    \newpage
+    \thispagestyle{empty}
+    \vspace*{5cm}
+    \begin{center}
+    {\huge\sffamily\color{warmbraun}TEIL #1}\\[1cm]
+    {\Large\sffamily\color{klassikblau}#2}\\[0.5cm]
+    {\color{klassikgold}\rule{6cm}{0.5pt}}
+    \end{center}
+    \newpage
+}
+
+% =============================================================================
+% DOKUMENT
+% =============================================================================
+\begin{document}
+
+% =============================================================================
+% EINFÜHRUNG (aus externer Datei)
+% =============================================================================
+\input{Klassik_Einfuehrung.tex}
+
+% =============================================================================
+% TEIL I: BACH -- GOLDBERG-VARIATIONEN
+% =============================================================================
+\part{Johann Sebastian Bach\\Goldberg-Variationen\\BWV 988 (1741)}
+
+\input{Bach_Goldberg_Content.tex}
+
+% =============================================================================
+% TEIL II: MOZART & HAYDN -- DIE WIENER KLASSIK
+% =============================================================================
+\part{Mozart \& Haydn\\Die Wiener Klassik\\Zwei Genies, eine Stadt (1781--1795)}
+
+\input{Mozart_Haydn_Content.tex}
+
+% =============================================================================
+% TEIL III: BEETHOVEN -- NEUNTE SYMPHONIE
+% =============================================================================
+\part{Ludwig van Beethoven\\Sinfonie Nr. 9 d-Moll\\op. 125 (1824)}
+
+\input{Beethoven_Neunte_Content.tex}
+
+% =============================================================================
+% ABSCHLUSS
+% =============================================================================
+\chapter*{Was du gehört hast}
+\addcontentsline{toc}{chapter}{Was du gehört hast}
+
+Du hast jetzt drei Werke gehört:
+
+\geschmark{
+\textbf{Johann Sebastian Bach: Goldberg-Variationen (1741)}
+
+Die Ordnung. Ein Thema, 30 Variationen, absolute Perfektion. Mathematik wird Musik. Musik wird Gebet.
+}
+
+\geschmark{
+\textbf{Mozart \& Haydn: Die Wiener Klassik (1781--1795)}
+
+Die Schönheit. Zwei Genies, die sich gegenseitig inspirieren. Klarheit, Eleganz, Perfektion der Form.
+}
+
+\geschmark{
+\textbf{Ludwig van Beethoven: Sinfonie Nr. 9 (1824)}
+
+Die Freiheit. Beethoven nimmt alles und sprengt es. ``Alle Menschen werden Brüder.''
+}
+
+\section*{Was sie verbindet}
+
+Bach beeinflusste Mozart -- Mozart studierte Bach und sagte: ``Das ist endlich etwas!'' Mozart beeinflusste Beethoven -- der junge Beethoven reiste nach Wien, um bei Mozart zu studieren. Beethoven verehrte Bach sein Leben lang.
+
+Diese drei Werke sind eine direkte Linie. Von der Ordnung zur Schönheit zur Freiheit.
+
+83 Jahre Musikgeschichte. Drei Meisterwerke. Eine Reise.
+
+\section*{Was du jetzt hören kannst}
+
+\textbf{Wenn dir Bach gefallen hat:}\\
+Das Wohltemperierte Klavier, Die Kunst der Fuge, Die Matthäus-Passion, Die Brandenburgischen Konzerte
+
+\textbf{Wenn dir Mozart/Haydn gefallen hat:}\\
+Mozarts Requiem, Haydns ``Schöpfung'', Mozarts Don Giovanni, Die späten Streichquartette beider Komponisten
+
+\textbf{Wenn dir Beethoven gefallen hat:}\\
+Die Fünfte Symphonie, Die späten Klaviersonaten, Das Violinkonzert, Die Missa Solemnis
+
+\textbf{Und dann:}\\
+Schubert, Brahms, Mahler, Bruckner -- die Erben. Die Tradition lebt.
+
+\vspace{2cm}
+
+\begin{center}
+{\color{klassikgold}\rule{6cm}{0.5pt}}
+
+\vspace{1cm}
+
+\textit{``Musik ist höhere Offenbarung als alle Weisheit und Philosophie.''}
+
+-- Ludwig van Beethoven
+
+\vspace{1cm}
+
+{\color{klassikgold}\rule{6cm}{0.5pt}}
+\end{center}
+
+\vspace{1cm}
+
+Jetzt ist sie auch deine Offenbarung.
+
+% =============================================================================
+% ANHANG
+% =============================================================================
+\appendix
+
+\chapter{Glossar}
+
+\textbf{Adagio} -- Langsames Tempo. ``Langsam'' im Italienischen.
+
+\textbf{Allegro} -- Schnelles Tempo. ``Fröhlich'' im Italienischen.
+
+\textbf{Aria} -- Ein gesungenes oder instrumentales Stück mit einer klaren Melodie. Bei Bach: das Thema der Goldberg-Variationen.
+
+\textbf{Coda} -- Der Schlussteil eines Stücks oder Satzes. Wörtlich: ``Schwanz''.
+
+\textbf{Crescendo} -- Lauter werden. Das Gegenteil: Decrescendo.
+
+\textbf{Durchführung} -- Der mittlere Teil der Sonatenform, in dem Themen entwickelt und variiert werden.
+
+\textbf{Exposition} -- Der erste Teil der Sonatenform, in dem die Themen vorgestellt werden.
+
+\textbf{Fortissimo (ff)} -- Sehr laut. Das Gegenteil: Pianissimo (pp).
+
+\textbf{Fuge} -- Eine kontrapunktische Form, bei der ein Thema nacheinander in verschiedenen Stimmen eintritt.
+
+\textbf{Kanon} -- Eine Form, bei der eine Melodie zeitversetzt von einer zweiten Stimme imitiert wird.
+
+\textbf{Kontrapunkt} -- Die Kunst, mehrere unabhängige Melodien gleichzeitig zu führen.
+
+\textbf{Moll} -- Eine Tonart mit ``traurigem'' Charakter. Das Gegenteil: Dur.
+
+\textbf{Reprise} -- Der dritte Teil der Sonatenform, in dem die Themen wiederkehren.
+
+\textbf{Rezitativ} -- Eine sprechende Gesangspassage, oft vor einer Arie.
+
+\textbf{Scherzo} -- Ein schneller Satz, oft der dritte in einer Symphonie. Wörtlich: ``Scherz''.
+
+\textbf{Sinfonie/Symphonie} -- Ein mehrsätziges Orchesterwerk.
+
+\textbf{Sonatenform} -- Die wichtigste Form der klassischen Instrumentalmusik: Exposition -- Durchführung -- Reprise.
+
+\textbf{Tutti} -- Alle spielen zusammen.
+
+\textbf{Variation} -- Die Verwandlung eines Themas unter Beibehaltung seiner Grundstruktur.
+
+\chapter{Bildnachweis}
+
+Alle verwendeten Bilder sind gemeinfrei (Public Domain):
+
+\textbf{Porträts:}
+\begin{itemize}[leftmargin=2em]
+\item Johann Sebastian Bach, 1748, Gemälde von Elias Gottlob Haußmann -- Stadtgeschichtliches Museum Leipzig, gemeinfrei
+\item Wolfgang Amadeus Mozart, ca. 1780, Gemälde von Johann Nepomuk della Croce -- gemeinfrei
+\item Wolfgang Amadeus Mozart als Kind, ca. 1763 -- gemeinfrei
+\item Joseph Haydn, 1792, Gemälde von Thomas Hardy -- Royal College of Music, London, gemeinfrei
+\item Ludwig van Beethoven, 1820, Gemälde von Joseph Karl Stieler -- Beethoven-Haus Bonn, gemeinfrei
+\item Ludwig van Beethoven, 1803, Miniatur von Christian Hornemann -- Wien Museum, gemeinfrei
+\end{itemize}
+
+\textbf{Historische Dokumente:}
+\begin{itemize}[leftmargin=2em]
+\item Heiligenstädter Testament, 1802 -- Faksimile, Staats- und Universitätsbibliothek Hamburg, gemeinfrei
+\item Originalmanuskript der Goldberg-Variationen -- Bach-Archiv Leipzig, gemeinfrei
+\end{itemize}
+
+\textbf{Orte:}
+\begin{itemize}[leftmargin=2em]
+\item Wiener Kongress 1815, Stich nach Jean-Baptiste Isabey -- gemeinfrei
+\item Thomaskirche Leipzig, historische Ansicht -- gemeinfrei
+\item Kärntnertortheater Wien, Stich ca. 1830 -- gemeinfrei
+\end{itemize}
+
+\chapter{Empfohlene Aufnahmen -- Übersicht}
+
+\section*{Bach: Goldberg-Variationen BWV 988}
+
+\textbf{Klavier:}
+\begin{itemize}[leftmargin=2em]
+\item Glenn Gould (1955, Columbia) -- Jung, elektrisierend
+\item Glenn Gould (1981, CBS) -- Weise, meditativ
+\item Murray Perahia (2000, Sony) -- Ausgewogen, schön
+\item András Schiff (2001, ECM) -- Klar, strukturiert
+\end{itemize}
+
+\textbf{Cembalo:}
+\begin{itemize}[leftmargin=2em]
+\item Gustav Leonhardt (1965, DHM) -- Historisch, authentisch
+\item Pierre Hantaï (1992, Opus 111) -- Lebendig, farbenreich
+\end{itemize}
+
+\section*{Mozart: Symphonie Nr. 41 ``Jupiter'' KV 551}
+
+\begin{itemize}[leftmargin=2em]
+\item Nikolaus Harnoncourt / Concentus Musicus Wien (Teldec) -- Historisch informiert
+\item Karl Böhm / Wiener Philharmoniker (DG) -- Klassisch elegant
+\item John Eliot Gardiner / English Baroque Soloists (Philips) -- Auf Originalinstrumenten
+\item Bruno Walter / Columbia Symphony (Sony) -- Wärme und Tiefe
+\end{itemize}
+
+\section*{Haydn: Symphonie Nr. 104 ``London''}
+
+\begin{itemize}[leftmargin=2em]
+\item Antal Doráti / Philharmonia Hungarica (Decca) -- Die Gesamtaufnahme
+\item Thomas Fey / Heidelberger Sinfoniker (Hänssler) -- Modern, frisch
+\item Nikolaus Harnoncourt / Concentus Musicus Wien (Warner) -- Historisch
+\end{itemize}
+
+\section*{Beethoven: Symphonie Nr. 9 d-Moll op. 125}
+
+\begin{itemize}[leftmargin=2em]
+\item Wilhelm Furtwängler / Bayreuth 1951 (EMI) -- Legendär, erschütternd
+\item Herbert von Karajan / Berliner Philharmoniker 1977 (DG) -- Perfekt, monumental
+\item Carlos Kleiber / Wiener Philharmoniker 1996 (Orfeo) -- Elektrisch, live
+\item John Eliot Gardiner / ORR 1992 (Archiv) -- Historisch, schnell
+\item Leonard Bernstein / Berlin 1989 (DG) -- Mauerfall, historisches Dokument
+\end{itemize}
+
+% =============================================================================
+% SCHLUSS
+% =============================================================================
+
+\vspace{2cm}
+
+\begin{center}
+\textit{Für meine Kinder}
+
+\vspace{0.5cm}
+
+{\small Dieses Buch ist ein Geschenk.\\
+Es darf kopiert, geteilt und weitergegeben werden.\\
+Musik gehört allen.}
+
+\vspace{1cm}
+
+{\color{klassikgold}\rule{0.4\textwidth}{0.5pt}}
+
+\vspace{1cm}
+
+\textit{``Alle Menschen werden Brüder.''}\\[0.3em]
+{\small--- Friedrich Schiller / Ludwig van Beethoven, 1824}
+
+\vspace{2em}
+
+{\Large\sffamily\bfseries\color{klassikblau}HÖREN LERNEN -- KLASSIK}
+
+\vspace{1em}
+
+{\small Von der Ordnung zur Freiheit\\
+83 Jahre Musikgeschichte in drei Meisterwerken}
+
+\end{center}
+
+\end{document}

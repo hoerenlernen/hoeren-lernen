@@ -1,0 +1,1288 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[ngerman]{babel}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{hyperref}
+\usepackage{booktabs}
+\usepackage{tcolorbox}
+\usepackage{fontspec}
+\usepackage{setspace}
+
+% === SCHRIFTEN (Blues: rau, authentisch) ===
+\setmainfont{American Typewriter}
+\setsansfont{Helvetica Neue}
+
+% Farben für Robert Johnson - Erdtöne, Mississippi-Delta
+\definecolor{deltabraun}{RGB}{101,67,33}
+\definecolor{deltadunkel}{RGB}{54,36,18}
+\definecolor{deltasand}{RGB}{194,178,128}
+\definecolor{deltablut}{RGB}{139,0,0}
+
+\geometry{margin=2.5cm}
+
+% Bildpfad
+\graphicspath{{blues_images/}}
+
+% Überschriften-Styling
+\titleformat{\section}
+  {\normalfont\Large\bfseries\color{deltadunkel}}
+  {\thesection}{1em}{}
+\titleformat{\subsection}
+  {\normalfont\large\bfseries\color{deltabraun}}
+  {\thesubsection}{1em}{}
+
+% Header/Footer
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\textcolor{deltabraun}{Robert Johnson – King of the Delta Blues Singers}}
+\fancyhead[R]{\textcolor{deltabraun}{Hören Lernen}}
+\fancyfoot[C]{\thepage}
+
+% Custom Boxes
+\newtcolorbox{geschichtebox}{
+  colback=deltasand!20,
+  colframe=deltabraun,
+  fonttitle=\bfseries,
+  title=Historischer Kontext
+}
+
+\newtcolorbox{erinnerung}{
+  colback=deltasand!30,
+  colframe=deltadunkel,
+  fonttitle=\bfseries
+}
+
+\newtcolorbox{achteaufbox}{
+  colback=deltablut!10,
+  colframe=deltablut,
+  fonttitle=\bfseries,
+  title=ACHTE AUF
+}
+
+\newtcolorbox{mythosbox}{
+  colback=deltadunkel!10,
+  colframe=deltadunkel,
+  fonttitle=\bfseries,
+  title=Der Mythos
+}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=deltabraun,
+  urlcolor=deltadunkel
+}
+
+\begin{document}
+
+\begin{titlepage}
+\centering
+\vspace*{2cm}
+
+{\small HÖREN LERNEN -- BLUES \#1}
+
+\vspace{0.5cm}
+
+{\small Der Ursprung. Der Mythos. Die Kreuzung.}
+
+\vspace{2cm}
+
+{\Large ROBERT JOHNSON}
+
+\vspace{0.5cm}
+
+{\Huge\bfseries\color{deltadunkel} KING OF THE\\DELTA BLUES SINGERS}
+
+\vspace{1cm}
+
+\rule{0.5\textwidth}{0.4pt}
+
+\vspace{1cm}
+
+{\large\color{deltablut} 29 Songs. 2 Sessions. Eine Legende.}
+
+\vspace{1cm}
+
+Für Menschen, die verstehen wollen, woher alles kommt\\
+Und für Menschen, die keine Angst vor Geistern haben
+
+\vfill
+
+\end{titlepage}
+
+\newpage
+
+% Foto-Seite
+\thispagestyle{empty}
+
+\vspace*{2cm}
+
+\begin{center}
+\includegraphics[width=0.7\textwidth]{delta_crossroads.jpg}
+
+\vspace{0.3cm}
+\textit{Mississippi Delta -- Plantage und Baumwollfeld bei Clarksdale}\\
+\textit{Foto: Library of Congress, FSA Collection, gemeinfrei}
+\end{center}
+
+\vspace{1cm}
+
+\begin{center}
+Columbia Records $\cdot$ 1961 (Compilation)
+
+\vspace{0.3cm}
+
+Aufgenommen: San Antonio, 23.--27. November 1936\\
+Dallas, 19.--20. Juni 1937
+
+\vspace{1cm}
+
+\textit{``I went to the crossroad, fell down on my knees.''}
+
+-- Robert Johnson, \textit{Cross Road Blues}
+\end{center}
+
+\newpage
+
+\tableofcontents
+
+\newpage
+
+% ============================================
+% BEVOR DU BEGINNST
+% ============================================
+
+\section*{Bevor du beginnst}
+\addcontentsline{toc}{section}{Bevor du beginnst}
+
+\textbf{Warnung: Dieser Mann ist ein Geist.}
+
+Robert Johnson starb 1938. Er war 27 Jahre alt. Er hinterließ 29 Songs, zwei Fotos und tausend Legenden.
+
+Niemand weiß genau, wie er aussah. Niemand weiß genau, wie er starb. Niemand weiß, wo sein Grab ist -- es gibt drei verschiedene Grabsteine, alle ``offiziell''.
+
+Was wir wissen: Er konnte Gitarre spielen wie kein anderer. Er konnte singen, als würde der Teufel selbst durch ihn sprechen. Und er verschwand, bevor irgendjemand verstand, was er war.
+
+\begin{mythosbox}
+Die Legende sagt: Robert Johnson ging um Mitternacht an eine Kreuzung im Mississippi-Delta. Dort traf er den Teufel. Er gab ihm seine Seele. Dafür bekam er die Fähigkeit, Blues zu spielen wie kein Mensch vor ihm.
+
+Das ist natürlich Unsinn.
+
+Oder?
+\end{mythosbox}
+
+\subsection*{Was dieses Album ist}
+
+``King of the Delta Blues Singers'' erschien 1961 -- 23 Jahre nach Robert Johnsons Tod. Es ist eine Compilation von 16 seiner 29 aufgenommenen Songs.
+
+Dieses Album veränderte die Welt.
+
+Eric Clapton hörte es und sagte: ``Das ist der wichtigste Blues-Musiker, der je gelebt hat.'' Keith Richards hörte es und gründete eine Band. Bob Dylan hörte es und schrieb seine ersten Songs.
+
+\subsection*{Wie du dieses Album hören solltest}
+
+\textbf{Erstes Hören:} Lies Teil I (Die Welt von 1936). Dann höre das Album -- alle 16 Tracks, ohne Pause. Verstehe die Worte nicht (das Englisch ist alt, der Akzent schwer). Fühle nur die Stimme, die Gitarre, die Einsamkeit.
+
+\textbf{Zweites Hören:} Lies Teil II und III. Verstehe, wer dieser Mann war -- soweit man das kann. Dann höre erneut. Jetzt hörst du einen Menschen, nicht einen Mythos.
+
+\textbf{Drittes Hören:} Lies Teil IV mit den Track-Beschreibungen. Höre einzelne Songs, mehrmals. Folge den Timecodes. Jetzt beginnst du zu verstehen, was er mit der Gitarre macht.
+
+\textbf{Viertes Hören und alle weiteren:} Nachts. Allein. Mit Kopfhörern. Stell dir vor, es ist 1936 und du sitzt in einem Juke Joint im Mississippi-Delta.
+
+\begin{erinnerung}
+\textbf{Empfohlene Version:} Die Original-Compilation von 1961 oder das ``Complete Recordings'' Box-Set (1990). Die Aufnahmen sind alt und rauschen -- das gehört dazu. Versuche nicht, ``remastered'' Versionen zu finden, die das Rauschen entfernen. Das Rauschen ist Teil der Geistergeschichte.
+\end{erinnerung}
+
+\newpage
+
+% ============================================
+% TEIL I: DIE WELT
+% ============================================
+
+\part*{TEIL I\\DIE WELT VON 1936}
+\addcontentsline{toc}{part}{Teil I: Die Welt von 1936}
+
+\newpage
+
+\section{Mississippi, 1936}
+
+\begin{center}
+\includegraphics[width=0.85\textwidth]{cotton_field.jpg}
+
+\textit{Mississippi Delta -- Baumwollfeld mit Plantagenhäusern im Hintergrund, 1939}\\
+\textit{Foto: Marion Post Wolcott, Library of Congress, gemeinfrei}
+\end{center}
+
+\vspace{0.5cm}
+
+Stell dir vor: Du bist schwarz. Du lebst in Mississippi. Es ist 1936.
+
+Das bedeutet:
+
+Du darfst nicht in denselben Restaurants essen wie Weiße. Du darfst nicht dieselben Toiletten benutzen. Du darfst nicht im selben Wartezimmer sitzen. Du darfst nicht im selben Bus sitzen -- außer ganz hinten.
+
+Wenn du einem Weißen auf dem Bürgersteig begegnest, gehst du auf die Straße. Wenn ein Weißer dich anspricht, sagst du ``Yes, Sir'' oder ``Yes, Ma'am''. Wenn du das nicht tust, kann es sein, dass du morgen tot bist.
+
+\begin{center}
+\includegraphics[width=0.6\textwidth]{colored_fountain.jpg}
+
+\textit{``Colored'' -- Trinkbrunnen für Schwarze, Halifax, North Carolina, 1938}\\
+\textit{Foto: John Vachon, Library of Congress, gemeinfrei}
+\end{center}
+
+\vspace{0.3cm}
+
+\begin{geschichtebox}
+\textbf{Jim Crow Laws}
+
+So hießen die Gesetze, die Schwarze und Weiße trennten. Sie galten von den 1870ern bis 1965 -- fast 100 Jahre. In Mississippi waren sie besonders brutal.
+
+``Jim Crow'' war eine rassistische Karikatur eines Schwarzen. Dass die Gesetze so hießen, zeigt, wie wenig sich Amerika für schwarze Menschen interessierte.
+\end{geschichtebox}
+
+\subsection{Das Delta}
+
+Das Mississippi-Delta ist kein Flussdelta. Es ist eine flache, fruchtbare Ebene zwischen dem Mississippi und dem Yazoo River. Hier wuchs Baumwolle. Hier arbeiteten Schwarze auf den Feldern -- erst als Sklaven, dann als ``Sharecropper''.
+
+Sharecropping war Sklaverei mit anderem Namen. Du bekamst ein Stück Land, Samen, Werkzeuge. Am Ende der Saison gabst du die Hälfte deiner Ernte dem Landbesitzer. Du bekamst nie genug, um die Schulden zu bezahlen. Du konntest nie gehen.
+
+Robert Johnson wurde hier geboren. Hier lernte er Blues.
+
+\subsection{Die Große Depression}
+
+1936 war das siebte Jahr der Großen Depression. Ein Viertel aller Amerikaner war arbeitslos. Im Süden war es noch schlimmer. Schwarze Arbeiter wurden zuerst entlassen.
+
+Die Menschen hatten nichts. Sie hatten Hunger. Sie hatten Angst.
+
+Aber sie hatten Musik.
+
+\begin{erinnerung}
+\textbf{Stell dir vor:} Du lebst 2025. Die Wirtschaft bricht zusammen. Du verlierst deinen Job, deine Wohnung. Du besitzt nur noch ein Handy und die Kleider, die du trägst. Aber auf dem Handy ist Musik. Und wenn du diese Musik hörst, fühlst du dich weniger allein.
+
+So ähnlich war Blues im Mississippi-Delta. Nur dass es keine Handys gab -- nur Gitarren, selbstgebaut aus Zigarrenkisten und Draht.
+\end{erinnerung}
+
+\newpage
+
+\section{Was Blues war}
+
+Blues entstand nicht in Konzertsälen. Blues entstand auf Baumwollfeldern.
+
+Die Sklaven sangen bei der Arbeit -- ``Field Hollers'', Rufe über die Felder. Nach der Sklaverei wurden diese Rufe zu Songs. Diese Songs wurden Blues.
+
+\subsection{Die Elemente}
+
+\textbf{Die Tonleiter:} Blues verwendet ``Blue Notes'' -- Töne, die zwischen den normalen Tönen liegen. Nicht ganz Dur, nicht ganz Moll. Traurig und trotzig gleichzeitig.
+
+\textbf{Der Rhythmus:} Shuffle. Ein Herzschlag mit Schluckauf. Dum-da-dum-da-dum-da. Du kannst dazu nicht stillsitzen.
+
+\textbf{Die Struktur:} 12 Takte. Immer wieder. Eine Zeile, wiederholt, dann die Antwort. AAB.
+
+\textit{I went to the crossroad, fell down on my knees} (A)\\
+\textit{I went to the crossroad, fell down on my knees} (A)\\
+\textit{Asked the Lord above, have mercy, save poor Bob if you please} (B)
+
+\textbf{Die Themen:} Liebe, Verlust, Reisen, Alkohol, Sex, Tod, der Teufel. Das echte Leben.
+
+\subsection{Delta Blues}
+
+Es gab viele Arten von Blues. Delta Blues war die älteste, die raueste, die einsamste.
+
+Ein Mann. Eine Gitarre. Eine Stimme.
+
+Keine Band. Kein Studio. Keine Produktion.
+
+Nur die Wahrheit.
+
+\begin{geschichtebox}
+\textbf{Die Bluesmen vor Robert Johnson}
+
+Charley Patton -- der ``Vater des Delta Blues''. Rau, wild, theatralisch.
+
+Son House -- intensiv, religiös, zerrissen zwischen Gott und Teufel.
+
+Willie Brown -- technisch brillant, weniger bekannt.
+
+Robert Johnson lernte von allen dreien. Dann übertraf er sie alle.
+\end{geschichtebox}
+
+\newpage
+
+\section{Juke Joints}
+
+\begin{center}
+\includegraphics[width=0.75\textwidth]{juke_joint.jpg}
+
+\textit{Juke Joint im ländlichen Süden, 1930er Jahre}\\
+\textit{Foto: Library of Congress, FSA Collection, gemeinfrei}
+\end{center}
+
+\vspace{0.3cm}
+
+Robert Johnson spielte in Juke Joints.
+
+Ein Juke Joint war eine Kneipe für Schwarze -- illegal, versteckt, gefährlich. Ein Raum mit einem Tresen, ein paar Stühlen, einer nackten Glühbirne. Hier wurde getrunken, getanzt, gespielt, geliebt, gestritten, manchmal gestorben.
+
+Der Musiker stand in der Ecke. Er spielte für Trinkgeld und Whiskey. Er spielte die ganze Nacht.
+
+\begin{erinnerung}
+\textbf{Stell dir vor:} Du bist Robert Johnson. Du bist 25. Du trägst alles, was du besitzt, in einer Tasche. Du gehst von Stadt zu Stadt, von Juke Joint zu Juke Joint. Du schläfst, wo man dich lässt. Du isst, wenn jemand dich füttert. Du spielst jeden Abend für Leute, die betrunken sind, die tanzen wollen, die vergessen wollen.
+
+Du hast keine Adresse. Du hast keine Familie -- jedenfalls keine, die du siehst. Du hast keine Zukunft.
+
+Du hast nur deine Gitarre und deine Songs.
+\end{erinnerung}
+
+Die Juke Joints hatten Namen wie ``The Blue Front'' oder ``Po' Monkey's''. Sie existierten bis in die 1980er Jahre. Heute sind fast alle verschwunden.
+
+Robert Johnson starb in einem Juke Joint. Aber dazu später.
+
+\newpage
+
+\section{Wie man Musik hörte: 1936}
+
+Es gab kein Spotify. Es gab keine CDs. Es gab kaum Radio für Schwarze.
+
+Es gab Schellackplatten.
+
+\subsection{78er}
+
+Schellackplatten drehten sich mit 78 Umdrehungen pro Minute. Sie waren schwer, zerbrechlich und konnten nur 3 Minuten Musik pro Seite speichern.
+
+Deshalb sind alle Robert-Johnson-Songs unter 3 Minuten lang.
+
+Ein Plattenspieler kostete 1936 etwa \$15-20. Das war für viele Menschen ein Monatslohn. Ein einzelne Platte kostete 35-75 Cent -- auch das war viel Geld.
+
+Trotzdem verkauften sich Blues-Platten. Die Menschen sparten. Die Menschen teilten. Ein Plattenspieler im Juke Joint, und alle hörten.
+
+\subsection{Race Records}
+
+Die Plattenfirmen nannten Musik von Schwarzen für Schwarze ``Race Records''. Getrennte Kataloge, getrennte Läden, getrennte Welten.
+
+Robert Johnsons Platten erschienen auf dem ``Vocalion''-Label. Sie verkauften sich mäßig -- ein paar tausend Stück. Genug, dass er zu einer zweiten Session eingeladen wurde. Nicht genug, um reich zu werden.
+
+Er starb arm und unbekannt.
+
+\begin{geschichtebox}
+\textbf{Was eine Platte bedeutete}
+
+Wenn du 1936 eine Robert-Johnson-Platte kauftest, kauftest du 3 Minuten Musik. Du spieltest sie wieder und wieder, bis die Rille abgenutzt war. Du kanntest jeden Kratzer, jede Sekunde.
+
+Heute hören wir Musik nebenbei, als Hintergrund. Damals war eine Platte ein Schatz.
+\end{geschichtebox}
+
+\newpage
+
+% ============================================
+% TEIL II: DIE MENSCHEN
+% ============================================
+
+\part*{TEIL II\\DER MENSCH}
+\addcontentsline{toc}{part}{Teil II: Der Mensch}
+
+\newpage
+
+\section{Robert Johnson: Was wir wissen}
+
+Fast nichts.
+
+Er wurde wahrscheinlich am 8. Mai 1911 geboren. Vielleicht auch 1912. In Hazlehurst, Mississippi. Vielleicht.
+
+Seine Mutter hieß Julia Ann Majors. Sie war verheiratet mit Charles Dodds, aber Robert war nicht sein Sohn. Der Vater war Noah Johnson -- ein Landarbeiter, eine Affäre, ein Skandal.
+
+Robert wuchs bei seiner Mutter auf, dann bei seinem Stiefvater, dann wieder bei seiner Mutter. Er wechselte die Schulen, die Städte, die Namen. Manchmal hieß er Robert Dodds. Manchmal Robert Spencer. Irgendwann Robert Johnson.
+
+\subsection{Der junge Robert}
+
+Er spielte zuerst Mundharmonika. Dann wollte er Gitarre lernen.
+
+Son House, der große Bluesman, erinnerte sich später: ``Robert Johnson? Der konnte nicht spielen. Der war schrecklich. Wir haben ihn ausgelacht.''
+
+Dann verschwand Robert für ein Jahr. Vielleicht zwei.
+
+Als er wiederkam, konnte er spielen wie kein anderer.
+
+\begin{mythosbox}
+Hier beginnt die Legende der Kreuzung.
+
+Robert Johnson verschwand als mittelmäßiger Gitarrist. Er kam zurück als Genie. Was passierte in der Zwischenzeit?
+
+Die Legende sagt: Er ging um Mitternacht an eine Kreuzung. Der Teufel erschien. Robert gab ihm seine Gitarre. Der Teufel stimmte sie. Robert gab ihm seine Seele. Der Teufel gab ihm die Fähigkeit, Blues zu spielen wie kein Mensch.
+
+Die Wahrheit ist wahrscheinlich: Er übte. Jeden Tag, jede Nacht. Er lernte von Ike Zimmerman, einem obskuren Gitarristen, der angeblich nachts auf Friedhöfen übte. Er hörte Platten. Er arbeitete.
+
+Aber die Legende ist besser.
+\end{mythosbox}
+
+\subsection{Der Wanderer}
+
+Robert Johnson blieb nie lange an einem Ort. Er ging von Stadt zu Stadt -- Memphis, Helena, St. Louis, Chicago. Er spielte, wo man ihn ließ. Er schlief mit Frauen, die verheiratet waren. Er trank zu viel.
+
+Er hatte Angst.
+
+Johnny Shines, ein Musiker, der mit ihm reiste, sagte: ``Robert war immer nervös. Er schaute immer über die Schulter. Als würde ihn jemand verfolgen.''
+
+Der Teufel? Die Ehemänner? Seine eigenen Dämonen?
+
+Wir wissen es nicht.
+
+\newpage
+
+\section{Der Mythos der Kreuzung}
+
+Die Kreuzung ist real. Sie ist in Clarksdale, Mississippi. Highway 61 kreuzt Highway 49.
+
+Heute steht dort ein Touristenschild. Es sagt: ``The Crossroads''. Gitarren aus der ganzen Welt werden dorthin gebracht. Menschen hoffen auf ein bisschen von Roberts Magie.
+
+\begin{geschichtebox}
+\textbf{Der Teufel im Blues}
+
+Der Teufel war ein ständiger Gast im Blues. Nicht der christliche Satan -- etwas Älteres. Eine Figur aus afrikanischen Geschichten, vermischt mit christlicher Symbolik, vermischt mit dem Schmerz der Sklaverei.
+
+Der Teufel im Blues ist nicht nur böse. Er ist Freiheit. Er ist Rebellion. Er ist alles, was die weiße Gesellschaft verbot.
+
+Wenn Robert Johnson sang ``Me and the Devil was walkin' side by side'', meinte er vielleicht nicht den Teufel. Er meinte vielleicht sich selbst.
+\end{geschichtebox}
+
+\subsection{Warum die Legende funktioniert}
+
+Robert Johnson war zu gut. So gut, dass Menschen nicht glauben konnten, dass er es allein gelernt hatte.
+
+Sein Gitarrenspiel klang wie zwei Gitarren gleichzeitig. Sein Gesang klang wie jemand, der Dinge wusste, die kein 25-Jähriger wissen konnte. Seine Texte sprachen von Geistern, Teufeln, Höllenhunden.
+
+Wenn das kein Teufelspakt war -- was dann?
+
+Die Antwort ist vielleicht: Genie. Schmerz. Einsamkeit. Übung.
+
+Aber wir werden es nie sicher wissen. Robert Johnson sprach nicht über sich. Er gab keine Interviews. Er schrieb nichts auf.
+
+Er spielte nur.
+
+\newpage
+
+\section{Die zwei Fotos}
+
+Von Robert Johnson existieren nur zwei Fotos. Zwei.
+
+\subsection{Das Foto in der Spielhalle}
+
+Das bekanntere Foto: Robert in einem Anzug, eine Gitarre in der Hand, ein Lächeln auf den Lippen. Es wurde wahrscheinlich 1935 in einem Automaten aufgenommen -- einer Fotomaschine in einer Spielhalle.
+
+Er sieht jung aus. Fast fröhlich. Lange Finger an den Saiten.
+
+\subsection{Das Foto mit dem Hut}
+
+Das zweite Foto: Robert mit einem Hut, eine Zigarette zwischen den Fingern. Sein Blick ist anders -- härter, müder. Dieses Foto tauchte erst 1986 auf, fast 50 Jahre nach seinem Tod.
+
+\begin{erinnerung}
+\textbf{Stell dir vor:} Du bist der einflussreichste Bluesman aller Zeiten. Die Rolling Stones, Led Zeppelin, Eric Clapton -- alle sagen, du hast ihr Leben verändert.
+
+Und alles, was von dir bleibt, sind zwei Fotos und 29 Songs.
+
+Das ist Robert Johnson. Ein Geist, der die Welt veränderte und fast spurlos verschwand.
+\end{erinnerung}
+
+\newpage
+
+% ============================================
+% TEIL III: DIE ENTSTEHUNG
+% ============================================
+
+\part*{TEIL III\\DIE ENTSTEHUNG}
+\addcontentsline{toc}{part}{Teil III: Die Entstehung}
+
+\newpage
+
+\section{Wie Robert Johnson entdeckt wurde}
+
+1936 arbeitete Ernie Oertle als Scout für ARC (American Record Corporation). Sein Job: talentierte schwarze Musiker finden und für Aufnahmen nach San Antonio bringen.
+
+Jemand -- wir wissen nicht wer -- erzählte ihm von Robert Johnson.
+
+Oertle fand ihn. Er bot ihm eine Aufnahme-Session an.
+
+Robert Johnson sagte ja.
+
+\section{Die Sessions: November 1936}
+
+Am 23. November 1936 betrat Robert Johnson ein Hotelzimmer in San Antonio, Texas. Raum 414 im Gunter Hotel.
+
+Es war kein richtiges Studio. ARC hatte einen Raum gemietet und ein paar Mikrofone aufgestellt. Mobile Aufnahme -- so machte man das damals im Süden.
+
+\subsection{Der erste Tag}
+
+Don Law, der Produzent, erinnerte sich später: Robert war nervös. Er wollte nicht, dass man ihn beim Spielen ansah. Er stellte sich in die Ecke, Gesicht zur Wand, und spielte.
+
+So wurden einige der wichtigsten Blues-Aufnahmen aller Zeiten gemacht: Ein Mann, allein, der Gesicht zur Wand in eine Hotelzimmerecke sang.
+
+\begin{achteaufbox}
+Wenn du die Aufnahmen hörst, hörst du manchmal das Zimmer. Nachhall von den Wänden. Die Qualität ist nicht gut -- das war eine billige Aufnahme, schnell gemacht. Aber genau deshalb klingt es so roh, so direkt, so lebendig.
+\end{achteaufbox}
+
+\subsection{Was aufgenommen wurde}
+
+In fünf Tagen (23.--27. November 1936) nahm Robert Johnson 16 Songs auf. Die meisten in einem oder zwei Takes. Er spielte allein -- nur seine Gitarre, seine Stimme.
+
+Darunter:
+\begin{itemize}
+\item \textit{Cross Road Blues}
+\item \textit{Come On in My Kitchen}
+\item \textit{Terraplane Blues}
+\item \textit{I Believe I'll Dust My Broom}
+\item \textit{Sweet Home Chicago}
+\end{itemize}
+
+``Terraplane Blues'' wurde ein kleiner Hit. Es war der einzige kommerzielle Erfolg, den Robert Johnson zu Lebzeiten hatte.
+
+\newpage
+
+\section{Die zweite Session: Juni 1937}
+
+Weil ``Terraplane Blues'' sich verkaufte, wurde Robert zu einer zweiten Session eingeladen. Diesmal in Dallas, Texas. Ein Lagerhaus, umgebaut zum Studio.
+
+19.--20. Juni 1937.
+
+Dreizehn weitere Songs:
+
+\begin{itemize}
+\item \textit{Hellhound on My Trail}
+\item \textit{Me and the Devil Blues}
+\item \textit{Stones in My Passway}
+\item \textit{Love in Vain}
+\end{itemize}
+
+Diese Songs waren dunkler. Der Tod war näher.
+
+Ein Jahr später war Robert Johnson tot.
+
+\subsection{Was bleibt}
+
+29 Songs. Ungefähr 80 Minuten Musik.
+
+Keine Konzertaufnahmen. Keine Interviews. Keine Filmaufnahmen.
+
+Nur diese 29 Songs, aufgenommen in zwei Hotelzimmern an sieben Tagen im Jahr 1936 und 1937.
+
+\begin{geschichtebox}
+\textbf{Was verloren ging}
+
+Robert Johnson hatte mit Sicherheit mehr Songs. Er spielte jeden Abend in Juke Joints. Er improvisierte, variierte, erfand.
+
+Alles verloren.
+
+Was wir haben, ist wie 29 Fotos eines Lebens. Genug, um zu ahnen, was er war. Nicht genug, um ihn zu kennen.
+\end{geschichtebox}
+
+\newpage
+
+% ============================================
+% TEIL IV: DIE MUSIK
+% ============================================
+
+\part*{TEIL IV\\DIE MUSIK}
+\addcontentsline{toc}{part}{Teil IV: Die Musik}
+
+\newpage
+
+Das Album ``King of the Delta Blues Singers'' (1961) enthält 16 Tracks:
+
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+\textbf{Nr.} & \textbf{Titel} & \textbf{Dauer} \\
+\midrule
+1 & Cross Road Blues & 2:30 \\
+2 & Terraplane Blues & 2:53 \\
+3 & Come On in My Kitchen & 2:52 \\
+4 & Walking Blues & 2:50 \\
+5 & Last Fair Deal Gone Down & 2:38 \\
+6 & 32-20 Blues & 2:50 \\
+7 & Kindhearted Woman Blues & 2:40 \\
+8 & If I Had Possession Over Judgment Day & 2:50 \\
+9 & Preaching Blues (Up Jumped the Devil) & 2:52 \\
+10 & When You Got a Good Friend & 2:45 \\
+11 & Rambling on My Mind & 2:45 \\
+12 & Stones in My Passway & 2:43 \\
+13 & Traveling Riverside Blues & 2:39 \\
+14 & Milkcow's Calf Blues & 2:37 \\
+15 & Me and the Devil Blues & 2:38 \\
+16 & Hellhound on My Trail & 2:50 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Gesamtlänge: ca. 44 Minuten}
+
+\newpage
+
+\section{Cross Road Blues}
+
+\textit{Dauer: 2:30 $\cdot$ November 1936 $\cdot$ Track 1}
+
+Der Song, der den Mythos begründete.
+
+\subsection{Der Beginn (0:00 -- 0:30)}
+
+\textbf{0:00} Gitarre, sofort. Keine Einleitung. Robert fällt direkt in den Song. Der Rhythmus ist rastlos, getrieben.
+
+\textbf{0:10} Die Stimme. ``I went to the crossroad, fell down on my knees.'' Hoch, fast flehend. Er klingt nicht cool -- er klingt verzweifelt.
+
+\begin{achteaufbox}
+Die Gitarre spielt Bass, Rhythmus und Melodie gleichzeitig. Hör genau hin -- das klingt wie zwei Instrumente. Es ist nur Robert, allein.
+\end{achteaufbox}
+
+\subsection{Die Strophen (0:30 -- 2:00)}
+
+\textbf{0:45} ``I asked the Lord above, have mercy now, save poor Bob if you please.'' Er nennt sich selbst beim Namen. Das ist persönlich.
+
+\textbf{1:15} ``Standin' at the crossroad, tried to flag a ride.'' Er trampt. Eine Alltagssituation -- und gleichzeitig ein Bild für sein ganzes Leben.
+
+\textbf{1:45} ``The sun goin' down, boy, dark gon' catch me here.'' Die Angst. Nachts allein auf der Straße, als Schwarzer Mann in Mississippi -- das war lebensgefährlich.
+
+\begin{mythosbox}
+Viele hören in diesem Song den Teufelspakt. Aber im Text gibt es keinen Teufel. Robert bittet den \textit{Lord} um Hilfe. Er will \textit{weg} von der Kreuzung, nicht hin.
+
+Der Mythos wurde später hineingelesen. Der Song selbst handelt von Einsamkeit und Angst.
+\end{mythosbox}
+
+\subsection{Das Ende (2:00 -- 2:30)}
+
+\textbf{2:15} Die Gitarre beschleunigt. Die Stimme wird dringender. Dann -- abrupt -- Schluss.
+
+Keine Auflösung. Kein Happy End. Er steht immer noch an der Kreuzung.
+
+\newpage
+
+\section{Terraplane Blues}
+
+\textit{Dauer: 2:53 $\cdot$ November 1936 $\cdot$ Track 2}
+
+Der einzige ``Hit''. Und ein Meisterwerk der Doppeldeutigkeit.
+
+Ein Terraplane war ein Auto -- billig, schnell, beliebt in den 1930ern. Robert singt über ein Auto, das Probleme macht. Oder singt er über eine Frau?
+
+\subsection{Der Beginn (0:00 -- 0:45)}
+
+\textbf{0:00} Ein Slide-Lick. Die Gitarre weint.
+
+\textbf{0:08} ``And I feel so lonesome, you hear me when I moan.'' Die Stimme ist tiefer als bei ``Cross Road Blues''. Bluesiger.
+
+\textbf{0:30} ``When I moan, I'm talking 'bout my Terraplane.''
+
+\begin{achteaufbox}
+Hör auf die Gitarre bei 0:30. Sie antwortet auf die Stimme -- wie ein zweiter Sänger. Das ist ``Call and Response'', ein Grundprinzip des Blues. Aber normalerweise braucht man dafür zwei Leute.
+\end{achteaufbox}
+
+\subsection{Die Doppeldeutigkeiten (0:45 -- 2:30)}
+
+\textbf{1:00} ``I'm gonna get deep down in this connection, keep on tanglin' with your wires.'' Verbindungen, Drähte -- Automechanik. Oder?
+
+\textbf{1:30} ``Mr. Highway Man, please don't block the road.'' Er will fahren. Er will frei sein.
+
+\textbf{2:00} ``I'm gonna h'ist your hood, mama, I'm bound to check your oil.''
+
+Das Publikum von 1936 verstand jedes Wort. Das Publikum von heute vielleicht nicht sofort. Aber die Energie ist klar.
+
+\begin{geschichtebox}
+\textbf{Warum Doppeldeutigkeiten?}
+
+Blues war Musik von Schwarzen für Schwarze. Weiße hörten nicht genau hin. Also konnte man singen, worüber man wollte -- Sex, Drogen, Rebellion -- solange man es verpackte.
+
+``Terraplane Blues'' klingt harmlos. Es ist alles andere als harmlos.
+\end{geschichtebox}
+
+\newpage
+
+\section{Come On in My Kitchen}
+
+\textit{Dauer: 2:52 $\cdot$ November 1936 $\cdot$ Track 3}
+
+Der traurigste Song der Welt.
+
+\subsection{Der Beginn (0:00 -- 0:30)}
+
+\textbf{0:00} Slide-Gitarre, langsam, weinend. Jede Note schmerzt.
+
+\textbf{0:12} ``Mmm, mmm, mmm, mmm.'' Keine Worte. Nur Laute. Manchmal reichen Worte nicht.
+
+\textbf{0:25} ``You better come on in my kitchen, baby, it's goin' to be rainin' outdoors.''
+
+\begin{achteaufbox}
+Die Slide-Gitarre. Robert spielte mit einem abgebrochenen Flaschenhals auf den Saiten. Der Ton gleitet, weint, stöhnt. Hör, wie die Gitarre zwischen den Gesangszeilen ``antwortet'' -- sie singt mit ihm.
+\end{achteaufbox}
+
+\subsection{Die Geschichte (0:30 -- 2:30)}
+
+\textbf{0:50} ``The woman I love, took from my best friend.'' Verrat. Verlust.
+
+\textbf{1:20} ``She's gone, I know she won't come back.''
+
+\textbf{1:50} ``Winter time's coming, it's gon' be slow.'' Der Winter ist hier eine Metapher -- für Alter, Einsamkeit, Tod.
+
+\begin{erinnerung}
+\textbf{Stell dir vor:} Du bist allein. Es regnet. Jemand, den du geliebt hast, ist weg. Du sitzt in deiner Küche und hörst den Regen.
+
+Das ist ``Come On in My Kitchen''. Drei Minuten purer Einsamkeit.
+\end{erinnerung}
+
+\subsection{Das Ende (2:30 -- 2:52)}
+
+\textbf{2:40} Die Stimme wird leiser. Die Gitarre verklingt.
+
+Er lädt jemanden in seine Küche ein. Aber niemand kommt.
+
+\newpage
+
+\section{Hellhound on My Trail}
+
+\textit{Dauer: 2:50 $\cdot$ Juni 1937 $\cdot$ Track 16}
+
+Der letzte Track des Albums. Der gruseligste Song, der je aufgenommen wurde.
+
+\subsection{Der Beginn (0:00 -- 0:30)}
+
+\textbf{0:00} Gitarre, hoch gestimmt, fast verstimmt. Falsche Töne -- absichtlich. Die Musik selbst klingt krank.
+
+\textbf{0:08} ``I got to keep movin', I got to keep movin'.'' Gehetzt. Getrieben.
+
+\textbf{0:20} ``Blues fallin' down like hail.''
+
+\begin{achteaufbox}
+Die Stimmung der Gitarre ist anders als bei den anderen Songs. Höher, unheimlicher. Manche sagen, Robert spielte in einer ``offenen'' Stimmung, die er selbst erfand. Der Klang ist nicht von dieser Welt.
+\end{achteaufbox}
+
+\subsection{Der Höllenhund (0:30 -- 2:00)}
+
+\textbf{0:45} ``And the day keeps on worryin' me, there's a hellhound on my trail.''
+
+Da ist er. Der Höllenhund. Der Teufel. Der Tod.
+
+\textbf{1:15} ``If today was Christmas Eve, if today was Christmas Eve, and tomorrow was Christmas Day...'' Was bedeutet das? Niemand weiß es sicher. Vielleicht nichts. Vielleicht alles.
+
+\textbf{1:45} ``All I would need my little sweet rider just to pass the time away.'' Selbst am Ende sucht er Liebe. Oder Ablenkung. Oder beides.
+
+\begin{mythosbox}
+Ein Jahr nach dieser Aufnahme war Robert Johnson tot. 27 Jahre alt.
+
+Hörte er den Höllenhund schon kommen? Oder erfand er ihn nur?
+
+Wir werden es nie wissen. Aber wenn du diesen Song hörst, um 3 Uhr morgens, allein -- dann glaubst du ihm.
+\end{mythosbox}
+
+\subsection{Das Ende (2:00 -- 2:50)}
+
+\textbf{2:30} Die Gitarre flirrt. Die Stimme verblasst.
+
+Kein Abschluss. Der Song löst sich auf wie Nebel. Der Höllenhund ist immer noch da.
+
+\newpage
+
+\section{Me and the Devil Blues}
+
+\textit{Dauer: 2:38 $\cdot$ Juni 1937 $\cdot$ Track 15}
+
+Der Song, der den Mythos besiegelte.
+
+\subsection{Der Beginn (0:00 -- 0:30)}
+
+\textbf{0:00} ``Early this morning, when you knocked upon my door...''
+
+\textbf{0:15} ``And I said, 'Hello, Satan, I believe it's time to go.'''
+
+Da ist er. Robert öffnet dem Teufel die Tür. Lässt ihn herein. Geht mit ihm.
+
+\begin{achteaufbox}
+Die Stimme ist fast fröhlich. Er singt über den Teufel, als wäre es ein alter Freund. Keine Angst -- Vertrautheit.
+\end{achteaufbox}
+
+\subsection{Der Spaziergang (0:30 -- 2:00)}
+
+\textbf{0:45} ``Me and the Devil was walkin' side by side.''
+
+\textbf{1:00} ``I'm goin' to beat my woman until I get satisfied.'' Dunkel. Verstörend. Robert war kein Heiliger.
+
+\textbf{1:30} ``You may bury my body down by the highway side.'' Er plant seinen eigenen Tod. Oder singt er nur?
+
+\begin{geschichtebox}
+\textbf{Die Wahrheit über Roberts Frauen}
+
+Robert Johnson hatte viele Frauen. Viele verheiratet. Er blieb nie lang. Er zog weiter.
+
+Die Texte sind manchmal brutal. ``Beat my woman'' -- das war 1936 keine Seltenheit in Blues-Texten. Es reflektiert eine Zeit, nicht nur einen Mann.
+
+Trotzdem: Robert war kompliziert. Nicht nur Opfer. Nicht nur Genie.
+\end{geschichtebox}
+
+\subsection{Das Ende (2:00 -- 2:38)}
+
+\textbf{2:15} ``So my old evil spirit can catch a Greyhound bus and ride.''
+
+Der Teufel nimmt den Bus. Selbst der Mythos wird konkret, alltäglich.
+
+\newpage
+
+\section{Love in Vain}
+
+\textit{Dauer: 2:38 $\cdot$ Juni 1937}
+
+Nicht auf der Original-Compilation von 1961, aber zu wichtig, um nicht erwähnt zu werden. Die Rolling Stones coverten ihn 1969 -- so entdeckte eine neue Generation Robert Johnson.
+
+\subsection{Die Geschichte}
+
+Er bringt seine Freundin zum Bahnhof. Sie fährt weg. Er bleibt zurück.
+
+\textbf{``When the train left the station, it had two lights on behind.''}
+
+Zwei Lichter: das blaue Licht seiner Depression, das rote Licht seiner Liebe.
+
+\textbf{``All my love's in vain.''}
+
+Drei Worte. Eine ganze Welt.
+
+\begin{erinnerung}
+Die Rolling Stones spielten diesen Song langsamer, bluesiger. Robert spielt ihn fast hektisch -- als würde der Zug ihm davonfahren.
+
+Hör beide Versionen. Die Stones machten einen großen Song daraus. Robert machte eine Tragödie.
+\end{erinnerung}
+
+\newpage
+
+% ============================================
+% TEIL V: DANACH
+% ============================================
+
+\part*{TEIL V\\DANACH}
+\addcontentsline{toc}{part}{Teil V: Danach}
+
+\newpage
+
+\section{Der Tod}
+
+16. August 1938. Greenwood, Mississippi.
+
+Robert Johnson spielte in einem Juke Joint namens Three Forks. Eine Frau war dort -- die Frau des Besitzers. Robert hatte eine Geschichte mit ihr.
+
+Jemand gab ihm einen Drink. Whiskey. Vergiftet.
+
+Drei Tage später war er tot. 27 Jahre alt.
+
+\begin{geschichtebox}
+\textbf{Was wirklich passierte?}
+
+Niemand weiß es sicher. Die Geschichten variieren:
+\begin{itemize}
+\item Der eifersüchtige Ehemann vergiftete ihn
+\item Er trank selbst zu viel
+\item Er hatte Syphilis
+\item Er wurde erstochen
+\end{itemize}
+
+Es gibt keinen Totenschein. Kein Krankenhaus-Register. Keine Polizeiakte.
+
+Robert Johnson verschwand so, wie er gelebt hatte: im Dunkeln.
+\end{geschichtebox}
+
+\subsection{Die drei Gräber}
+
+Es gibt drei Grabsteine für Robert Johnson. In drei verschiedenen Friedhöfen. Alle behaupten, echt zu sein.
+
+Keiner weiß, wo er wirklich liegt.
+
+Selbst im Tod bleibt er ein Geist.
+
+\newpage
+
+\section{Die Wiederentdeckung}
+
+23 Jahre nach seinem Tod. 1961.
+
+Columbia Records veröffentlicht ``King of the Delta Blues Singers''. Eine Compilation seiner Aufnahmen. Cover: ein Gemälde, weil niemand wusste, wie er aussah.
+
+\subsection{Die Wirkung}
+
+Das Album verkaufte sich schlecht. Aber die richtigen Leute hörten es.
+
+\textbf{Bob Dylan:} ``When I first heard Robert Johnson, I was transfixed. When I put the needle down on the record, it was like I'd been listening to a ghost.''
+
+\textbf{Eric Clapton:} ``Robert Johnson is the most important blues singer that ever lived.''
+
+\textbf{Keith Richards:} ``We wanted to be like him.''
+
+Die Rolling Stones benannten sich nach einem Muddy-Waters-Song -- aber Muddy Waters lernte von Robert Johnson.
+
+Led Zeppelin, The White Stripes, The Black Keys, Gary Clark Jr. -- alle führen ihre Musik auf Robert Johnson zurück.
+
+\begin{erinnerung}
+Robert Johnson verkaufte zu Lebzeiten vielleicht 5.000 Platten. Fünfzig Jahre nach seinem Tod war er der einflussreichste Musiker des 20. Jahrhunderts.
+
+Er wusste es nie.
+\end{erinnerung}
+
+\newpage
+
+\section{Was Robert Johnson veränderte}
+
+\subsection{Für Blues}
+
+Vor Robert Johnson war Delta Blues rau und wild. Robert brachte Präzision. Er zeigte, was ein einzelner Musiker mit einer Gitarre tun konnte.
+
+Nach ihm kam der elektrische Blues: Muddy Waters, B.B. King, Howlin' Wolf. Sie alle bauten auf seinem Fundament.
+
+\subsection{Für Rock'n'Roll}
+
+Rock'n'Roll ist elektrischer Blues. Chuck Berry, Little Richard, Elvis -- sie alle kamen aus dem Blues.
+
+Und am Anfang des Blues steht Robert Johnson an der Kreuzung.
+
+\subsection{Für alle Musik}
+
+Der ``27 Club'' -- Musiker, die mit 27 starben: Jimi Hendrix, Janis Joplin, Kurt Cobain, Amy Winehouse. Robert Johnson war der erste.
+
+Der Mythos des zerrissenen Genies, das jung stirbt -- das ist Robert Johnson.
+
+\begin{mythosbox}
+War Robert Johnson wirklich der Beste? Oder war er nur der Erste, der aufgenommen wurde?
+
+Es gibt keine Antwort. Wir haben nur 29 Songs. Wir können nur diese Songs hören und fragen: Reicht das?
+
+Es reicht.
+\end{mythosbox}
+
+\newpage
+
+\section{Was du als Nächstes hören solltest}
+
+Wenn dir Robert Johnson gefallen hat, hör:
+
+\textbf{Son House} -- ``Death Letter Blues''. Roberts Lehrer. Rauer, religiöser, wilder.
+
+\textbf{Charley Patton} -- ``Pony Blues''. Der Vater des Delta Blues. Noch älter, noch ursprünglicher.
+
+\textbf{Skip James} -- ``Devil Got My Woman''. Ähnlich unheimlich wie Robert. Eine andere Art von Geist.
+
+\textbf{Muddy Waters} -- ``At Newport 1960''. Das nächste Buch in dieser Reihe. Was passierte, als der Blues elektrisch wurde.
+
+\begin{erinnerung}
+\textbf{Die Blues-Trilogie:}
+
+\textbf{Robert Johnson} (1936-37) -- Der Ursprung. Akustisch. Der Mythos.
+
+\textbf{Muddy Waters} (1960) -- Die Transformation. Elektrisch. Chicago.
+
+\textbf{B.B. King} (1965) -- Die Krönung. Live. Die perfekte Performance.
+
+Von der Kreuzung auf die Bühne. Von einem Mann und seiner Gitarre zu einer ganzen Welt.
+\end{erinnerung}
+
+\newpage
+
+% ============================================
+% FÜR JEMANDEN AUS DER ZUKUNFT
+% ============================================
+
+\section*{Für jemanden aus der Zukunft}
+\addcontentsline{toc}{section}{Für jemanden aus der Zukunft}
+
+Du hörst diese Aufnahmen fast 90 Jahre nachdem sie gemacht wurden. Robert Johnson ist länger tot als er gelebt hat. Und trotzdem: Seine Musik klingt nicht alt.
+
+Warum?
+
+\subsection*{Die Zeitlosigkeit des Schmerzes}
+
+Robert Johnson sang über Einsamkeit, Verlust, Sehnsucht, Angst. Diese Gefühle ändern sich nicht. Ein Teenager in Tokio 2025 fühlt dieselbe Einsamkeit wie ein Wanderarbeiter in Mississippi 1936.
+
+Die Technologie ändert sich. Die Gefühle bleiben.
+
+\subsection*{Der Einfluss}
+
+Wenn du heute Rockmusik hörst, hörst du Robert Johnson -- auch wenn du es nicht weißt.
+
+\textbf{Die Rolling Stones} nahmen ``Love in Vain'' und ``Stop Breakin' Down Blues'' auf. Keith Richards sagte: ``Robert Johnson war wie ein Blitz in der Nacht.''
+
+\textbf{Eric Clapton} nannte Robert Johnson ``den wichtigsten Blues-Musiker, der je gelebt hat.'' Er nahm ein ganzes Album mit Robert-Johnson-Covers auf (``Me and Mr. Johnson'', 2004).
+
+\textbf{Led Zeppelin} bauten ``Traveling Riverside Blues'' in ihre Shows ein. Der Riff von ``The Lemon Song'' kommt direkt von Robert Johnson.
+
+\textbf{The White Stripes} coverten ``Stop Breakin' Down''. Jack White nannte Robert Johnson einen der wichtigsten Einflüsse auf seine Musik.
+
+\begin{stelldirvor}
+Stell dir eine Welt ohne Robert Johnson vor. Keine Rolling Stones (sie benannten sich nach einem Muddy-Waters-Song, aber Muddy lernte von Robert). Kein Led Zeppelin (ihr Sound kam aus dem Blues). Kein Eric Clapton (er entdeckte den Blues durch Robert Johnson).
+
+Eine andere Welt. Eine stillere Welt.
+\end{stelldirvor}
+
+\subsection*{Die DNA der Popmusik}
+
+Robert Johnsons Einfluss geht über direktes Covern hinaus. Er etablierte Muster, die in der gesamten Popmusik weiterleben:
+
+\textbf{Der Gitarrenheld:} Die Idee, dass ein einzelner Gitarrist eine ganze Welt erschaffen kann -- das kommt von Robert Johnson und den Delta-Bluesmen.
+
+\textbf{Der 27 Club:} Robert Johnson starb mit 27. Jimi Hendrix, Janis Joplin, Jim Morrison, Kurt Cobain, Amy Winehouse -- alle starben mit 27. Der Mythos des tragischen, früh verstorbenen Genies beginnt hier.
+
+\textbf{Der Deal mit dem Teufel:} Die Idee, dass wahre Kunst einen Preis hat. Dass Genie und Zerstörung zusammengehören. Das ist Robert Johnsons Legende.
+
+\subsection*{Was bleibt}
+
+In 100 Jahren wird man Robert Johnson noch hören. Die Aufnahmen werden alt sein, verknistert, historisch. Aber die Emotion wird bleiben.
+
+Weil gute Musik nicht altert. Sie wartet nur auf neue Ohren.
+
+\newpage
+
+% ============================================
+% DIE UNSICHTBAREN HELDEN
+% ============================================
+
+\section*{Die unsichtbaren Helden}
+\addcontentsline{toc}{section}{Die unsichtbaren Helden}
+
+Robert Johnson spielte allein. Aber hinter seinen Aufnahmen standen Menschen, ohne die wir heute nichts von ihm wüssten.
+
+\subsection*{Ernie Oertle -- Der Scout}
+
+Ernie Oertle arbeitete als ``Talent Scout'' für ARC (American Record Corporation). Sein Job: durch den Süden fahren und talentierte schwarze Musiker finden.
+
+Irgendwann -- wir wissen nicht genau wann oder wie -- hörte Oertle von Robert Johnson. Er fand ihn. Er überzeugte ihn, nach San Antonio zu kommen.
+
+Ohne Oertle hätte Robert Johnson nie aufgenommen. Er wäre heute ein vergessener Name, erwähnt vielleicht in den Erinnerungen von Son House oder Johnny Shines. Nichts mehr.
+
+\subsection*{Don Law -- Der Produzent}
+
+Don Law leitete die Aufnahme-Sessions in San Antonio und Dallas. Er war Engländer -- ein ungewöhnlicher Hintergrund für jemanden, der amerikanischen Blues aufnahm.
+
+Law erinnerte sich später an Robert Johnson: ``Er war nervös. Er wollte nicht, dass wir ihn ansahen. Er stellte sich in die Ecke und spielte zur Wand.''
+
+Law ließ ihn. Er verstand, dass manche Künstler Raum brauchen. Er drängte nicht, er dirigierte nicht. Er ließ Robert Johnson sein, wer er war.
+
+Das war seine größte Leistung: Er stand nicht im Weg.
+
+\begin{achteaufbox}
+Ein guter Produzent weiß, wann er eingreifen muss -- und wann nicht. Don Law erkannte, dass Robert Johnson keine Produktion brauchte. Er brauchte nur ein Mikrofon und Stille.
+\end{achteaufbox}
+
+\subsection*{Die Ingenieure in San Antonio}
+
+Wir kennen ihre Namen nicht. Sie waren Techniker, keine Künstler. Ihre Aufgabe: die Mikrofone aufstellen, die Aufnahme starten, die Wachsmatrizen sichern.
+
+Die Aufnahmen sind nicht perfekt. Es rauscht, es knackt, die Balance stimmt nicht immer. Aber sie funktionieren. Sie fangen ein, was Robert Johnson war.
+
+Diese namenlosen Techniker bewahrten einen Geist für die Ewigkeit.
+
+\subsection*{Frank Driggs -- Der Wiederentdecker}
+
+1961 stellte Frank Driggs bei Columbia Records die Compilation ``King of the Delta Blues Singers'' zusammen. Er wählte die 16 Songs aus. Er schrieb die Liner Notes. Er überzeugte das Label, diese alte, vergessene Musik neu zu veröffentlichen.
+
+Ohne Driggs wäre Robert Johnson in den Archiven verschwunden. Die Bänder hätten in einem Lager gelegen, ungehört, vergessen.
+
+Driggs gab Robert Johnson ein zweites Leben.
+
+\begin{erinnerung}
+\textbf{Die Kette:} Oertle fand ihn. Law nahm ihn auf. Die Techniker bewahrten die Aufnahmen. Driggs veröffentlichte sie neu.
+
+Jeder Link in dieser Kette war notwendig. Wenn einer gefehlt hätte, wüssten wir heute nichts von Robert Johnson.
+
+So funktioniert Geschichte: nicht nur durch Genies, sondern durch die Menschen, die Genies erkennen und bewahren.
+\end{erinnerung}
+
+\newpage
+
+% ============================================
+% EMPFOHLENE VERSIONEN
+% ============================================
+
+\section*{Empfohlene Versionen}
+\addcontentsline{toc}{section}{Empfohlene Versionen}
+
+Es gibt verschiedene Ausgaben von Robert Johnsons Musik. Welche sollst du hören?
+
+\subsection*{Die beste Version}
+
+\textbf{``The Complete Recordings''} (Columbia/Legacy, 1990)
+
+Alle 29 Songs, alle 41 Takes. Remastered von Steve Lasker, dem führenden Experten für frühe Blues-Aufnahmen. Zwei CDs, umfangreiche Liner Notes.
+
+Das ist die definitive Ausgabe. Alles, was Robert Johnson je aufnahm, in der bestmöglichen Qualität.
+
+\subsection*{Alternativen}
+
+\textbf{``The Centennial Collection''} (Columbia/Legacy, 2011)
+
+Zum 100. Geburtstag neu remastered. Besserer Klang als die 1990er-Version. Weniger Rauschen, klarere Stimme.
+
+\textbf{Vorteil:} Modernere Technik.\\
+\textbf{Nachteil:} Manche finden den Sound ``zu sauber'' -- das Rauschen gehört zum Mythos.
+
+\textbf{``King of the Delta Blues Singers''} (Columbia, 1961)
+
+Die Original-Compilation, die alles startete. 16 Songs. Das Album, das Eric Clapton und Keith Richards entdeckten.
+
+\textbf{Vorteil:} Historisch korrekt. So hörten es die Menschen 1961.\\
+\textbf{Nachteil:} Unvollständig. Warum nur 16 Songs hören, wenn du alle 29 haben kannst?
+
+\subsection*{Streaming}
+
+Alle großen Streaming-Dienste (Spotify, Apple Music, Tidal) haben die ``Complete Recordings''. Die Qualität ist gut genug für den Anfang.
+
+\textbf{Tipp:} Hör mit Kopfhörern. Die Aufnahmen sind leise und detailreich -- Lautsprecher in einem lauten Raum verschlucken zu viel.
+
+\subsection*{Vinyl}
+
+Wenn du Vinyl hörst: Achte auf moderne Pressungen (nach 1990). Alte Pressungen haben oft schlechte Überspielungen von den Original-Schellackplatten.
+
+\textbf{Vorsicht:} Budget-Compilations (``20 Greatest Blues Hits'' etc.) haben oft miserable Qualität. Spar lieber für die richtige Ausgabe.
+
+\begin{erinnerung}
+\textbf{Das Rauschen}
+
+Robert Johnsons Aufnahmen rauschen. Das liegt an der Technik von 1936 -- Wachsmatrizen, primitive Mikrofone, kein Mehrspurverfahren.
+
+Manche Remaster versuchen, das Rauschen zu entfernen. Das Ergebnis klingt oft steril, leblos.
+
+Das Rauschen ist Teil der Erfahrung. Es erinnert dich: Das ist alt. Das ist echt. Das ist ein Geist aus einer anderen Zeit.
+\end{erinnerung}
+
+\newpage
+
+\section*{Glossar}
+\addcontentsline{toc}{section}{Glossar}
+
+\textbf{Blue Notes} -- Töne zwischen den ``normalen'' Tönen. Sie geben dem Blues seinen traurigen, sehnsuchtsvollen Klang.
+
+\textbf{Delta Blues} -- Die älteste Form des Blues. Ein Mann, eine Gitarre, meist akustisch. Entstanden im Mississippi-Delta.
+
+\textbf{Jim Crow} -- Gesetze, die Schwarze und Weiße in den USA trennten (ca. 1870-1965). Besonders brutal im Süden.
+
+\textbf{Juke Joint} -- Illegale Kneipen für Schwarze im Süden. Hier wurde Blues gespielt, getanzt, getrunken.
+
+\textbf{Sharecropping} -- System nach der Sklaverei: Schwarze Bauern bearbeiteten Land und gaben die Hälfte der Ernte ab. De facto eine Form der Schuldknechtschaft.
+
+\textbf{Slide-Gitarre} -- Spieltechnik, bei der ein Objekt (Glasflasche, Metallrohr) über die Saiten gleitet. Erzeugt einen weinenden, stöhnenden Ton.
+
+\textbf{Race Records} -- Bezeichnung der Musikindustrie für Musik von Schwarzen für Schwarze (ca. 1920-1950).
+
+\textbf{78er} -- Schellackplatten, die sich mit 78 Umdrehungen pro Minute drehten. Standard bis ca. 1950.
+
+\newpage
+
+\section*{Zeitleiste}
+\addcontentsline{toc}{section}{Zeitleiste}
+
+\begin{tabular}{ll}
+\toprule
+\textbf{Datum} & \textbf{Ereignis} \\
+\midrule
+8. Mai 1911 & Robert Johnson wird geboren (wahrscheinlich) \\
+ca. 1930 & Erste Versuche, Gitarre zu spielen \\
+1931-32 & Verschwindet für 1-2 Jahre, lernt bei Ike Zimmerman \\
+1932 & Kehrt zurück als Meister der Gitarre \\
+1936-1938 & Reist durch den Süden, spielt in Juke Joints \\
+23.-27. Nov. 1936 & Erste Recording Session, San Antonio (16 Songs) \\
+19.-20. Juni 1937 & Zweite Recording Session, Dallas (13 Songs) \\
+16. August 1938 & Stirbt in Greenwood, Mississippi (27 Jahre alt) \\
+\midrule
+1961 & ``King of the Delta Blues Singers'' erscheint \\
+1990 & ``The Complete Recordings'' Box-Set erscheint \\
+1994 & Briefmarke zu seinen Ehren \\
+2003 & Auf Platz 5 der ``100 Greatest Guitarists'' (Rolling Stone) \\
+\bottomrule
+\end{tabular}
+
+\newpage
+
+% ============================================
+% QUELLEN UND LITERATUR
+% ============================================
+
+\section*{Quellen und Literatur}
+\addcontentsline{toc}{section}{Quellen und Literatur}
+
+\textbf{Bücher:}
+\begin{itemize}[leftmargin=2em]
+\item Peter Guralnick: \textit{Searching for Robert Johnson}. Dutton, 1989.\\
+{\small Das Standardwerk. Guralnick reiste durch Mississippi und sprach mit allen, die Robert Johnson noch gekannt hatten. Kurz, präzise, bewegend.}
+
+\item Elijah Wald: \textit{Escaping the Delta: Robert Johnson and the Invention of the Blues}. Amistad, 2004.\\
+{\small Wald stellt den Mythos in Frage und zeigt den Menschen dahinter. Kontrovers, aber wichtig.}
+
+\item Barry Lee Pearson \& Bill McCulloch: \textit{Robert Johnson: Lost and Found}. University of Illinois Press, 2003.\\
+{\small Die detaillierteste Biografie. Neue Dokumente, neue Interviews, neue Erkenntnisse.}
+
+\item Tom Graves: \textit{Crossroads: The Life and Afterlife of Blues Legend Robert Johnson}. DaCapo Press, 2008.\\
+{\small Fokus auf den Mythos und seinen Einfluss auf spätere Musiker.}
+\end{itemize}
+
+\textbf{Dokumentarfilme:}
+\begin{itemize}[leftmargin=2em]
+\item \textit{The Search for Robert Johnson} (1992, Regie: Chris Hunt)\\
+{\small John Hammond Jr. reist durch Mississippi auf den Spuren von Robert Johnson. Interviews mit Son House und Johnny Shines.}
+
+\item \textit{Can't You Hear the Wind Howl? The Life and Music of Robert Johnson} (1998, Regie: Peter Meyer)\\
+{\small Spielfilmszenen gemischt mit Dokumentation. Danny Glover als Erzähler.}
+
+\item \textit{The Devil's Music -- 1920s-1940s} (BBC, 1976)\\
+{\small Teil der Serie über die Geschichte der populären Musik. Enthält wichtige Interviews.}
+\end{itemize}
+
+\textbf{Online-Ressourcen:}
+\begin{itemize}[leftmargin=2em]
+\item \textbf{Delta Haze Corporation} (deltahaze.com)\\
+{\small Offizielle Nachlassverwaltung. Informationen, Bilder, Diskografie.}
+
+\item \textbf{Library of Congress -- Alan Lomax Archive}\\
+{\small Frühe Field Recordings aus dem Mississippi-Delta, darunter Aufnahmen von Robert Johnsons Zeitgenossen.}
+\end{itemize}
+
+\newpage
+
+\section*{Bildnachweis}
+\addcontentsline{toc}{section}{Bildnachweis}
+
+\textit{Dieses Buch verwendet Platzhalter für historische Fotografien. Für die endgültige Version werden gemeinfreie Bilder aus folgenden Quellen verwendet:}
+
+\textbf{Library of Congress:}
+\begin{itemize}
+\item Farm Security Administration/Office of War Information Collection -- Fotografien des Mississippi-Delta in den 1930er Jahren
+\item Dorothea Lange, Walker Evans -- Sharecropper, Baumwollfelder, ländliche Armut
+\end{itemize}
+
+\textbf{Wikimedia Commons:}
+\begin{itemize}
+\item Jim Crow-Schilder
+\item Historische Aufnahmen von Juke Joints
+\end{itemize}
+
+\textit{Die zwei bekannten Fotos von Robert Johnson sind urheberrechtlich komplex und werden hier nicht reproduziert.}
+
+\vfill
+
+\begin{center}
+\rule{0.4\textwidth}{0.4pt}
+
+\vspace{1em}
+
+Für meine Kinder mit {\color{deltabrown}\heartsuit}
+
+\vspace{0.5cm}
+
+{\small Dieses Buch ist ein Geschenk\\
+und darf und soll weitergereicht werden.}
+
+\vspace{1em}
+
+\textit{``I went to the crossroad, fell down on my knees.''}\\[0.3em]
+{\small--- Robert Johnson, 1936}
+
+\vspace{2em}
+
+\textbf{Blues-Trilogie: Buch 1 von 3}
+
+\vspace{0.5em}
+
+{\small Weiter mit Muddy Waters (1960)}
+\end{center}
+
+\end{document}

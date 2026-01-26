@@ -1,0 +1,1466 @@
+\documentclass[11pt,a4paper]{book}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[ngerman]{babel}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{hyperref}
+\usepackage{booktabs}
+\usepackage{tcolorbox}
+\usepackage{fontspec}
+\usepackage{setspace}
+\usepackage{epigraph}
+
+% Farben für das Blues-Buch
+\definecolor{bluesblau}{RGB}{0,51,102}
+\definecolor{bluesdunkel}{RGB}{25,25,50}
+\definecolor{bluesgold}{RGB}{212,175,55}
+\definecolor{bluesrot}{RGB}{139,0,0}
+\definecolor{bluescreme}{RGB}{255,253,240}
+
+% Album-spezifische Farben
+\definecolor{deltabraun}{RGB}{101,67,33}
+\definecolor{deltasand}{RGB}{194,178,128}
+\definecolor{chicagoblau}{RGB}{0,51,102}
+\definecolor{chicagosilber}{RGB}{192,192,192}
+\definecolor{regalgold}{RGB}{212,175,55}
+
+\geometry{margin=2.5cm, headheight=24pt}
+\addtolength{\topmargin}{-10pt}
+
+% Bildpfad
+\graphicspath{{blues_images/}}
+
+% Kapitel-Styling
+\titleformat{\chapter}[display]
+  {\normalfont\huge\bfseries\color{bluesdunkel}}
+  {\chaptertitlename\ \thechapter}{20pt}{\Huge}
+\titleformat{\section}
+  {\normalfont\Large\bfseries\color{bluesblau}}
+  {\thesection}{1em}{}
+\titleformat{\subsection}
+  {\normalfont\large\bfseries\color{bluesdunkel}}
+  {\thesubsection}{1em}{}
+
+% Header/Footer
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[LE,RO]{\textcolor{bluesblau}{\thepage}}
+\fancyhead[LO]{\textcolor{bluesblau}{\rightmark}}
+\fancyhead[RE]{\textcolor{bluesblau}{Hören Lernen -- Blues}}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{bluesgold}\leaders\hrule height \headrulewidth\hfill}}
+
+% Custom Boxes
+\newtcolorbox{geschichtebox}{
+  colback=bluescreme,
+  colframe=bluesblau,
+  fonttitle=\bfseries,
+  title=Historischer Kontext
+}
+
+\newtcolorbox{erinnerungbox}{
+  colback=bluesgold!15,
+  colframe=bluesdunkel,
+  fonttitle=\bfseries
+}
+
+\newtcolorbox{achteaufbox}{
+  colback=bluesrot!10,
+  colframe=bluesrot,
+  fonttitle=\bfseries,
+  title=ACHTE AUF
+}
+
+\newtcolorbox{mythosbox}{
+  colback=bluesdunkel!10,
+  colframe=bluesdunkel,
+  fonttitle=\bfseries,
+  title=Der Mythos
+}
+
+\newtcolorbox{stelldirvor}{
+  colback=bluesblau!10,
+  colframe=bluesblau,
+  fonttitle=\bfseries,
+  title=Stell dir vor
+}
+
+\newtcolorbox{lucillebox}{
+  colback=regalgold!25,
+  colframe=regalgold!80!black,
+  fonttitle=\bfseries,
+  title=Lucille spricht
+}
+
+\newtcolorbox{albumbox}[1][]{
+  colback=bluesgold!10,
+  colframe=bluesgold,
+  fonttitle=\bfseries,
+  title=#1
+}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=bluesblau,
+  urlcolor=bluesdunkel
+}
+
+\begin{document}
+
+% ============================================
+% TITELSEITE
+% ============================================
+
+\begin{titlepage}
+\centering
+\vspace*{1cm}
+
+{\small HÖREN LERNEN}
+
+\vspace{0.5cm}
+
+\rule{\textwidth}{1pt}
+
+\vspace{1.5cm}
+
+{\fontsize{50}{60}\selectfont\bfseries\color{bluesdunkel} BLUES}
+
+\vspace{0.5cm}
+
+{\Large Von der Kreuzung zur Krönung}
+
+\vspace{1cm}
+
+\rule{0.6\textwidth}{0.4pt}
+
+\vspace{1.5cm}
+
+{\large Drei Alben. Drei Jahrzehnte. Eine Reise.}
+
+\vspace{2cm}
+
+\begin{tabular}{c}
+\textbf{I. Robert Johnson} -- King of the Delta Blues Singers (1936-37)\\[0.3cm]
+\textbf{II. Muddy Waters} -- At Newport 1960\\[0.3cm]
+\textbf{III. B.B. King} -- Live at the Regal (1964)\\
+\end{tabular}
+
+\vspace{2cm}
+
+{\color{bluesrot}\textit{``The blues is a feeling.''}\\[0.2cm]
+-- B.B. King}
+
+\vfill
+
+Für Menschen, die verstehen wollen, woher die Musik kommt
+
+\end{titlepage}
+
+% ============================================
+% VORWORT / WIDMUNG
+% ============================================
+
+\newpage
+\thispagestyle{empty}
+\vspace*{5cm}
+
+\begin{center}
+\textit{Für alle, die wissen wollen,}\\[0.3cm]
+\textit{woher der Schmerz kommt --}\\[0.3cm]
+\textit{und die Schönheit.}
+\end{center}
+
+\newpage
+
+% ============================================
+% INHALTSVERZEICHNIS
+% ============================================
+
+\tableofcontents
+
+\newpage
+
+% ============================================
+% EINFÜHRUNG: WAS IST BLUES?
+% ============================================
+
+\chapter*{Einführung: Was ist Blues?}
+\addcontentsline{toc}{chapter}{Einführung: Was ist Blues?}
+
+\begin{center}
+\includegraphics[width=0.8\textwidth]{cotton_field.jpg}
+
+\textit{Mississippi Delta -- wo alles begann}\\
+\textit{Foto: Library of Congress, gemeinfrei}
+\end{center}
+
+\vspace{1cm}
+
+Blues ist keine Musikrichtung. Blues ist ein Gefühl.
+
+Ein Gefühl, das entsteht, wenn du alles verloren hast -- und trotzdem singst. Wenn du weißt, dass morgen nicht besser wird -- und trotzdem aufstehst. Wenn die Welt dich behandelt wie Dreck -- und du ihr sagst: Ich bin immer noch hier.
+
+Blues ist die Musik der Menschen, die keine andere Wahl hatten, als zu überleben.
+
+\section*{Die Wurzeln}
+
+Blues entstand im Mississippi-Delta in den Jahrzehnten nach der Sklaverei. Schwarze Amerikaner -- gerade erst ``frei'', aber immer noch arm, immer noch unterdrückt, immer noch gefangen in einem System, das sie klein halten wollte -- nahmen die Musik ihrer Vorfahren und machten etwas Neues daraus.
+
+Die Wurzeln:
+
+\textbf{Field Hollers} -- Rufe über die Baumwollfelder. Arbeitsgesänge. Rhythmen, die den Schmerz der Arbeit erträglicher machten.
+
+\textbf{Spirituals} -- Kirchenlieder. Die Hoffnung auf ein besseres Leben nach dem Tod. Oder die versteckte Hoffnung auf Flucht.
+
+\textbf{Afrikanische Traditionen} -- Rhythmen, Tonleitern, Geschichten. Das, was über Generationen der Sklaverei überlebt hatte.
+
+Aus diesen Zutaten entstand der Blues. Eine Musik, die traurig klingt -- aber eigentlich eine Überlebensstrategie ist.
+
+\section*{Die Formel}
+
+Blues ist einfach. Zwölf Takte. Drei Akkorde. Eine Zeile, wiederholt, dann die Antwort.
+
+\begin{center}
+\textit{Woke up this morning, blues all around my bed} (I)\\
+\textit{Woke up this morning, blues all around my bed} (I)\\
+\textit{Went to eat my breakfast, blues was in my bread} (V-I)
+\end{center}
+
+Das ist die Formel. AAB. Aussage, Wiederholung, Auflösung.
+
+Aber die Formel ist nur das Gerüst. Was zählt, ist, was du hineinlegst. Dein Schmerz. Deine Geschichte. Dein Leben.
+
+\section*{Die Blue Notes}
+
+Was macht Blues ``bluesig''? Die Blue Notes.
+
+In der westlichen Musik gibt es Dur (fröhlich) und Moll (traurig). Blues ist weder noch. Blues verwendet Töne \textit{zwischen} den normalen Tönen -- die dritte und siebte Stufe der Tonleiter, leicht nach unten gebogen.
+
+Diese Töne klingen ``falsch'' in klassischer Musik. Im Blues klingen sie richtig. Sie klingen nach Sehnsucht, nach Schmerz, nach etwas, das man nicht in Worte fassen kann.
+
+\section*{Die drei Stadien}
+
+Dieses Buch erzählt die Geschichte des Blues in drei Kapiteln -- drei Alben, drei Jahrzehnte, drei Stufen der Entwicklung:
+
+\begin{albumbox}[I. Robert Johnson -- King of the Delta Blues Singers (1936-37)]
+\textbf{Der Ursprung.} Ein Mann, eine Gitarre, eine Legende. Akustischer Delta Blues in seiner reinsten Form. Die Kreuzung, an der alles begann.
+\end{albumbox}
+
+\begin{albumbox}[II. Muddy Waters -- At Newport 1960]
+\textbf{Die Transformation.} Der Blues verlässt den Süden, kommt nach Chicago, wird elektrisch. Er erreicht ein neues Publikum -- und verändert die Welt.
+\end{albumbox}
+
+\begin{albumbox}[III. B.B. King -- Live at the Regal (1964)]
+\textbf{Die Krönung.} Der Blues wird zur Kunstform, zur perfekten Live-Performance. Der König auf seinem Thron.
+\end{albumbox}
+
+\section*{Warum diese drei?}
+
+Es gibt tausende Blues-Alben. Warum diese drei?
+
+Weil sie eine \textbf{Linie} bilden. Robert Johnson beeinflusste Muddy Waters -- sie kannten sich persönlich. Muddy Waters beeinflusste B.B. King -- und alle, die nach ihm kamen. Diese drei Männer sind die direkte Verbindung von den Baumwollfeldern des Deltas zur Weltbühne.
+
+Und weil sie drei verschiedene \textbf{Aspekte} des Blues zeigen:
+
+\begin{itemize}
+\item \textbf{Robert Johnson}: Der Blues als persönlicher Exorzismus. Allein mit seinen Dämonen.
+\item \textbf{Muddy Waters}: Der Blues als kollektive Energie. Die Band, der Groove, die Kraft.
+\item \textbf{B.B. King}: Der Blues als Kommunikation. Der Dialog mit dem Publikum.
+\end{itemize}
+
+Drei Wege, dieselbe Wahrheit zu sagen.
+
+\section*{Wie du dieses Buch nutzen solltest}
+
+Lies nicht nur -- \textbf{höre}.
+
+Jedes Kapitel gehört zu einem Album. Besorge das Album (Streaming, CD, Vinyl -- egal). Lies die Einführung. Dann höre. Lies weiter. Höre wieder.
+
+Die Timecodes im Text beziehen sich auf echte Stellen im Album. Bei ``3:42'' passiert wirklich etwas bei 3:42. Folge ihnen. Höre genau hin.
+
+Am Ende wirst du nicht nur drei Alben kennen. Du wirst verstehen, woher eine ganze Musikrichtung kommt -- und warum sie bis heute lebt.
+
+\vspace{1cm}
+
+\begin{center}
+\textit{``The blues tells a story. Every line of the blues has a meaning.''}\\[0.2cm]
+-- John Lee Hooker
+\end{center}
+
+\newpage
+
+% ============================================
+% DIE BLUES-ZEITLEISTE (ÜBERBLICK)
+% ============================================
+
+\chapter*{Die Blues-Zeitleiste}
+\addcontentsline{toc}{chapter}{Die Blues-Zeitleiste}
+
+\begin{center}
+\begin{tabular}{lp{10cm}}
+\toprule
+\textbf{Jahr} & \textbf{Ereignis} \\
+\midrule
+\textit{ca. 1900} & \textit{Blues entsteht im Mississippi-Delta} \\
+\midrule
+1911 & Robert Johnson wird geboren \\
+1913 & Muddy Waters wird geboren \\
+1920 & Erste Blues-Schallplatten (Mamie Smith) \\
+1925 & B.B. King wird geboren \\
+\midrule
+\textbf{1936-37} & \textbf{Robert Johnson nimmt auf -- 29 Songs} \\
+1938 & Robert Johnson stirbt (27 Jahre alt) \\
+\midrule
+1943 & Muddy Waters zieht nach Chicago \\
+1948 & Muddy Waters' erster Hit \\
+1951 & B.B. King's erster Nr. 1 Hit \\
+\midrule
+\textbf{1960} & \textbf{Muddy Waters spielt Newport Folk Festival} \\
+1961 & ``King of the Delta Blues Singers'' erscheint \\
+\midrule
+1964 & British Invasion -- Rolling Stones spielen Blues \\
+\textbf{1964} & \textbf{B.B. King nimmt ``Live at the Regal'' auf} \\
+\midrule
+1970 & B.B. King: ``The Thrill Is Gone'' -- Crossover-Hit \\
+1983 & Muddy Waters stirbt \\
+2015 & B.B. King stirbt \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\vspace{1cm}
+
+\begin{center}
+\textit{28 Jahre von Robert Johnsons Aufnahmen bis zur British Invasion.}\\
+\textit{Eine direkte Linie von den Baumwollfeldern zum Rock'n'Roll.}
+\end{center}
+
+\newpage
+
+% ============================================
+% TEIL I: ROBERT JOHNSON
+% ============================================
+
+\part{Robert Johnson\\King of the Delta Blues Singers\\(1936-37)}
+
+\begin{center}
+\vspace{2cm}
+{\Large\textit{Der Ursprung. Der Mythos. Die Kreuzung.}}
+\vspace{1cm}
+
+29 Songs. 2 Sessions. Eine Legende.
+
+\vspace{2cm}
+
+\includegraphics[width=0.7\textwidth]{delta_crossroads.jpg}
+
+\textit{Mississippi Delta -- Plantage bei Clarksdale}\\
+\textit{Foto: Library of Congress, gemeinfrei}
+\end{center}
+
+\newpage
+
+\chapter{Bevor du beginnst}
+
+\textbf{Warnung: Dieser Mann ist ein Geist.}
+
+Robert Johnson starb 1938. Er war 27 Jahre alt. Er hinterließ 29 Songs, zwei Fotos und tausend Legenden.
+
+Niemand weiß genau, wie er aussah. Niemand weiß genau, wie er starb. Niemand weiß, wo sein Grab ist -- es gibt drei verschiedene Grabsteine, alle ``offiziell''.
+
+Was wir wissen: Er konnte Gitarre spielen wie kein anderer. Er konnte singen, als würde der Teufel selbst durch ihn sprechen. Und er verschwand, bevor irgendjemand verstand, was er war.
+
+\begin{mythosbox}
+Die Legende sagt: Robert Johnson ging um Mitternacht an eine Kreuzung im Mississippi-Delta. Dort traf er den Teufel. Er gab ihm seine Seele. Dafür bekam er die Fähigkeit, Blues zu spielen wie kein Mensch vor ihm.
+
+Das ist natürlich Unsinn.
+
+Oder?
+\end{mythosbox}
+
+\section{Was dieses Album ist}
+
+``King of the Delta Blues Singers'' erschien 1961 -- 23 Jahre nach Robert Johnsons Tod. Es ist eine Compilation von 16 seiner 29 aufgenommenen Songs.
+
+Dieses Album veränderte die Welt.
+
+Eric Clapton hörte es und sagte: ``Das ist der wichtigste Blues-Musiker, der je gelebt hat.'' Keith Richards hörte es und gründete eine Band. Bob Dylan hörte es und schrieb seine ersten Songs.
+
+\section{Wie du dieses Album hören solltest}
+
+\textbf{Erstes Hören:} Lies die Kapitel über die Welt von 1936. Dann höre das Album -- alle 16 Tracks, ohne Pause. Verstehe die Worte nicht (das Englisch ist alt, der Akzent schwer). Fühle nur die Stimme, die Gitarre, die Einsamkeit.
+
+\textbf{Zweites Hören:} Lies die Kapitel über Robert Johnson selbst. Verstehe, wer dieser Mann war -- soweit man das kann. Dann höre erneut. Jetzt hörst du einen Menschen, nicht einen Mythos.
+
+\textbf{Drittes Hören:} Lies die Track-Beschreibungen. Höre einzelne Songs, mehrmals. Folge den Timecodes. Jetzt beginnst du zu verstehen, was er mit der Gitarre macht.
+
+\textbf{Viertes Hören und alle weiteren:} Nachts. Allein. Mit Kopfhörern. Stell dir vor, es ist 1936 und du sitzt in einem Juke Joint im Mississippi-Delta.
+
+\begin{erinnerungbox}
+\textbf{Empfohlene Version:} Die Original-Compilation von 1961 oder das ``Complete Recordings'' Box-Set (1990). Die Aufnahmen sind alt und rauschen -- das gehört dazu.
+\end{erinnerungbox}
+
+% ----------------------------------------
+% DIE WELT
+% ----------------------------------------
+
+\chapter{Die Welt von 1936}
+
+\begin{center}
+\includegraphics[width=0.85\textwidth]{cotton_field.jpg}
+
+\textit{Mississippi Delta -- Baumwollfeld, 1939}\\
+\textit{Foto: Marion Post Wolcott, Library of Congress}
+\end{center}
+
+\section{Mississippi, 1936}
+
+Stell dir vor: Du bist schwarz. Du lebst in Mississippi. Es ist 1936.
+
+Das bedeutet:
+
+Du darfst nicht in denselben Restaurants essen wie Weiße. Du darfst nicht dieselben Toiletten benutzen. Du darfst nicht im selben Wartezimmer sitzen. Du darfst nicht im selben Bus sitzen -- außer ganz hinten.
+
+Wenn du einem Weißen auf dem Bürgersteig begegnest, gehst du auf die Straße. Wenn ein Weißer dich anspricht, sagst du ``Yes, Sir'' oder ``Yes, Ma'am''. Wenn du das nicht tust, kann es sein, dass du morgen tot bist.
+
+\begin{center}
+\includegraphics[width=0.6\textwidth]{colored_fountain.jpg}
+
+\textit{``Colored'' -- Trinkbrunnen für Schwarze, North Carolina, 1938}\\
+\textit{Foto: John Vachon, Library of Congress}
+\end{center}
+
+\begin{geschichtebox}
+\textbf{Jim Crow Laws}
+
+So hießen die Gesetze, die Schwarze und Weiße trennten. Sie galten von den 1870ern bis 1965 -- fast 100 Jahre. In Mississippi waren sie besonders brutal.
+
+``Jim Crow'' war eine rassistische Karikatur eines Schwarzen. Dass die Gesetze so hießen, zeigt, wie wenig sich Amerika für schwarze Menschen interessierte.
+\end{geschichtebox}
+
+\section{Das Delta}
+
+Das Mississippi-Delta ist kein Flussdelta. Es ist eine flache, fruchtbare Ebene zwischen dem Mississippi und dem Yazoo River. Hier wuchs Baumwolle. Hier arbeiteten Schwarze auf den Feldern -- erst als Sklaven, dann als ``Sharecropper''.
+
+Sharecropping war Sklaverei mit anderem Namen. Du bekamst ein Stück Land, Samen, Werkzeuge. Am Ende der Saison gabst du die Hälfte deiner Ernte dem Landbesitzer. Du bekamst nie genug, um die Schulden zu bezahlen. Du konntest nie gehen.
+
+Robert Johnson wurde hier geboren. Hier lernte er Blues.
+
+\section{Die Große Depression}
+
+1936 war das siebte Jahr der Großen Depression. Ein Viertel aller Amerikaner war arbeitslos. Im Süden war es noch schlimmer. Schwarze Arbeiter wurden zuerst entlassen.
+
+Die Menschen hatten nichts. Sie hatten Hunger. Sie hatten Angst.
+
+Aber sie hatten Musik.
+
+\section{Juke Joints}
+
+\begin{center}
+\includegraphics[width=0.7\textwidth]{juke_joint.jpg}
+
+\textit{Juke Joint im ländlichen Süden, 1930er Jahre}\\
+\textit{Foto: Library of Congress, FSA Collection}
+\end{center}
+
+Robert Johnson spielte in Juke Joints.
+
+Ein Juke Joint war eine Kneipe für Schwarze -- illegal, versteckt, gefährlich. Ein Raum mit einem Tresen, ein paar Stühlen, einer nackten Glühbirne. Hier wurde getrunken, getanzt, gespielt, geliebt, gestritten, manchmal gestorben.
+
+Der Musiker stand in der Ecke. Er spielte für Trinkgeld und Whiskey. Er spielte die ganze Nacht.
+
+\begin{stelldirvor}
+Du bist Robert Johnson. Du bist 25. Du trägst alles, was du besitzt, in einer Tasche. Du gehst von Stadt zu Stadt, von Juke Joint zu Juke Joint. Du schläfst, wo man dich lässt. Du isst, wenn jemand dich füttert. Du spielst jeden Abend für Leute, die betrunken sind, die tanzen wollen, die vergessen wollen.
+
+Du hast keine Adresse. Du hast keine Familie -- jedenfalls keine, die du siehst. Du hast keine Zukunft.
+
+Du hast nur deine Gitarre und deine Songs.
+\end{stelldirvor}
+
+% ----------------------------------------
+% DER MENSCH
+% ----------------------------------------
+
+\chapter{Robert Johnson: Der Mensch}
+
+\section{Was wir wissen}
+
+Fast nichts.
+
+Er wurde wahrscheinlich am 8. Mai 1911 geboren. Vielleicht auch 1912. In Hazlehurst, Mississippi. Vielleicht.
+
+Seine Mutter hieß Julia Ann Majors. Sie war verheiratet mit Charles Dodds, aber Robert war nicht sein Sohn. Der Vater war Noah Johnson -- ein Landarbeiter, eine Affäre, ein Skandal.
+
+Robert wuchs bei seiner Mutter auf, dann bei seinem Stiefvater, dann wieder bei seiner Mutter. Er wechselte die Schulen, die Städte, die Namen. Manchmal hieß er Robert Dodds. Manchmal Robert Spencer. Irgendwann Robert Johnson.
+
+\section{Der junge Robert}
+
+Er spielte zuerst Mundharmonika. Dann wollte er Gitarre lernen.
+
+Son House, der große Bluesman, erinnerte sich später: ``Robert Johnson? Der konnte nicht spielen. Der war schrecklich. Wir haben ihn ausgelacht.''
+
+Dann verschwand Robert für ein Jahr. Vielleicht zwei.
+
+Als er wiederkam, konnte er spielen wie kein anderer.
+
+\begin{mythosbox}
+Hier beginnt die Legende der Kreuzung.
+
+Robert Johnson verschwand als mittelmäßiger Gitarrist. Er kam zurück als Genie. Was passierte in der Zwischenzeit?
+
+Die Legende sagt: Er ging um Mitternacht an eine Kreuzung. Der Teufel erschien. Robert gab ihm seine Gitarre. Der Teufel stimmte sie. Robert gab ihm seine Seele. Der Teufel gab ihm die Fähigkeit, Blues zu spielen wie kein Mensch.
+
+Die Wahrheit ist wahrscheinlich: Er übte. Jeden Tag, jede Nacht. Er lernte von Ike Zimmerman, einem obskuren Gitarristen. Er hörte Platten. Er arbeitete.
+
+Aber die Legende ist besser.
+\end{mythosbox}
+
+\section{Der Mythos der Kreuzung}
+
+Die Kreuzung ist real. Sie ist in Clarksdale, Mississippi. Highway 61 kreuzt Highway 49.
+
+Heute steht dort ein Touristenschild. Es sagt: ``The Crossroads''. Gitarren aus der ganzen Welt werden dorthin gebracht. Menschen hoffen auf ein bisschen von Roberts Magie.
+
+Der Teufel im Blues war nicht der christliche Satan -- etwas Älteres. Eine Figur aus afrikanischen Geschichten, vermischt mit christlicher Symbolik. Der Teufel im Blues ist Freiheit. Er ist Rebellion. Er ist alles, was die weiße Gesellschaft verbot.
+
+\section{Die zwei Fotos}
+
+Von Robert Johnson existieren nur zwei Fotos. Zwei.
+
+Das bekanntere Foto: Robert in einem Anzug, eine Gitarre in der Hand, ein Lächeln auf den Lippen. Es wurde wahrscheinlich 1935 in einer Fotomaschine aufgenommen.
+
+Das zweite Foto: Robert mit einem Hut, eine Zigarette zwischen den Fingern. Sein Blick ist anders -- härter, müder. Dieses Foto tauchte erst 1986 auf.
+
+\begin{erinnerungbox}
+Stell dir vor: Du bist der einflussreichste Bluesman aller Zeiten. Die Rolling Stones, Led Zeppelin, Eric Clapton -- alle sagen, du hast ihr Leben verändert.
+
+Und alles, was von dir bleibt, sind zwei Fotos und 29 Songs.
+
+Das ist Robert Johnson. Ein Geist, der die Welt veränderte und fast spurlos verschwand.
+\end{erinnerungbox}
+
+% ----------------------------------------
+% DIE ENTSTEHUNG
+% ----------------------------------------
+
+\chapter{Die Entstehung}
+
+\section{Wie Robert Johnson entdeckt wurde}
+
+1936 arbeitete Ernie Oertle als Scout für ARC (American Record Corporation). Sein Job: talentierte schwarze Musiker finden und für Aufnahmen nach San Antonio bringen.
+
+Jemand erzählte ihm von Robert Johnson.
+
+Oertle fand ihn. Er bot ihm eine Aufnahme-Session an.
+
+Robert Johnson sagte ja.
+
+\section{Die Sessions: November 1936}
+
+Am 23. November 1936 betrat Robert Johnson ein Hotelzimmer in San Antonio, Texas. Raum 414 im Gunter Hotel.
+
+Es war kein richtiges Studio. ARC hatte einen Raum gemietet und ein paar Mikrofone aufgestellt. Mobile Aufnahme -- so machte man das damals im Süden.
+
+Don Law, der Produzent, erinnerte sich später: Robert war nervös. Er wollte nicht, dass man ihn beim Spielen ansah. Er stellte sich in die Ecke, Gesicht zur Wand, und spielte.
+
+So wurden einige der wichtigsten Blues-Aufnahmen aller Zeiten gemacht: Ein Mann, allein, Gesicht zur Wand in eine Hotelzimmerecke singend.
+
+\begin{achteaufbox}
+Wenn du die Aufnahmen hörst, hörst du manchmal das Zimmer. Nachhall von den Wänden. Die Qualität ist nicht gut -- das war eine billige Aufnahme, schnell gemacht. Aber genau deshalb klingt es so roh, so direkt, so lebendig.
+\end{achteaufbox}
+
+In fünf Tagen nahm Robert Johnson 16 Songs auf. Darunter: ``Cross Road Blues'', ``Come On in My Kitchen'', ``Terraplane Blues'', ``Sweet Home Chicago''.
+
+\section{Die zweite Session: Juni 1937}
+
+Weil ``Terraplane Blues'' sich verkaufte, wurde Robert zu einer zweiten Session eingeladen. Diesmal in Dallas.
+
+Dreizehn weitere Songs: ``Hellhound on My Trail'', ``Me and the Devil Blues'', ``Love in Vain''.
+
+Diese Songs waren dunkler. Der Tod war näher.
+
+Ein Jahr später war Robert Johnson tot.
+
+\section{Was bleibt}
+
+29 Songs. Ungefähr 80 Minuten Musik.
+
+Keine Konzertaufnahmen. Keine Interviews. Keine Filmaufnahmen.
+
+Nur diese 29 Songs, aufgenommen in zwei Hotelzimmern an sieben Tagen.
+
+% ----------------------------------------
+% DIE MUSIK
+% ----------------------------------------
+
+\chapter{Die Musik}
+
+Das Album ``King of the Delta Blues Singers'' (1961) enthält 16 Tracks:
+
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+\textbf{Nr.} & \textbf{Titel} & \textbf{Dauer} \\
+\midrule
+1 & Cross Road Blues & 2:30 \\
+2 & Terraplane Blues & 2:53 \\
+3 & Come On in My Kitchen & 2:52 \\
+4 & Walking Blues & 2:50 \\
+5 & Last Fair Deal Gone Down & 2:38 \\
+6 & 32-20 Blues & 2:50 \\
+7 & Kindhearted Woman Blues & 2:40 \\
+8 & If I Had Possession Over Judgment Day & 2:50 \\
+9 & Preaching Blues & 2:52 \\
+10 & When You Got a Good Friend & 2:45 \\
+11 & Rambling on My Mind & 2:45 \\
+12 & Stones in My Passway & 2:43 \\
+13 & Traveling Riverside Blues & 2:39 \\
+14 & Milkcow's Calf Blues & 2:37 \\
+15 & Me and the Devil Blues & 2:38 \\
+16 & Hellhound on My Trail & 2:50 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Gesamtlänge: ca. 44 Minuten}
+
+\section{Cross Road Blues}
+
+\textit{Dauer: 2:30 $\cdot$ Track 1}
+
+Der Song, der den Mythos begründete.
+
+\textbf{0:00} Gitarre, sofort. Keine Einleitung. Robert fällt direkt in den Song. Der Rhythmus ist rastlos, getrieben.
+
+\textbf{0:10} Die Stimme. ``I went to the crossroad, fell down on my knees.'' Hoch, fast flehend. Er klingt nicht cool -- er klingt verzweifelt.
+
+\begin{achteaufbox}
+Die Gitarre spielt Bass, Rhythmus und Melodie gleichzeitig. Hör genau hin -- das klingt wie zwei Instrumente. Es ist nur Robert, allein.
+\end{achteaufbox}
+
+\textbf{0:45} ``I asked the Lord above, have mercy now, save poor Bob if you please.'' Er nennt sich selbst beim Namen. Das ist persönlich.
+
+\textbf{1:45} ``The sun goin' down, boy, dark gon' catch me here.'' Die Angst. Nachts allein auf der Straße, als schwarzer Mann in Mississippi -- das war lebensgefährlich.
+
+\begin{mythosbox}
+Viele hören in diesem Song den Teufelspakt. Aber im Text gibt es keinen Teufel. Robert bittet den \textit{Lord} um Hilfe. Er will \textit{weg} von der Kreuzung, nicht hin.
+
+Der Mythos wurde später hineingelesen. Der Song selbst handelt von Einsamkeit und Angst.
+\end{mythosbox}
+
+\section{Come On in My Kitchen}
+
+\textit{Dauer: 2:52 $\cdot$ Track 3}
+
+Der traurigste Song der Welt.
+
+\textbf{0:00} Slide-Gitarre, langsam, weinend. Jede Note schmerzt.
+
+\textbf{0:12} ``Mmm, mmm, mmm, mmm.'' Keine Worte. Nur Laute. Manchmal reichen Worte nicht.
+
+\textbf{0:25} ``You better come on in my kitchen, baby, it's goin' to be rainin' outdoors.''
+
+\begin{achteaufbox}
+Die Slide-Gitarre. Robert spielte mit einem abgebrochenen Flaschenhals auf den Saiten. Der Ton gleitet, weint, stöhnt. Hör, wie die Gitarre zwischen den Gesangszeilen ``antwortet'' -- sie singt mit ihm.
+\end{achteaufbox}
+
+\textbf{0:50} ``The woman I love, took from my best friend.'' Verrat. Verlust.
+
+Er lädt jemanden in seine Küche ein. Aber niemand kommt.
+
+\section{Hellhound on My Trail}
+
+\textit{Dauer: 2:50 $\cdot$ Track 16}
+
+Der letzte Track des Albums. Der gruseligste Song, der je aufgenommen wurde.
+
+\textbf{0:00} Gitarre, hoch gestimmt, fast verstimmt. Falsche Töne -- absichtlich. Die Musik selbst klingt krank.
+
+\textbf{0:08} ``I got to keep movin', I got to keep movin'.'' Gehetzt. Getrieben.
+
+\textbf{0:45} ``And the day keeps on worryin' me, there's a hellhound on my trail.''
+
+Da ist er. Der Höllenhund. Der Teufel. Der Tod.
+
+\begin{mythosbox}
+Ein Jahr nach dieser Aufnahme war Robert Johnson tot. 27 Jahre alt.
+
+Hörte er den Höllenhund schon kommen? Oder erfand er ihn nur?
+
+Wir werden es nie wissen. Aber wenn du diesen Song hörst, um 3 Uhr morgens, allein -- dann glaubst du ihm.
+\end{mythosbox}
+
+% ----------------------------------------
+% DANACH
+% ----------------------------------------
+
+\chapter{Danach}
+
+\section{Der Tod}
+
+16. August 1938. Greenwood, Mississippi.
+
+Robert Johnson spielte in einem Juke Joint namens Three Forks. Eine Frau war dort -- die Frau des Besitzers. Robert hatte eine Geschichte mit ihr.
+
+Jemand gab ihm einen Drink. Whiskey. Vergiftet.
+
+Drei Tage später war er tot. 27 Jahre alt.
+
+Es gibt keinen Totenschein. Kein Krankenhaus-Register. Keine Polizeiakte.
+
+Robert Johnson verschwand so, wie er gelebt hatte: im Dunkeln.
+
+Es gibt drei Grabsteine für ihn. In drei verschiedenen Friedhöfen. Alle behaupten, echt zu sein. Keiner weiß, wo er wirklich liegt.
+
+\section{Die Wiederentdeckung}
+
+23 Jahre nach seinem Tod. 1961.
+
+Columbia Records veröffentlicht ``King of the Delta Blues Singers''. Eine Compilation seiner Aufnahmen. Das Album verkaufte sich schlecht. Aber die richtigen Leute hörten es.
+
+Bob Dylan, Eric Clapton, Keith Richards. Die Rolling Stones benannten sich nach einem Muddy-Waters-Song -- aber Muddy Waters lernte von Robert Johnson.
+
+\begin{erinnerungbox}
+Robert Johnson verkaufte zu Lebzeiten vielleicht 5.000 Platten. Fünfzig Jahre nach seinem Tod war er der einflussreichste Musiker des 20. Jahrhunderts.
+
+Er wusste es nie.
+\end{erinnerungbox}
+
+\newpage
+
+% ============================================
+% TEIL II: MUDDY WATERS
+% ============================================
+
+\part{Muddy Waters\\At Newport 1960}
+
+\begin{center}
+\vspace{2cm}
+{\Large\textit{Die Transformation. Der Blues wird elektrisch.}}
+\vspace{1cm}
+
+Der Moment, in dem zwei Welten kollidierten.
+
+\vspace{2cm}
+
+\includegraphics[width=0.7\textwidth]{chicago_southside.jpg}
+
+\textit{Chicago South Side -- Die Heimat des elektrischen Blues}\\
+\textit{Foto: Library of Congress}
+\end{center}
+
+\newpage
+
+\chapter{Bevor du beginnst}
+
+\begin{erinnerungbox}
+Du hast Robert Johnson gehört. Ein Mann, eine Gitarre, 1936. Delta Blues -- roh, akustisch, einsam.
+
+Jetzt ist es 1960. 24 Jahre später. Robert Johnson ist seit 22 Jahren tot.
+
+Aber sein Blues lebt. Er ist nach Norden gewandert. Er ist laut geworden. Er hat eine Band bekommen.
+
+Muddy Waters hat ihn mitgenommen.
+\end{erinnerungbox}
+
+\section{Was dieses Album ist}
+
+``At Newport 1960'' ist eine Live-Aufnahme vom Newport Folk Festival. 25 Minuten elektrischer Chicago Blues vor einem überwiegend weißen, jungen Publikum.
+
+Es ist der Moment, in dem zwei Welten kollidierten: der schwarze Blues aus den Clubs von Chicago und die weiße Folk-Szene aus den Colleges von New England.
+
+Das Publikum erwartete Akustikgitarren und sanfte Balladen. Muddy Waters gab ihnen elektrische Gitarren und rohen Blues.
+
+Sie liebten es.
+
+\section{Wie du dieses Album hören solltest}
+
+\textbf{Erstes Hören:} Lies die Einführung. Dann höre das Album komplett. Achte auf die Energie -- das ist live, das ist echt, das Publikum ist da.
+
+\textbf{Zweites Hören:} Lies die Kapitel über Muddy Waters' Leben. Verstehe, wie dieser Mann von Mississippi nach Chicago kam. Dann höre erneut.
+
+\textbf{Drittes Hören:} Lies die Track-Beschreibungen. Folge den Timecodes. Hör die Details -- die Gitarre, die Mundharmonika.
+
+\textbf{Viertes Hören:} Stell dir vor, du bist dort. 1960. In der Menge. Der Blues trifft dich zum ersten Mal.
+
+% ----------------------------------------
+% DIE WELT
+% ----------------------------------------
+
+\chapter{Die Welt von 1960}
+
+\section{Amerika 1960}
+
+Eine neue Dekade. Ein neuer Präsident (bald). Eine neue Generation.
+
+John F. Kennedy kandidiert für das Präsidentenamt. Die Bürgerrechtsbewegung ist in vollem Gang.
+
+Am 1. Februar 1960 -- fünf Monate vor dem Newport Festival -- setzten sich vier schwarze Studenten an eine ``Whites Only''-Theke in einem Woolworth's in Greensboro. Sie bestellten Kaffee. Sie wurden nicht bedient. Sie blieben sitzen.
+
+Die Sit-In-Bewegung war geboren.
+
+\section{Chicago: Die Stadt des Blues}
+
+\begin{center}
+\includegraphics[width=0.65\textwidth]{greyhound_segregation.jpg}
+
+\textit{Segregation im Greyhound Bus Terminal, 1943}\\
+\textit{Foto: Esther Bubley, Library of Congress}
+\end{center}
+
+Zwischen 1910 und 1970 verließen sechs Millionen Schwarze den Süden. Sie flohen vor Jim Crow, vor Lynchmorden, vor der Armut der Baumwollfelder.
+
+Sie gingen nach Norden: Chicago, Detroit, New York.
+
+Sie nahmen ihre Musik mit.
+
+Der Delta Blues war akustisch. Ein Mann, eine Gitarre. In Chicago war es laut. Fabriken, Autos, Menschen. Eine akustische Gitarre ging unter.
+
+Also wurde der Blues elektrisch.
+
+\section{Das Folk Revival}
+
+In den späten 1950ern entdeckten weiße College-Studenten die Folk-Musik. Pete Seeger, Joan Baez, bald Bob Dylan. Akustische Gitarren, politische Texte, Authentizität.
+
+Sie suchten nach ``echter'' Musik. Musik ohne Kommerz, ohne Plastik, ohne Lügen.
+
+Sie fanden den Blues.
+
+Das Newport Folk Festival begann 1959. Weißes Publikum, meist jung, meist gebildet. Sie kamen, um Authentizität zu hören.
+
+1960 luden sie Muddy Waters ein.
+
+\begin{stelldirvor}
+Du bist ein 20-jähriger College-Student aus Boston. Du hörst Pete Seeger, du liest Kerouac.
+
+Du sitzt auf einer Wiese in Newport. Ein schwarzer Mann betritt die Bühne. Er hat eine elektrische Gitarre. Hinter ihm: eine Band mit Verstärkern.
+
+Das ist nicht das, was du erwartet hast. Folk ist akustisch. Folk ist leise.
+
+Dann spielt er den ersten Akkord.
+
+Und alles, was du zu wissen glaubtest, explodiert.
+\end{stelldirvor}
+
+% ----------------------------------------
+% DER MENSCH
+% ----------------------------------------
+
+\chapter{Muddy Waters: Der Mensch}
+
+\section{Von Mississippi nach Chicago}
+
+Er wurde am 4. April 1913 als McKinley Morganfield geboren. In Rolling Fork, Mississippi. Im Herzen des Deltas.
+
+Seine Mutter starb, als er drei war. Seine Großmutter zog ihn auf. Sie nannte ihn ``Muddy'' -- weil er als Kind im Schlamm spielte.
+
+Er wuchs auf der Stovall Plantation auf. Baumwolle pflücken, Armut, Segregation. Das übliche Leben im Delta.
+
+Aber er hatte Musik. Mit sieben spielte er Mundharmonika. Mit siebzehn Gitarre. Er hörte die alten Bluesmen -- Son House, Charley Patton. Und Robert Johnson.
+
+\begin{erinnerungbox}
+Muddy Waters kannte Robert Johnson persönlich. Er sah ihn spielen in den Juke Joints von Mississippi. Er lernte von ihm.
+
+Als Robert Johnson 1938 starb, war Muddy 25. Er hatte gesehen, was möglich war. Jetzt musste er seinen eigenen Weg finden.
+\end{erinnerungbox}
+
+\section{Die Lomax-Aufnahmen}
+
+1941 kam Alan Lomax nach Mississippi. Er arbeitete für die Library of Congress und sammelte Folk-Musik.
+
+Er fand Muddy Waters.
+
+Die Aufnahmen, die Lomax machte, sind akustisch, roh, Delta Blues. Sie klingen wie Robert Johnson -- fast. Muddy war gut. Aber er war noch nicht Muddy Waters.
+
+1943 nahm er den Zug nach Chicago.
+
+\section{Chicago: Die Transformation}
+
+Muddy kam mit einer Gitarre und \$13 in der Tasche. Er arbeitete in einer Papierfabrik. Nachts spielte er in Clubs.
+
+Aber sein akustischer Delta Blues ging unter. Chicago war zu laut.
+
+1944 kaufte Muddy seine erste elektrische Gitarre. Ein billiges Modell. Aber laut.
+
+Er lernte, den Verstärker zu nutzen. Nicht nur lauter -- anders. Die elektrische Gitarre konnte Dinge, die die akustische nicht konnte. Sustain, Verzerrung, Feedback.
+
+Der Delta Blues wurde zum Chicago Blues.
+
+\section{Die Band}
+
+Delta Blues war Solokunst. Chicago Blues war Bandmusik.
+
+Muddy stellte eine Band zusammen: Little Walter an der Mundharmonika, Jimmy Rogers an der zweiten Gitarre, Otis Spann am Piano, Willie Dixon am Bass.
+
+Diese Band definierte Chicago Blues. Sie nahmen auf für Chess Records -- das wichtigste Blues-Label der Geschichte.
+
+\section{Die Hits}
+
+1948 nahm Muddy bei Chess auf. Die Singles wurden Hits -- in der schwarzen Community.
+
+``I Can't Be Satisfied'', ``Rollin' Stone'', ``Hoochie Coochie Man'', ``Got My Mojo Working''.
+
+Muddy Waters war ein Star -- aber nur in der schwarzen Welt. Weiße Amerikaner kannten ihn nicht.
+
+Bis Newport.
+
+% ----------------------------------------
+% DIE MUSIK
+% ----------------------------------------
+
+\chapter{Die Musik}
+
+Das Album enthält sieben Tracks:
+
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+\textbf{Nr.} & \textbf{Titel} & \textbf{Dauer} \\
+\midrule
+1 & I Got My Brand on You & 2:45 \\
+2 & I'm Your Hoochie Coochie Man & 3:19 \\
+3 & Baby, Please Don't Go & 2:59 \\
+4 & Soon Forgotten & 3:58 \\
+5 & Tiger in Your Tank & 3:27 \\
+6 & I Feel So Good & 3:11 \\
+7 & Got My Mojo Working & 5:14 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Gesamtlänge: ca. 25 Minuten}
+
+\section{I'm Your Hoochie Coochie Man}
+
+\textit{Dauer: 3:19 $\cdot$ Track 2}
+
+Der Klassiker. Geschrieben von Willie Dixon. Der Song, der den ``Stop-Time''-Rhythmus definierte.
+
+\textbf{0:00} Stop-Time. Die Band spielt -- Pause -- spielt -- Pause. Wie ein Herzschlag mit Unterbrechungen.
+
+\textbf{0:15} Muddy spricht mehr als er singt. ``The gypsy woman told my mother, before I was born...''
+
+\begin{achteaufbox}
+Der Stop-Time-Rhythmus. Die Musik stoppt, Muddy singt, die Musik setzt wieder ein.
+
+Dieser Rhythmus wurde tausendfach kopiert. Du hörst ihn in hundert Rock-Songs.
+\end{achteaufbox}
+
+\textbf{0:50} ``I'm your Hoochie Coochie Man!'' Die Band explodiert. Der Groove setzt ein.
+
+\textbf{2:00} Du hörst das Publikum. Sie klatschen, sie rufen. Sie verstehen.
+
+\section{Got My Mojo Working}
+
+\textit{Dauer: 5:14 $\cdot$ Track 7}
+
+Der Closer. Der Signature Song. Fünf Minuten pure Energie.
+
+\textbf{0:00} Sofort erkennbar. Das Riff. Der Beat. ``Got my mojo workin'...''
+
+\textbf{0:15} ``...but it just won't work on you!'' Das Paradox: Er hat die Macht, aber sie funktioniert nicht bei der einen Person, die er will.
+
+\textbf{1:30} Muddy improvisiert. Er redet, er ruft, er spielt mit den Worten.
+
+\textbf{2:00} Das Publikum klatscht mit. Du hörst es auf der Aufnahme. Sie sind dabei.
+
+\textbf{4:00} Die Menge tobt. Das ist keine höfliche Applaus -- das ist Ekstase.
+
+\begin{stelldirvor}
+Du bist im Publikum. Der Song geht weiter und weiter. Du klatschst, du bewegst dich.
+
+Muddy schaut ins Publikum. Er lächelt. Er weiß, dass er sie hat.
+
+Das ist Live-Musik. Das ist Blues. Das ist der Moment.
+\end{stelldirvor}
+
+% ----------------------------------------
+% DANACH
+% ----------------------------------------
+
+\chapter{Danach}
+
+\section{Was Newport veränderte}
+
+Vor Newport war Muddy ein Star in der schwarzen Welt. Nach Newport war er ein Star für alle.
+
+Die jungen Leute im Publikum gingen nach Hause und erzählten ihren Freunden. Sie kauften Platten. Sie lernten Gitarre.
+
+Fünf Jahre später gründeten englische Teenager, die Muddy Waters gehört hatten, Bands: The Rolling Stones, The Yardbirds, Fleetwood Mac.
+
+Der Blues wurde Rock. Und alles begann in Newport.
+
+\begin{erinnerungbox}
+Robert Johnson beeinflusste Muddy Waters.
+
+Muddy Waters beeinflusste die Rolling Stones.
+
+Die Rolling Stones beeinflussten... alle.
+
+Das ist die Linie. Vom Mississippi-Delta 1936 zur British Invasion 1964.
+\end{erinnerungbox}
+
+\section{Die letzten Jahre}
+
+Muddy Waters starb am 30. April 1983. Er war 70 Jahre alt.
+
+Er hatte alles gesehen: die Baumwollfelder von Mississippi, die Clubs von Chicago, die Festivals von Newport und Woodstock.
+
+Er hatte den Blues vom Delta nach Chicago gebracht, von schwarz nach weiß, von akustisch zu elektrisch, von den Juke Joints auf die Weltbühne.
+
+Ohne ihn wäre die Geschichte der populären Musik eine andere.
+
+\newpage
+
+% ============================================
+% TEIL III: B.B. KING
+% ============================================
+
+\part{B.B. King\\Live at the Regal\\(1964)}
+
+\begin{center}
+\vspace{2cm}
+{\Large\textit{Die Krönung. Der König auf seinem Thron.}}
+\vspace{1cm}
+
+Das beste Live-Blues-Album aller Zeiten.
+
+\vspace{2cm}
+
+\includegraphics[width=0.7\textwidth]{beale_street.jpg}
+
+\textit{Memphis -- Die Stadt, in der B.B. zum ``Blues Boy'' wurde}\\
+\textit{Foto: Library of Congress}
+\end{center}
+
+\newpage
+
+\chapter{Bevor du beginnst}
+
+\begin{erinnerungbox}
+\textbf{Robert Johnson} (1936-37): Der Ursprung. Akustisch. Der Mythos.
+
+\textbf{Muddy Waters} (1960): Die Transformation. Elektrisch. Chicago.
+
+Jetzt: \textbf{B.B. King} (1964). Die Perfektion. Der König auf seinem Thron.
+\end{erinnerungbox}
+
+\section{Was dieses Album ist}
+
+``Live at the Regal'' gilt als das beste Live-Blues-Album aller Zeiten. Vielleicht das beste Live-Album überhaupt.
+
+Eine Nacht. Ein Theater. Ein Mann und seine Gitarre -- er nannte sie Lucille. Und ein Publikum, das ihn liebte.
+
+\section{Warum dieses Album besonders ist}
+
+Es gibt tausende Live-Alben. Die meisten sind gut. Manche sind großartig.
+
+Dieses ist perfekt.
+
+Nicht perfekt im Sinne von ``fehlerfrei''. Perfekt im Sinne von: Alles stimmt. Die Band, die Songs, das Publikum, der Moment. B.B. King gibt alles. Das Publikum gibt alles zurück. Die Energie fließt hin und her, steigert sich, explodiert.
+
+36 Minuten. Eine Meisterklasse.
+
+% ----------------------------------------
+% DIE WELT
+% ----------------------------------------
+
+\chapter{Die Welt von 1964}
+
+\section{Amerika im November 1964}
+
+Ein Jahr zuvor war Kennedy erschossen worden. Amerika war noch im Schock.
+
+Aber es gab auch Hoffnung.
+
+\begin{center}
+\includegraphics[width=0.7\textwidth]{civil_rights_march.jpg}
+
+\textit{Bürgerrechtsmarsch, 1960er Jahre}\\
+\textit{Foto: Library of Congress}
+\end{center}
+
+Am 2. Juli 1964 -- fünf Monate vor diesem Konzert -- unterzeichnete Präsident Johnson den Civil Rights Act. Das wichtigste Bürgerrechtsgesetz seit dem Ende der Sklaverei.
+
+Jim Crow war offiziell tot. Das Gesetz war ein Anfang, nicht ein Ende. Aber es war ein Anfang.
+
+\section{Das Regal Theater}
+
+Das Regal Theater stand an der 47th Street in der South Side von Chicago. Es war das ``Apollo des Mittleren Westens'' -- das wichtigste Theater für schwarze Unterhaltung.
+
+3.000 Sitze, opulente Dekoration. Alle großen Namen spielten hier: Duke Ellington, Sam Cooke, Aretha Franklin. Und B.B. King.
+
+Das Regal-Publikum war legendär. Laut, enthusiastisch, anspruchsvoll. Sie riefen, sie klatschten, sie tanzten. Aber sie erwarteten auch Qualität.
+
+B.B. King liebte dieses Publikum. Sie verstanden ihn. Sie machten die Musik besser.
+
+\begin{achteaufbox}
+Auf diesem Album hörst du das Publikum die ganze Zeit. Sie sind nicht Hintergrund -- sie sind Teil der Musik. Ohne sie wäre dieses Album nicht, was es ist.
+\end{achteaufbox}
+
+% ----------------------------------------
+% DER MENSCH
+% ----------------------------------------
+
+\chapter{B.B. King: Der Mensch}
+
+\section{Riley B. King}
+
+Er wurde am 16. September 1925 geboren. Auf einer Baumwollplantage in Mississippi. Sein richtiger Name: Riley B. King.
+
+Das ``B.B.'' kam später. Es stand für ``Blues Boy'' -- ein Spitzname von seiner Zeit als Radio-DJ in Memphis.
+
+Wie Robert Johnson, wie Muddy Waters: Baumwollfelder, Armut, Segregation. Das Delta produzierte Bluesmen wie Fabriken Autos produzierten.
+
+B.B.s Eltern trennten sich, als er vier war. Seine Mutter starb, als er neun war. Er wuchs bei seiner Großmutter auf, dann bei seinem Vater, dann allein.
+
+Er pflückte Baumwolle. Er sang im Kirchenchor. Er hörte Blues.
+
+\section{Memphis}
+
+1946 zog B.B. nach Memphis. Er spielte auf der Beale Street. Er bekam einen Job als Radio-DJ bei WDIA.
+
+``This is the Blues Boy from Beale Street...'' So stellte er sich vor. Blues Boy. B.B.
+
+\section{Der Stil}
+
+B.B. King spielte anders als alle anderen.
+
+Er sang nicht und spielte nicht gleichzeitig. Er wechselte ab: erst singen, dann spielen. Die Gitarre antwortete auf die Stimme.
+
+\begin{lucillebox}
+B.B. nannte seine Gitarre ``Lucille''. Nach einer Frau in einer Bar.
+
+1949, in Twist, Arkansas: Zwei Männer prügelten sich um eine Frau namens Lucille. Sie warfen dabei einen Ölofen um. Das Gebäude fing Feuer.
+
+B.B. rannte hinaus -- dann rannte er zurück. Seine Gitarre war noch drin. Er hätte sterben können.
+
+Von diesem Tag an nannte er jede Gitarre ``Lucille''. Zur Erinnerung: Renn nie zurück in ein brennendes Gebäude. Auch nicht für eine Gitarre.
+\end{lucillebox}
+
+\section{Das Vibrato}
+
+B.B.s Markenzeichen: das Vibrato. Er drückte eine Saite und ließ seinen Finger zittern. Der Ton wackelte, sang, weinte.
+
+\begin{achteaufbox}
+Hör auf das Vibrato. Jede Note, die B.B. hält, lebt. Sie steht nicht still -- sie atmet. Das ist sein Sound. Unverwechselbar.
+\end{achteaufbox}
+
+\section{Der Entertainer}
+
+B.B. King war mehr als ein Musiker. Er war ein Entertainer.
+
+Er trat immer im Anzug auf. Professionell, elegant. Er war der ``King'' -- er sah auch so aus.
+
+Er redete mit dem Publikum. Nannte sie ``beautiful ladies and handsome men''. Machte jeden zum Teil der Show.
+
+B.B. King war bekannt dafür, nie abzusagen. 300 Shows pro Jahr, jahrzehntelang.
+
+``Das Publikum hat bezahlt'', sagte er. ``Sie verdienen eine Show.''
+
+% ----------------------------------------
+% DIE MUSIK
+% ----------------------------------------
+
+\chapter{Die Musik}
+
+Das Album enthält zehn Tracks:
+
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+\textbf{Nr.} & \textbf{Titel} & \textbf{Dauer} \\
+\midrule
+1 & Every Day I Have the Blues & 2:48 \\
+2 & Sweet Little Angel & 4:53 \\
+3 & It's My Own Fault & 4:20 \\
+4 & How Blue Can You Get & 4:03 \\
+5 & Please Love Me & 3:18 \\
+6 & You Upset Me Baby & 3:29 \\
+7 & Worry, Worry & 5:37 \\
+8 & Woke Up This Morning & 2:45 \\
+9 & You Done Lost Your Good Thing Now & 3:18 \\
+10 & Help the Poor & 2:41 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Gesamtlänge: ca. 37 Minuten}
+
+\section{Every Day I Have the Blues}
+
+\textit{Dauer: 2:48 $\cdot$ Track 1}
+
+Der Opener. Das Statement.
+
+\textbf{0:00} Der Ansager: ``Ladies and gentlemen... the world's greatest blues singer... B.B. King!''
+
+\textbf{0:15} Die Band fällt ein. Bläser, Rhythmus. Professionell, tight.
+
+\textbf{0:30} B.B. betritt die Bühne. Das Publikum explodiert.
+
+\begin{achteaufbox}
+Hör auf den Applaus bei 0:30. Das ist nicht höflicher Beifall -- das ist Begeisterung. Sie haben auf ihn gewartet. Jetzt ist er da.
+\end{achteaufbox}
+
+\textbf{0:50} ``Every day, every day I have the blues...'' Die Stimme ist warm, entspannt. B.B. hat Zeit.
+
+\textbf{1:15} Lucille antwortet. Ein kurzer Lick, süß und traurig.
+
+\section{How Blue Can You Get}
+
+\textit{Dauer: 4:03 $\cdot$ Track 4}
+
+Der dramatische Höhepunkt. B.B.s Schauspielstück.
+
+\textbf{0:15} B.B. erzählt eine Geschichte. Eine undankbare Frau. Er hat alles für sie getan -- und sie hat ihn verlassen.
+
+\textbf{0:45} ``I gave you a brand new Ford...'' Er zählt auf, was er ihr geschenkt hat.
+
+\textbf{1:00} ``You said you wanted a Cadillac!'' Das Publikum lacht.
+
+\begin{achteaufbox}
+Das ist Theater. B.B. spielt eine Rolle -- den betrogenen Mann. Er übertreibt, er dramatisiert. Aber es funktioniert.
+\end{achteaufbox}
+
+\textbf{2:45} ``I gave you seven children -- and now you want to give them back!''
+
+Das Publikum explodiert. Applaus, Rufe, Gelächter. Das ist der Moment.
+
+\begin{stelldirvor}
+Du bist im Publikum. B.B. hat dich zum Lachen gebracht, zum Weinen gebracht. Jetzt diese Zeile.
+
+Es ist absurd. Es ist tragisch. Es ist lustig. Es ist alles gleichzeitig.
+
+Du klatschst, bevor du weißt, was du tust. Alle klatschen. Das ist die Magie.
+\end{stelldirvor}
+
+\section{Worry, Worry}
+
+\textit{Dauer: 5:37 $\cdot$ Track 7}
+
+Der längste Track. Die emotionale Mitte des Albums.
+
+\textbf{0:00} Sehr langsam. Fast wie ein Gebet.
+
+\textbf{1:00} Lucille weint. Lange, gebogene Töne.
+
+\begin{lucillebox}
+Dies ist Lucilles Moment. Hör, wie B.B. sie sprechen lässt. Minutenlang.
+
+Er singt nicht -- er lässt die Gitarre für ihn sprechen. Das ist Vertrauen. Das ist Meisterschaft.
+\end{lucillebox}
+
+\textbf{5:30} Sanfter Abschluss. Dann Applaus -- aber nicht sofort. Erst Stille. Dann Begeisterung.
+
+% ----------------------------------------
+% DANACH
+% ----------------------------------------
+
+\chapter{Danach}
+
+\section{Was dieses Album veränderte}
+
+``Live at the Regal'' wurde nicht sofort ein Hit. Aber es blieb. Musiker hörten es. Kritiker entdeckten es wieder. Es wurde zum Maßstab.
+
+Als ``The Thrill Is Gone'' 1970 ein Crossover-Hit wurde, entdeckte ein neues Publikum B.B. King. Und dieses Album.
+
+\section{Die späteren Jahre}
+
+1970: ``The Thrill Is Gone''. Ein Hit in den Pop-Charts. Endlich. B.B. war 44.
+
+Danach wurde er zum ``Ambassador of the Blues''. Er spielte für Präsidenten, für Könige, für Millionen. Er bekam 15 Grammys.
+
+Am 14. Mai 2015 starb B.B. King in Las Vegas. Er war 89 Jahre alt.
+
+Lucille wurde im Rock and Roll Hall of Fame Museum ausgestellt.
+
+\newpage
+
+% ============================================
+% ABSCHLUSS
+% ============================================
+
+\part*{Abschluss:\\Die Blues-Trilogie}
+\addcontentsline{toc}{part}{Abschluss: Die Blues-Trilogie}
+
+\chapter*{Was du gehört hast}
+\addcontentsline{toc}{chapter}{Was du gehört hast}
+
+Du hast jetzt drei Alben gehört:
+
+\textbf{Robert Johnson: King of the Delta Blues Singers} (1936-37)
+
+Der Ursprung. Ein Mann, eine Gitarre, ein Mythos. Akustisch, einsam, geisterhaft.
+
+\textbf{Muddy Waters: At Newport 1960}
+
+Die Transformation. Der Blues wird elektrisch, urban, laut. Er verlässt den Süden, erreicht die Welt.
+
+\textbf{B.B. King: Live at the Regal} (1964)
+
+Die Krönung. Der Blues wird Entertainment, Kunst, Perfektion. Der König auf seinem Thron.
+
+\section*{Was sie verbindet}
+
+Alle drei kamen aus dem Mississippi-Delta. Alle drei lernten von denselben Quellen. Alle drei machten etwas Eigenes daraus.
+
+Robert Johnson beeinflusste Muddy Waters -- sie kannten sich. Muddy Waters beeinflusste B.B. King. Und B.B. King beeinflusste alle, die nach ihm kamen.
+
+Das ist die Tradition. Das ist der Blues. Von Generation zu Generation.
+
+\section*{Was du jetzt hören kannst}
+
+\textbf{Wenn dir Robert Johnson gefallen hat:}\\
+Son House, Skip James, Charley Patton
+
+\textbf{Wenn dir Muddy Waters gefallen hat:}\\
+Howlin' Wolf, Little Walter, Buddy Guy
+
+\textbf{Wenn dir B.B. King gefallen hat:}\\
+Albert King, Freddie King, Eric Clapton
+
+\textbf{Moderner Blues:}\\
+Gary Clark Jr., Joe Bonamassa, Christone ``Kingfish'' Ingram
+
+Die Tradition lebt.
+
+\vspace{2cm}
+
+\begin{center}
+\rule{0.5\textwidth}{0.4pt}
+
+\vspace{1cm}
+
+\textit{``The blues is a feeling.''}\\[0.2cm]
+-- B.B. King
+
+\vspace{1cm}
+
+Jetzt ist es auch dein Gefühl.
+\end{center}
+
+\newpage
+
+% ============================================
+% ANHANG
+% ============================================
+
+\appendix
+
+\chapter{Glossar}
+
+\textbf{Blue Notes} -- Töne zwischen den ``normalen'' Tönen. Sie geben dem Blues seinen charakteristischen Klang.
+
+\textbf{Call and Response} -- Musikalisches Prinzip: Eine Phrase wird gespielt, eine andere antwortet.
+
+\textbf{Chicago Blues} -- Elektrische Form des Blues, entstanden in Chicago ab den 1940ern.
+
+\textbf{Chitlin' Circuit} -- Netzwerk von Theatern und Clubs für schwarze Künstler während der Segregation.
+
+\textbf{Delta Blues} -- Die älteste Form des Blues. Ein Mann, eine Gitarre, meist akustisch.
+
+\textbf{Jim Crow} -- Gesetze, die Schwarze und Weiße in den USA trennten (ca. 1870-1965).
+
+\textbf{Juke Joint} -- Illegale Kneipen für Schwarze im Süden. Hier wurde Blues gespielt.
+
+\textbf{Mojo} -- Zauber-Amulett in der Hoodoo-Tradition. Symbolisch für magische Kraft.
+
+\textbf{Sharecropping} -- System nach der Sklaverei: Schwarze Bauern gaben die Hälfte ihrer Ernte ab.
+
+\textbf{Slide-Gitarre} -- Spieltechnik mit einem Objekt, das über die Saiten gleitet.
+
+\textbf{Stop-Time} -- Rhythmische Technik, bei der die Band pausiert, während der Sänger weitermacht.
+
+\textbf{Vibrato} -- Technik, bei der ein Ton durch schnelles Zittern des Fingers ``wackelt''.
+
+\chapter{Bildnachweis}
+
+Alle verwendeten Fotografien sind gemeinfrei (Public Domain) und stammen aus den Sammlungen der Library of Congress. Die Bilder können frei verwendet und weitergegeben werden.
+
+\section*{Verwendete Bilder}
+
+\begin{description}
+\item[cotton\_field.jpg] -- Baumwollfeld im Mississippi Delta\\
+\textit{Farm Security Administration Collection}\\
+Library of Congress, Prints \& Photographs Division\\
+Fotografen der FSA dokumentierten das Leben im ländlichen Süden der 1930er und 1940er Jahre.
+
+\item[delta\_crossroads.jpg] -- Kreuzung im Mississippi Delta\\
+\textit{Farm Security Administration Collection}\\
+Library of Congress, Prints \& Photographs Division\\
+Symbolbild für die legendäre Kreuzung, an der Robert Johnson angeblich seine Seele verkauft haben soll.
+
+\item[colored\_fountain.jpg] -- Getrennter Trinkbrunnen\\
+\textit{Farm Security Administration Collection}\\
+Library of Congress, Prints \& Photographs Division\\
+Dokumentation der Rassentrennung im amerikanischen Süden.
+
+\item[juke\_joint.jpg] -- Juke Joint (informelle Bar)\\
+\textit{Farm Security Administration Collection}\\
+Library of Congress, Prints \& Photographs Division\\
+In solchen Juke Joints wurde der Blues gespielt und getanzt.
+
+\item[chicago\_southside.jpg] -- Chicago South Side\\
+\textit{Office of War Information Collection}\\
+Library of Congress, Prints \& Photographs Division\\
+Das Viertel, in dem der elektrische Chicago Blues entstand.
+
+\item[greyhound\_segregation.jpg] -- Busstation mit Rassentrennung\\
+\textit{Farm Security Administration Collection}\\
+Library of Congress, Prints \& Photographs Division\\
+Dokumentation der ``Jim Crow''-Gesetze im amerikanischen Süden.
+
+\item[beale\_street.jpg] -- Beale Street, Memphis\\
+\textit{Library of Congress Historic American Buildings Survey}\\
+Die legendäre Musikstraße in Memphis, Heimat von B.B. King und vielen anderen.
+
+\item[civil\_rights\_march.jpg] -- Bürgerrechtsdemonstration\\
+\textit{U.S. News \& World Report Magazine Collection}\\
+Library of Congress, Prints \& Photographs Division\\
+Die Bürgerrechtsbewegung, die das Amerika veränderte, aus dem der Blues kam.
+\end{description}
+
+\section*{Sammlungen der Library of Congress}
+
+\begin{itemize}
+\item \textbf{Farm Security Administration Collection (FSA)} -- Dokumentarfotografie der 1930er-40er Jahre, die das Leben im ländlichen Amerika während der Großen Depression festhielt.
+\item \textbf{Office of War Information Collection (OWI)} -- Fotografien der 1940er Jahre.
+\item \textbf{Historic American Buildings Survey (HABS)} -- Architektur-Dokumentation.
+\item \textbf{U.S. News \& World Report Magazine Collection} -- Nachrichtenfotografie.
+\end{itemize}
+
+\section*{Fotografen}
+
+Marion Post Wolcott, John Vachon, Esther Bubley, Dorothea Lange, Arthur Rothstein, Russell Lee, Jack Delano, Gordon Parks u.a.
+
+\section*{Rechtlicher Hinweis}
+
+Alle Fotografien aus der Library of Congress, die in diesem Buch verwendet werden, sind gemeinfrei (Public Domain). Sie können ohne Einschränkungen kopiert, verbreitet und bearbeitet werden. Eine Quellenangabe ``Library of Congress, Prints \& Photographs Division'' ist erwünscht, aber nicht rechtlich erforderlich.
+
+\vfill
+
+\begin{center}
+\rule{0.5\textwidth}{0.4pt}
+
+\vspace{1cm}
+
+Erstellt für Goran und Familie\\
+Ostsee, Januar 2026
+
+\vspace{0.5cm}
+
+Dieses Buch ist ein Geschenk.\\
+Es darf kopiert, geteilt und weitergegeben werden.\\
+Musik gehört allen.
+
+\vspace{0.5cm}
+
+\textbf{HÖREN LERNEN -- BLUES}
+\end{center}
+
+\end{document}

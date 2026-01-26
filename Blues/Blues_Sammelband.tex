@@ -55,6 +55,11 @@
 \definecolor{chicagosilber}{HTML}{C0C0C0}
 \definecolor{regalgold}{HTML}{D4AF37}
 
+% Farben aus anderen Trilogien (für Querverweise)
+\definecolor{rockrot}{HTML}{8B0000}
+\definecolor{jazzblau}{HTML}{003366}
+\definecolor{soulviolett}{HTML}{663399}
+
 % === TITEL-FORMATIERUNG ===
 \titleformat{\section}
     {\Large\bfseries\color{bluesdunkel}}
@@ -177,6 +182,18 @@
         \parbox{0.93\textwidth}{%
             \small\color{darkgray}
             \textbf{Lucille spricht:} #1
+        }%
+    }
+    \vspace{0.5em}
+}
+
+% Hör mal (Empfehlungen für weitere Musik)
+\newcommand{\hoermal}[1]{%
+    \vspace{0.5em}
+    \noindent\fcolorbox{bluesgold}{softgray}{%
+        \parbox{0.93\textwidth}{%
+            \small\color{darkgray}
+            \textbf{Hör mal:} #1
         }%
     }
     \vspace{0.5em}

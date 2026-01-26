@@ -44,3 +44,6 @@
 # Build-Verzeichnisse
 _build/
 output/
+
+# Claude Code
+.claude/

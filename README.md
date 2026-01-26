@@ -28,11 +28,11 @@ Für dich. Egal ob du 12 bist oder 92.
 
 | Genre | Alben | Status |
 |-------|-------|--------|
-| **Klassik** | Bach: Goldberg-Variationen, Mozart/Haydn: Wiener Klassik, Beethoven: 9. Sinfonie | ✅ Fertig |
+| **Klassik** | Bach: Goldberg-Variationen, Mozart/Haydn: Wiener Klassik, Beethoven: 9. Sinfonie | 🔄 In Arbeit |
 | **Blues** | Robert Johnson, Muddy Waters: Newport 1960, B.B. King: Live at the Regal | 🔄 In Arbeit |
-| **Jazz** | Miles Davis: Kind of Blue, John Coltrane: A Love Supreme, Miles Davis: Bitches Brew | ✅ Fertig |
+| **Jazz** | Miles Davis: Kind of Blue, John Coltrane: A Love Supreme, Miles Davis: Bitches Brew | 🔄 In Arbeit |
 | **Rock** | Velvet Underground & Nico, David Bowie: Ziggy Stardust, Nirvana: Nevermind | 🔄 In Arbeit |
-| **Soul** | Marvin Gaye: What's Going On, Prince: Purple Rain, Prince: Sign o' the Times | ✅ Fertig |
+| **Soul** | Marvin Gaye: What's Going On, Stevie Wonder: Innervisions, Prince: Sign o' the Times | 🔄 In Arbeit |
 
 ---
 

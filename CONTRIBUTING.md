@@ -25,7 +25,7 @@ Du hast einen Tippfehler gefunden? Ein falsches Datum? Eine fragwürdige Behaupt
 - Beschreibe den Fehler
 - Wenn möglich: schlage eine Korrektur vor
 
-Kein GitHub-Account? Schreib mir eine E-Mail: hoerenlernen@proton.me
+Kein GitHub-Account? Schreib mir eine E-Mail: g2ffkkht9h@privaterelay.appleid.com
 
 ---
 
@@ -220,7 +220,7 @@ Du willst anonym bleiben? Auch gut. Sag einfach Bescheid.
 Öffne ein Issue mit dem Tag `frage` oder schreib mir direkt:
 
 **Goran**
-hoerenlernen@proton.me
+g2ffkkht9h@privaterelay.appleid.com
 irgendwo an der Ostsee
 
 ---
